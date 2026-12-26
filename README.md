@@ -6,6 +6,8 @@ A public scoreboard of 28 civic indicators for the town of Casapesenna (CE, Camp
 
 https://paolodibello.github.io/casapesenna-scoreboard/
 
+![Screenshot of the scoreboard](screenshot.png)
+
 ## What it shows
 
 The scoreboard tracks 28 indicators across these areas:
