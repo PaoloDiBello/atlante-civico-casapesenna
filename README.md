@@ -4,7 +4,11 @@ A public scoreboard of 28 civic indicators for the town of Casapesenna (CE, Camp
 
 ## Live site
 
-https://paolodibello.github.io/casapesenna-scoreboard/
+**URL:** https://paolodibello.github.io/casapesenna-scoreboard/
+
+The live scoreboard is a single HTML page. It loads fast and works on mobile and desktop. No login needed. Every number shows its year and source. Where a number is not public yet, it says "Non pubblicato ancora" and the search date.
+
+**Last data update:** 26 December 2026 (bozza cittadini v1, 28 indicators).
 
 ![Screenshot of the scoreboard](screenshot.png)
 
@@ -31,6 +35,17 @@ Bozza cittadini v1 — published 26 December 2026. Draft PEC letters to Agrorina
 ## Related
 
 This scoreboard is part of a larger public-data study on Casapesenna. The study files (in Italian and English) are in the main project repository.
+
+## Keeping the data up to date
+
+The scoreboard is a static HTML file (`index.html`). To update it:
+
+1. Edit `index.html` with the new numbers and sources.
+2. Take a new screenshot and replace `screenshot.png`.
+3. Update the "Last data update" line in this README.
+4. Commit and push to `main`. GitHub Pages rebuilds automatically.
+
+The data comes from public sources (ISTAT, Regione Campania, ASL Caserta, ANBSC, Agrorinasce, INVALSI, MIM, Agenzia delle Entrate, Delibo/OpenBDAP, and Casapesenna town council minutes). Source codes (E1-E86) are documented in the main project's data files.
 
 ## License
 
