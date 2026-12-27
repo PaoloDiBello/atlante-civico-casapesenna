@@ -8,9 +8,11 @@ A public scoreboard of 28 civic indicators for the town of Casapesenna (CE, Camp
 
 The live scoreboard is a single HTML page. It loads fast and works on mobile and desktop. No login needed. Every number shows its year and source. Where a number is not public yet, it says "Non pubblicato ancora" and the search date.
 
-**Last data update:** 26 December 2026 (bozza cittadini v1, 28 indicators).
+**Last data update:** 27 December 2026 (cruscotto cittadini v2, 28 indicators).
 
 ![Screenshot of the scoreboard](screenshot.png)
+
+*The screenshot shows v1 (26 December 2026).*
 
 ## What it shows
 
@@ -30,7 +32,7 @@ All data comes from public sources: ISTAT, Regione Campania, ASL Caserta, ANBSC,
 
 ## Status
 
-Bozza cittadini v1 — published 26 December 2026. Draft PEC letters to Agrorinasce, the school, the town hall, ASL/ARPAC, and EDA are ready but not yet sent.
+Cruscotto cittadini v2 — published 27 December 2026 (v1: 26 December 2026). Draft PEC letters to Agrorinasce, the school, the town hall, ASL/ARPAC, and EDA are ready but not yet sent.
 
 ## Related
 
