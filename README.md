@@ -12,7 +12,7 @@ The live scoreboard is a single HTML page. It loads fast and works on mobile and
 
 ![Screenshot of the scoreboard](screenshot.png)
 
-*The screenshot shows v1 (26 December 2026).*
+*The screenshot shows v2 (27 December 2026).*
 
 ## What it shows
 
