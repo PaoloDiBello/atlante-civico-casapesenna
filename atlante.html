@@ -17,6 +17,7 @@ a{color:var(--blue)}
 .skip:focus{left:12px;top:12px}
 :focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 .src{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76em;letter-spacing:.01em;border:1px solid var(--line2);border-radius:3px;padding:.05em .35em;white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.35)}
+a.src{text-decoration:none}a.src:hover,a.src:focus-visible{border-color:currentColor;text-decoration:underline}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(24,32,31,.06);padding:.08em .3em;border-radius:3px}
 
 .topbar{position:sticky;top:0;z-index:50;background:rgba(244,238,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -367,12 +368,12 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
     <h1>Casapesenna<br><em>in numeri</em></h1>
     <p class="lede">Un ritratto del paese costruito solo con dati pubblici e fonti citate: 336 fonti, 21 indicatori seguiti, 13 luoghi comuni verificati uno per uno, 16 domande ancora senza risposta.</p>
     <div class="hero-stats">
-      <div class="hstat"><span class="hn">7.314</span><span class="hl">abitanti<br><span class="src">[S2]</span> 1º gennaio 2026</span></div>
-      <div class="hstat"><span class="hn">1.086</span><span class="hl">bambini e ragazzi 3–18 anni<br><span class="src">[S2] [E21]</span> −28% dal 2011</span></div>
-      <div class="hstat"><span class="hn">€16.182</span><span class="hl">reddito medio dichiarato<br><span class="src">[S7]</span> 2024</span></div>
-      <div class="hstat"><span class="hn">31</span><span class="hl">beni confiscati<br><span class="src">[S91]</span> 2023</span></div>
+      <div class="hstat"><span class="hn">7.314</span><span class="hl">abitanti<br><a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a> 1º gennaio 2026</span></div>
+      <div class="hstat"><span class="hn">1.086</span><span class="hl">bambini e ragazzi 3–18 anni<br><a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a> <a class="src" href="#fonte-E21" aria-label="Vai alla fonte E21">[E21]</a> −28% dal 2011</span></div>
+      <div class="hstat"><span class="hn">€16.182</span><span class="hl">reddito medio dichiarato<br><a class="src" href="#fonte-S7" aria-label="Vai alla fonte S7">[S7]</a> 2024</span></div>
+      <div class="hstat"><span class="hn">31</span><span class="hl">beni confiscati<br><a class="src" href="#fonte-S91" aria-label="Vai alla fonte S91">[S91]</a> 2023</span></div>
     </div>
-    <p class="hero-note">Nessun numero è stato inventato: ogni cifra viene dai file dello studio o è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». Ogni cifra porta il suo codice fonte <span class="src">[S12]</span>; il codice rimanda alla fonte pubblica registrata per quel numero.</p>
+    <p class="hero-note">Nessun numero è stato inventato: ogni cifra viene dai file dello studio o è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». Ogni cifra porta il suo codice fonte <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a>; il codice rimanda alla fonte pubblica registrata per quel numero.</p>
   </div>
 </section>
 
@@ -395,13 +396,13 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
             <div class="tbar"><span class="tname">2026</span><span class="ttrack"><span class="tfill cool" style="width:100%"></span></span><span class="tval">7.314</span></div>
           </div>
         </div>
-        <p class="chart-note">Bambini e ragazzi: 1.513 nel 2011 → 1.086 nel 2026 (−28%). Popolazione: 6.869 (2021) → 7.314 (1º gennaio 2026). <span class="src">[F15] [E19] [S2] [E21]</span></p>
+        <p class="chart-note">Bambini e ragazzi: 1.513 nel 2011 → 1.086 nel 2026 (−28%). Popolazione: 6.869 (2021) → 7.314 (1º gennaio 2026). <a class="src" href="#fonte-F15" aria-label="Vai alla fonte F15">[F15]</a> <a class="src" href="#fonte-E19" aria-label="Vai alla fonte E19">[E19]</a> <a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a> <a class="src" href="#fonte-E21" aria-label="Vai alla fonte E21">[E21]</a></p>
       </article>
       <div class="stack">
         <article class="card statcard reveal">
           <span class="big">606</span>
           <h3>alunni nei due plessi principali</h3>
-          <p class="muted">Istituto comprensivo, due sedi principali. <span class="src">[S111]</span></p>
+          <p class="muted">Istituto comprensivo, due sedi principali. <a class="src" href="#fonte-S111" aria-label="Vai alla fonte S111">[S111]</a></p>
           <p class="gapnote"><strong>Ma il percorso dopo la media non si vede:</strong> abbandono e ragazzi ancora iscritti in seconda superiore risultano «non pubblicati». (indicatori S12 e S13: nessun codice fonte).</p>
         </article>
         <article class="card quotecard reveal">
@@ -429,7 +430,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
           <span><i class="sw out"></i> 946 fuori (63,9%): Aversa, San Cipriano, Casal di Principe, Napoli, Caserta</span>
           <span><i class="sw dot"></i> solo 46 su 1.480 lavorano fuori dalla Campania</span>
         </div>
-        <p class="chart-note">La quota 36,1% è calcolata da 534 su 1.480; lo studio indica 63,9% in uscita (matrice ISTAT 2021). <span class="src">[S25] [S59]</span> <span class="src">Parte A3</span></p>
+        <p class="chart-note">La quota 36,1% è calcolata da 534 su 1.480; lo studio indica 63,9% in uscita (matrice ISTAT 2021). <a class="src" href="#fonte-S25" aria-label="Vai alla fonte S25">[S25]</a> <a class="src" href="#fonte-S59" aria-label="Vai alla fonte S59">[S59]</a> <span class="src">Parte A3</span></p>
       </article>
       <article class="card reveal">
         <h3>Occupazione, 15 anni e più</h3>
@@ -439,7 +440,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
           <div class="brow"><span class="blabel">Provincia di Caserta</span><span class="btrack"><span class="bfill cool" style="width:81.80%"></span></span><span class="bval">40,9%</span></div>
           <div class="brow"><span class="blabel">Campania</span><span class="btrack"><span class="bfill cool" style="width:80.00%"></span></span><span class="bval">40,0%</span></div>
         </div>
-        <p class="chart-note"><strong>Divario: 4,9 punti</strong> con la provincia (non 15). Il tasso copre i 15 anni e più, studenti e pensionati compresi. <span class="src">[S8] [K1]</span></p>
+        <p class="chart-note"><strong>Divario: 4,9 punti</strong> con la provincia (non 15). Il tasso copre i 15 anni e più, studenti e pensionati compresi. <a class="src" href="#fonte-S8" aria-label="Vai alla fonte S8">[S8]</a> <a class="src" href="#fonte-K1" aria-label="Vai alla fonte K1">[K1]</a></p>
         <h3 class="mt">Disoccupazione e inattività</h3>
         <div class="bars tight">
           <div class="brow"><span class="blabel">Disoccupazione · paese</span><span class="btrack"><span class="bfill warm" style="width:22.46%"></span></span><span class="bval">14,6%</span></div>
@@ -447,7 +448,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
           <div class="brow"><span class="blabel">Inattività · paese</span><span class="btrack"><span class="bfill warm" style="width:88.92%"></span></span><span class="bval">57,8%</span></div>
           <div class="brow"><span class="blabel">Inattività · provincia</span><span class="btrack"><span class="bfill cool" style="width:82.92%"></span></span><span class="bval">53,9%</span></div>
         </div>
-        <p class="chart-note"><span class="src">[K1] [S8] [S9]</span></p>
+        <p class="chart-note"><a class="src" href="#fonte-K1" aria-label="Vai alla fonte K1">[K1]</a> <a class="src" href="#fonte-S8" aria-label="Vai alla fonte S8">[S8]</a> <a class="src" href="#fonte-S9" aria-label="Vai alla fonte S9">[S9]</a></p>
       </article>
       <article class="card wide reveal">
         <h3>Reddito medio dichiarato, 2024</h3>
@@ -455,7 +456,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
           <div class="brow"><span class="blabel">Casapesenna</span><span class="btrack"><span class="bfill warm" style="width:64.73%"></span></span><span class="bval">€16.182</span></div>
           <div class="brow"><span class="blabel">Provincia di Caserta</span><span class="btrack"><span class="bfill cool" style="width:82.10%"></span></span><span class="bval">€20.525</span></div>
         </div>
-        <p class="chart-note"><strong>−€4.343 (−21,2%, calcolato):</strong> il reddito medio dichiarato in paese è circa un quinto sotto quello provinciale. <span class="src">[S7]</span></p>
+        <p class="chart-note"><strong>−€4.343 (−21,2%, calcolato):</strong> il reddito medio dichiarato in paese è circa un quinto sotto quello provinciale. <a class="src" href="#fonte-S7" aria-label="Vai alla fonte S7">[S7]</a></p>
       </article>
     </div>
   </div>
@@ -468,15 +469,15 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       <article class="card reveal">
         <h3>Raccolta differenziata</h3>
         <p class="chart-sub">2025, obiettivo 65% entro 24 mesi, 72–75% entro 48 mesi</p>
-        <div class="bignumrow"><span class="bignum">58,77%</span><span class="bignumside">571 kg per abitante <span class="src">[S12]</span></span></div>
+        <div class="bignumrow"><span class="bignum">58,77%</span><span class="bignumside">571 kg per abitante <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a></span></div>
         <div class="gauge" role="img" aria-label="Raccolta differenziata 58,77% nel 2025. Soglia di stop 63% a 24 mesi; obiettivo 65% a 24 mesi; obiettivo 72-75% a 48 mesi."><div class="gtrack"><span class="gband" style="left:90.00%;width:3.75%"></span><span class="gfill " style="width:73.46%"></span><span class="gtick stop" style="left:78.75%"></span><span class="gtick goal" style="left:81.25%"></span></div><div class="gscale"><span>0%</span><span>80%</span></div></div>
         <div class="legend">
-          <span><i class="sw warm"></i> 58,77% nel 2025 <span class="src">[S12]</span></span>
+          <span><i class="sw warm"></i> 58,77% nel 2025 <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a></span>
           <span><i class="sw tick stop"></i> 63%: sotto questa soglia, stop o riprogettazione a 24 mesi</span>
           <span><i class="sw tick goal"></i> 65%: obiettivo a 24 mesi (e soglia di fallimento a 60 mesi)</span>
           <span><i class="sw band"></i> 72–75%: obiettivo a 48 mesi</span>
         </div>
-        <p class="chart-note">Lo studio confronta con San Cipriano d’Aversa (75,03% nel 2025, porta a porta) <span class="src">[S12] [S14] [S107]</span> e ricorda che il servizio è la voce più pesante del bilancio: €4,3m nel 2025, 40% della spesa, inclusi gli investimenti. <span class="src">Parte A1.1</span></p>
+        <p class="chart-note">Lo studio confronta con San Cipriano d’Aversa (75,03% nel 2025, porta a porta) <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a> <a class="src" href="#fonte-S14" aria-label="Vai alla fonte S14">[S14]</a> <a class="src" href="#fonte-S107" aria-label="Vai alla fonte S107">[S107]</a> e ricorda che il servizio è la voce più pesante del bilancio: €4,3m nel 2025, 40% della spesa, inclusi gli investimenti. <span class="src">Parte A1.1</span></p>
       </article>
       <article class="card reveal">
         <h3>Screening oncologici</h3>
@@ -488,18 +489,18 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
           <div class="gauge" role="img" aria-label="Screening colon-retto 27,93% nel 2024; obiettivo 45-50%; soglia di stop 35% a 24 mesi; gate 50% a 60 mesi."><div class="gtrack"><span class="gband" style="left:75.00%;width:8.33%"></span><span class="gfill " style="width:46.55%"></span><span class="gtick stop" style="left:58.33%"></span><span class="gtick goal" style="left:83.33%"></span></div><div class="gscale"><span>0%</span><span>60%</span></div></div>
         </div>
         <div class="legend">
-          <span><i class="sw warm"></i> adesione 2024 <span class="src">[S49]</span></span>
+          <span><i class="sw warm"></i> adesione 2024 <a class="src" href="#fonte-S49" aria-label="Vai alla fonte S49">[S49]</a></span>
           <span><i class="sw tick stop"></i> 35%: sotto questa soglia, stop a 24 mesi</span>
           <span><i class="sw band"></i> 45–50%: obiettivo in 12–24 mesi</span>
           <span><i class="sw tick goal"></i> 50%: soglia di fallimento a 60 mesi</span>
         </div>
-        <p class="chart-note">Meno di una persona su tre. I dati sono di area ASL Caserta; il Comune non pubblica una pagina di numeri propri. <span class="src">[S49]</span></p>
+        <p class="chart-note">Meno di una persona su tre. I dati sono di area ASL Caserta; il Comune non pubblica una pagina di numeri propri. <a class="src" href="#fonte-S49" aria-label="Vai alla fonte S49">[S49]</a></p>
       </article>
       <article class="card wide reveal">
         <h3>Il dato che non c’è</h3>
         <div class="missing">
           <div><span class="mname"><span class="icode">S06</span> Pozzi testati, risultati pubblicati</span><span class="mval">nessuno trovato</span><span class="chart-note">nessun codice fonte</span></div>
-          <div><span class="mname"><span class="icode">S07</span> Ex-FS Albanova</span><span class="mval">«documenti richiesti» (feb 2026)</span><span class="src">[S95]</span></div>
+          <div><span class="mname"><span class="icode">S07</span> Ex-FS Albanova</span><span class="mval">«documenti richiesti» (feb 2026)</span><a class="src" href="#fonte-S95" aria-label="Vai alla fonte S95">[S95]</a></div>
           <div><span class="mname"><span class="icode">S03</span> Ritiri saltati dei rifiuti</span><span class="mval">non pubblicato</span><span class="chart-note">nessun codice fonte</span></div>
         </div>
         <p class="chart-note">Un dato mancante è un’informazione: qui non c’è zero, c’è «non pubblicato». I codici S03, S06 e S07 sono indicatori, non fonti.</p>
@@ -517,21 +518,21 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
         <p class="chart-sub">31 immobili (2023) · 11 nell’elenco Agrorinasce (2026)</p>
         <div class="waffle warm" role="img" aria-label="31 beni confiscati: 11 elencati da Agrorinasce, 20 non nell’elenco"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div>
         <div class="legend">
-          <span><i class="sw warm"></i> 11 elencati da Agrorinasce (2026) <span class="src">[S87]</span></span>
-          <span><i class="sw hollow"></i> 20 non nell’elenco, sui 31 totali del 2023 <span class="src">[S91]</span></span>
+          <span><i class="sw warm"></i> 11 elencati da Agrorinasce (2026) <a class="src" href="#fonte-S87" aria-label="Vai alla fonte S87">[S87]</a></span>
+          <span><i class="sw hollow"></i> 20 non nell’elenco, sui 31 totali del 2023 <a class="src" href="#fonte-S91" aria-label="Vai alla fonte S91">[S91]</a></span>
         </div>
-        <p class="chart-note"><strong>Lavoro:</strong> 3 lavoratori in un campione di 5 beni (2022); oggi il numero totale è sconosciuto. <span class="src">[S88]</span></p>
+        <p class="chart-note"><strong>Lavoro:</strong> 3 lavoratori in un campione di 5 beni (2022); oggi il numero totale è sconosciuto. <a class="src" href="#fonte-S88" aria-label="Vai alla fonte S88">[S88]</a></p>
       </article>
       <div class="stack">
         <article class="card reveal">
           <h3>Progetti PNRR</h3>
-          <div class="bignumrow"><span class="bignum small">€1.110.256,77</span><span class="bignumside">10 progetti <span class="src">[S83]</span></span></div>
+          <div class="bignumrow"><span class="bignum small">€1.110.256,77</span><span class="bignumside">10 progetti <a class="src" href="#fonte-S83" aria-label="Vai alla fonte S83">[S83]</a></span></div>
           <div class="waffle cool" role="img" aria-label="10 progetti PNRR: 5 segnati come completati"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div>
           <div class="legend">
             <span><i class="sw cool"></i> 5 segnati completati</span>
             <span><i class="sw hollow"></i> 5 in corso o in progetto</span>
           </div>
-          <p class="chart-note">Dati ReGiS letti via Delibo, al 26 dicembre 2026. <span class="src">[S83]</span></p>
+          <p class="chart-note">Dati ReGiS letti via Delibo, al 26 dicembre 2026. <a class="src" href="#fonte-S83" aria-label="Vai alla fonte S83">[S83]</a></p>
         </article>
       </div>
       <article class="card reveal">
@@ -626,7 +627,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       <div>
         <h3>Come è fatto questo atlante</h3>
         <p>Un solo file HTML, senza connessione, senza cookie, senza tracciamenti e senza moduli da riempire.</p>
-        <p>Ogni numero viene da fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola) oppure è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». I codici <span class="src">[S12]</span> rimandano alla fonte pubblica registrata per quel numero; i link non sono incorporati in questa pagina.</p>
+        <p>Ogni numero viene da fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola) oppure è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». I codici <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a> rimandano alla fonte pubblica registrata per quel numero; i link non sono incorporati in questa pagina.</p>
       </div>
       <div>
         <h3>Limiti</h3>
@@ -685,6 +686,31 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       var el = document.getElementById(id);
       if (el) { spy.observe(el); }
     });
+  }
+  var srcBox = document.getElementById('elenco-fonti');
+  if (srcBox) {
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#fonte-"]') : null;
+      if (!a) { return; }
+      var id = (a.getAttribute('href') || '').slice(1);
+      var target = document.getElementById(id);
+      if (!target) { return; }
+      e.preventDefault();
+      if (!srcBox.open) { srcBox.open = true; }
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'center' });
+      root.style.scrollBehavior = prev;
+      if (window.history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + id); } catch (err) { window.location.hash = id; }
+      }
+    });
+    var openSrcHash = function(){
+      if (!srcBox.open && (window.location.hash || '').indexOf('#fonte-') === 0) { srcBox.open = true; }
+    };
+    window.addEventListener('hashchange', openSrcHash);
+    openSrcHash();
   }
   var pbtn = document.getElementById('btn-print');
   if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }

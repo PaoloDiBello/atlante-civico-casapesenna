@@ -194,6 +194,16 @@ try {
     assert.equal(await evaluate('document.querySelectorAll(".gaps .gapitem").length'), 16);
     assert.equal(await evaluate('document.querySelectorAll(".claim").length === 13 && [...document.querySelectorAll(".claim")].every((c) => !c.hidden)'), true);
     assert.equal(await evaluate('document.querySelectorAll(".reveal:not(.in)").length'), 0);
+    // Inline source citation: opens the full source list and lands on that source.
+    assert.equal(await evaluate('document.getElementById("elenco-fonti").open'), false);
+    assert.equal(await evaluate('!!document.querySelector(\'a.src[href="#fonte-S2"]\')'), true);
+    await evaluate('document.querySelector(\'a.src[href="#fonte-S2"]\').click()');
+    await waitFor(() => evaluate('(() => { const r = document.getElementById("fonte-S2").getBoundingClientRect(); return document.getElementById("elenco-fonti").open && r.top < window.innerHeight && r.bottom > 0; })()'), 4000);
+    const srcJump = await evaluate('(() => ({ open: document.getElementById("elenco-fonti").open, hash: location.hash, label: document.querySelector(\'a.src[href="#fonte-S2"]\').getAttribute("aria-label") }))()');
+    assert.equal(srcJump.open, true);
+    assert.equal(srcJump.hash, '#fonte-S2');
+    assert.ok(/fonte S2/i.test(srcJump.label), 'source link needs an accessible label');
+    await evaluate('document.getElementById("elenco-fonti").open = false; location.hash = ""; window.scrollTo(0, 0);');
     assert.deepEqual(pageErrors, []);
   });
 

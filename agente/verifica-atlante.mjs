@@ -12,7 +12,8 @@
 //   - 21 indicators and 13 public claims are present, classified honestly (10/3/8 and 4/7/2);
 //     the three personal starting leads (rows 2-4) and the withdrawn local saying (row 6)
 //     are excluded from the presentation;
-//   - sources: every bracket code or source badge exists in dati/fonti.json;
+//   - sources: every bracket code or source badge exists in dati/fonti.json and every
+//     inline source link points to its source-list entry;
 //   - print A4, 390 px mobile, reduced motion and accessibility affordances are present;
 //   - the dashboard wiring (AGENTS.md, map, verifier allow-list) names these commands.
 
@@ -160,7 +161,7 @@ function runChecks(ctx) {
     const ids = new Set(fonti.fonti.map((f) => f.id));
     const nonCode = new Set(['Parte A1.1', 'Parte A1.2', 'Parte A3']);
     let badges = 0;
-    for (const m of html.matchAll(/class="src">([^<]+)</g)) {
+    for (const m of html.matchAll(/class="src"(?: href="#fonte-[A-Z]\d+"[^>]*)?>([^<]+)</g)) {
       badges++;
       const t = decode(m[1]);
       if (nonCode.has(t)) { continue; }
@@ -169,6 +170,18 @@ function runChecks(ctx) {
       for (const c of codes) if (!ids.has(c)) { fail('source badge cites unknown code ' + c + ' in "' + t + '"'); }
     }
     if (badges < 25) { fail('expected many inline source badges, found ' + badges); }
+    const targetIds = new Set([...html.matchAll(/\sid="(fonte-[A-Z]\d+)"/g)].map((m) => m[1]));
+    let srcLinks = 0;
+    for (const m of html.matchAll(/<a class="src" href="#(fonte-[A-Z]\d+)"[^>]*>([^<]+)<\/a>/g)) {
+      srcLinks++;
+      const target = m[1];
+      const id = target.slice('fonte-'.length);
+      if (!ids.has(id)) { fail('inline source link points to unknown source ' + id); }
+      if (!targetIds.has(target)) { fail('inline source link target missing in the source list: #' + target); }
+      const shown = (decode(m[2]).match(/[A-Z]\d+/) || [])[0];
+      if (!shown || shown !== id) { fail('inline source link text ' + JSON.stringify(decode(m[2])) + ' does not match target ' + id); }
+    }
+    if (srcLinks < 25) { fail('expected inline source links for the cited numbers, found ' + srcLinks); }
     const nonCodeRefs = /(?:Part A1\.\d|Part A3|Parte A1\.\d|Parte A3)/g;
     for (const m of html.matchAll(/\[([^\]]+)\]/g)) {
       for (const c of m[1].match(/[A-Z]\d+/g) || []) {
@@ -177,7 +190,7 @@ function runChecks(ctx) {
     }
     // Bracket codes in the visible text (outside badges) must also exist.
     const bodyNoScript = html.replace(/<script[\s\S]*?<\/script>/gi, '');
-    const bodyNoBadges = bodyNoScript.replace(/<span class="src">[^<]*<\/span>/g, '');
+    const bodyNoBadges = bodyNoScript.replace(/<span class="src">[^<]*<\/span>/g, '').replace(/<a class="src" href="#fonte-[A-Z]\d+"[^>]*>[^<]*<\/a>/g, '');
     for (const m of bodyNoBadges.matchAll(/\[([^\]]+)\]/g)) {
       for (const c of m[1].match(/[A-Z]\d+/g) || []) if (!ids.has(c)) { fail('visible bracket citation [' + m[1] + '] cites unknown source ' + c); }
     }
@@ -481,7 +494,7 @@ const SELF_TESTS = [
   { expect: 'single offline file', desc: 'add an external stylesheet link', mutate: (c) => { c.html = c.html.replace('</head>', '<link rel="stylesheet" href="https://example.com/x.css"></head>'); } },
   { expect: 'single offline file', desc: 'add a fetch() call in the inline script', mutate: (c) => { c.html = c.html.replace("classList.add('js')", "classList.add('js'); fetch('https://example.com/x')"); } },
   { expect: 'accessible shell', desc: 'drop type="button" from the print button', mutate: (c) => { c.html = c.html.replace('<button type="button" class="pbtn"', '<button class="pbtn"'); } },
-  { expect: 'source badge', desc: 'cite a non-existent source code in a badge', mutate: (c) => { c.html = c.html.replace('<span class="src">[S2]</span>', '<span class="src">[Z99]</span>'); } },
+  { expect: 'source badge', desc: 'cite a non-existent source code in an inline source link', mutate: (c) => { c.html = c.html.replace('<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a>', '<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[Z99]</a>'); } },
   { expect: 'key numbers', desc: 'change the 30.21% breast screening value', mutate: (c) => { c.html = c.html.split('30,21%').join('30,00%'); } },
   { expect: '21-indicator matrix', desc: 'misclassify indicator S16 as having a code', mutate: (c) => { c.html = c.html.replace('<article class="ind nocode" data-ind="S16">', '<article class="ind code" data-ind="S16">'); } },
   { expect: 'public claim cards', desc: 'drop claim card 17', mutate: (c) => { c.html = c.html.replace(/<article class="claim [a-z]+" data-verdict="[a-z]+" data-claim="17">[\s\S]*?<\/article>/, ''); } },

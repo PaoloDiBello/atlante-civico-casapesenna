@@ -25,7 +25,11 @@ function itNum(x, d = 0) {
   return (neg ? '\u2212' : '') + int + (parts[1] ? ',' + parts[1] : '');
 }
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const src = (codes) => '<span class="src">' + esc(codes) + '</span>';
+const srcLink = (id) => '<a class="src" href="#fonte-' + id + '" aria-label="Vai alla fonte ' + id + '">[' + id + ']</a>';
+const src = (codes) => {
+  const out = esc(codes).replace(/\[([A-Z]\d+)\]/g, (m, id) => srcLink(id));
+  return /<a class="src"/.test(out) ? out : '<span class="src">' + esc(codes) + '</span>';
+};
 const digits = (s) => (String(s).replace(/\*\*/g, '').match(/\d+/g) || []);
 const pctN = (v, max) => Math.max(0, Math.min(100, (v / max) * 100)).toFixed(2);
 const pct = (v, max) => pctN(v, max) + '%';
@@ -376,7 +380,7 @@ export function buildAtlante() {
       <div class="hstat"><span class="hn">\u20ac${itNum(N.incomeTown)}</span><span class="hl">reddito medio dichiarato<br>${src('[S7]')} 2024</span></div>
       <div class="hstat"><span class="hn">${N.assetsTotal}</span><span class="hl">beni confiscati<br>${src('[S91]')} 2023</span></div>
     </div>
-    <p class="hero-note">Nessun numero \u00e8 stato inventato: ogni cifra viene dai file dello studio o \u00e8 una somma, differenza o divisione calcolata da quei numeri, marcata \u00abcalcolato\u00bb. Ogni cifra porta il suo codice fonte <span class="src">[S12]</span>; il codice rimanda alla fonte pubblica registrata per quel numero.</p>
+    <p class="hero-note">Nessun numero \u00e8 stato inventato: ogni cifra viene dai file dello studio o \u00e8 una somma, differenza o divisione calcolata da quei numeri, marcata \u00abcalcolato\u00bb. Ogni cifra porta il suo codice fonte ${src('[S12]')}; il codice rimanda alla fonte pubblica registrata per quel numero.</p>
   </div>
 </section>`;
 
@@ -671,7 +675,7 @@ export function buildAtlante() {
       <div>
         <h3>Come \u00e8 fatto questo atlante</h3>
         <p>Un solo file HTML, senza connessione, senza cookie, senza tracciamenti e senza moduli da riempire.</p>
-        <p>Ogni numero viene da fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola) oppure \u00e8 una somma, differenza o divisione calcolata da quei numeri, marcata \u00abcalcolato\u00bb. I codici <span class="src">[S12]</span> rimandano alla fonte pubblica registrata per quel numero; i link non sono incorporati in questa pagina.</p>
+        <p>Ogni numero viene da fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola) oppure \u00e8 una somma, differenza o divisione calcolata da quei numeri, marcata \u00abcalcolato\u00bb. I codici ${src('[S12]')} rimandano alla fonte pubblica registrata per quel numero; i link non sono incorporati in questa pagina.</p>
       </div>
       <div>
         <h3>Limiti</h3>
@@ -697,6 +701,7 @@ a{color:var(--blue)}
 .skip:focus{left:12px;top:12px}
 :focus-visible{outline:3px solid var(--warm);outline-offset:3px}
 .src{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76em;letter-spacing:.01em;border:1px solid var(--line2);border-radius:3px;padding:.05em .35em;white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.35)}
+a.src{text-decoration:none}a.src:hover,a.src:focus-visible{border-color:currentColor;text-decoration:underline}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(24,32,31,.06);padding:.08em .3em;border-radius:3px}
 
 .topbar{position:sticky;top:0;z-index:50;background:rgba(244,238,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
@@ -1070,6 +1075,31 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       var el = document.getElementById(id);
       if (el) { spy.observe(el); }
     });
+  }
+  var srcBox = document.getElementById('elenco-fonti');
+  if (srcBox) {
+    document.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[href^="#fonte-"]') : null;
+      if (!a) { return; }
+      var id = (a.getAttribute('href') || '').slice(1);
+      var target = document.getElementById(id);
+      if (!target) { return; }
+      e.preventDefault();
+      if (!srcBox.open) { srcBox.open = true; }
+      var root = document.documentElement;
+      var prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      target.scrollIntoView({ block: 'center' });
+      root.style.scrollBehavior = prev;
+      if (window.history && history.replaceState) {
+        try { history.replaceState(null, '', '#' + id); } catch (err) { window.location.hash = id; }
+      }
+    });
+    var openSrcHash = function(){
+      if (!srcBox.open && (window.location.hash || '').indexOf('#fonte-') === 0) { srcBox.open = true; }
+    };
+    window.addEventListener('hashchange', openSrcHash);
+    openSrcHash();
   }
   var pbtn = document.getElementById('btn-print');
   if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }
