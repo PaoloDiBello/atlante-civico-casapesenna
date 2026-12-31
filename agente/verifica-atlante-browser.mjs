@@ -146,7 +146,7 @@ try {
     pageErrors.length = 0;
     await cdp.send('Page.reload', { ignoreCache: true });
     await sleep(120);
-    await waitFor(() => evaluate('document.readyState === "complete" && document.querySelectorAll("#claims .claim").length === 14'));
+    await waitFor(() => evaluate('document.readyState === "complete" && document.querySelectorAll("#claims .claim").length === 13'));
   }
   async function scrollThrough() {
     // IntersectionObserver callbacks arrive per frame; scroll in steps, then catch any block the observer missed
@@ -182,17 +182,17 @@ try {
 
   await reload();
 
-  await check('initial render: title, hero, 8 sections, 21 indicators, 14 public claims, no errors', async () => {
+  await check('initial render: title, hero, 8 sections, 21 indicators, 13 public claims, no errors', async () => {
     await scrollThrough();
     assert.equal(await evaluate('document.title'), 'Casapesenna — Atlante civico dei numeri');
     assert.equal(await evaluate('document.documentElement.lang'), 'it');
     assert.equal(await evaluate('document.querySelector("h1").innerText.replace(/\\s+/g, " ").trim()'), 'Casapesenna in numeri');
     assert.equal(await evaluate('document.querySelectorAll("main section").length'), 8);
     assert.equal(await evaluate('document.querySelectorAll(".nav a").length'), 8);
-    assert.equal(await evaluate('document.querySelectorAll("#claims .claim").length'), 14);
+    assert.equal(await evaluate('document.querySelectorAll("#claims .claim").length'), 13);
     assert.equal(await evaluate('document.querySelectorAll(".matrix .ind").length'), 21);
     assert.equal(await evaluate('document.querySelectorAll(".gaps .gapitem").length'), 16);
-    assert.equal(await evaluate('document.querySelectorAll(".claim").length === 14 && [...document.querySelectorAll(".claim")].every((c) => !c.hidden)'), true);
+    assert.equal(await evaluate('document.querySelectorAll(".claim").length === 13 && [...document.querySelectorAll(".claim")].every((c) => !c.hidden)'), true);
     assert.equal(await evaluate('document.querySelectorAll(".reveal:not(.in)").length'), 0);
     assert.deepEqual(pageErrors, []);
   });
@@ -203,7 +203,7 @@ try {
     assert.ok(requests.some((u) => u.startsWith('file:')), 'expected the file page request');
   });
 
-  await check('verdict filter: 4 wrong / 7 partly / 3 unconfirmed / 14 all, aria-pressed and live count update', async () => {
+  await check('verdict filter: 4 wrong / 7 partly / 2 unconfirmed / 13 all, aria-pressed and live count update', async () => {
     const state = () => evaluate(`(() => {
       const vis = [...document.querySelectorAll('#claims .claim')].filter((c) => !c.hidden && c.getClientRects().length > 0);
       return {
@@ -222,10 +222,10 @@ try {
     assert.equal(s.visible, 7); assert.deepEqual(s.verdicts, ['partly']); assert.equal(s.count, '7 affermazioni mostrate'); assert.deepEqual(s.pressed, ['partly']);
     await evaluate('document.querySelector(".fbtn[data-filter=unconfirmed]").click()');
     s = await state();
-    assert.equal(s.visible, 3); assert.deepEqual(s.verdicts, ['unconfirmed']); assert.equal(s.count, '3 affermazioni mostrate'); assert.deepEqual(s.pressed, ['unconfirmed']);
+    assert.equal(s.visible, 2); assert.deepEqual(s.verdicts, ['unconfirmed']); assert.equal(s.count, '2 affermazioni mostrate'); assert.deepEqual(s.pressed, ['unconfirmed']);
     await evaluate('document.querySelector(".fbtn[data-filter=all]").click()');
     s = await state();
-    assert.equal(s.visible, 14); assert.equal(s.count, '14 affermazioni mostrate'); assert.deepEqual(s.pressed, ['all']);
+    assert.equal(s.visible, 13); assert.equal(s.count, '13 affermazioni mostrate'); assert.deepEqual(s.pressed, ['all']);
     assert.ok(s.layoutHeight > 800, 'claims grid layout height');
     assert.deepEqual(pageErrors, []);
   });
@@ -320,7 +320,7 @@ try {
     await scrollThrough();
   });
 
-  await check('print A4: toolbar and filters hidden, all 14 claims printed, PDF is A4', async () => {
+  await check('print A4: toolbar and filters hidden, all 13 claims printed, PDF is A4', async () => {
     await evaluate('document.querySelector(".fbtn[data-filter=wrong]").click()');
     assert.equal(await evaluate('[...document.querySelectorAll(".claim")].filter((c) => !c.hidden).length'), 4);
     await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
@@ -338,7 +338,7 @@ try {
     assert.equal(p.topbar, 'none');
     assert.equal(p.filter, 'none');
     assert.equal(p.skip, 'none');
-    assert.equal(p.claimsDisplayed, 14);
+    assert.equal(p.claimsDisplayed, 13);
     assert.equal(p.revealOpacity, 0);
     const pdf = await cdp.send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true });
     const buf = Buffer.from(pdf.data, 'base64');

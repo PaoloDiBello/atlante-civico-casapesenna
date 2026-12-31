@@ -9,8 +9,9 @@
 //   - every number shown in prose, charts and cards comes from dati/serie.json or the
 //     named study files; Italian claim copy may not introduce a digit that is not in
 //     the English original record;
-//   - 21 indicators and 14 public claims are present, classified honestly (10/3/8 and 4/7/3);
-//     the three personal starting leads (rows 2-4) are excluded from the presentation;
+//   - 21 indicators and 13 public claims are present, classified honestly (10/3/8 and 4/7/2);
+//     the three personal starting leads (rows 2-4) and the withdrawn local saying (row 6)
+//     are excluded from the presentation;
 //   - sources: every bracket code or source badge exists in dati/fonti.json;
 //   - print A4, 390 px mobile, reduced motion and accessibility affordances are present;
 //   - the dashboard wiring (AGENTS.md, map, verifier allow-list) names these commands.
@@ -247,16 +248,18 @@ function runChecks(ctx) {
   });
 
   // 8. Claim cards and verdict counts.
-  add('14 public claim cards: one per public claim, verdicts match serie.json (4 wrong / 7 partly / 3 unconfirmed), personal leads excluded', (fail) => {
+  add('13 public claim cards: one per shown public claim, verdicts match serie.json (4 wrong / 7 partly / 2 unconfirmed), personal leads and row 6 excluded', (fail) => {
     if (serie.affermazioni.length !== 17) { fail('serie.json has ' + serie.affermazioni.length + ' claims'); }
-    const EXCLUDED = [2, 3, 4];
+    const EXCLUDED = [2, 3, 4, 6];
     const cards = parseClaimCards(html);
-    if (cards.length !== 14) { fail('expected 14 claim cards, found ' + cards.length); }
+    if (cards.length !== 13) { fail('expected 13 claim cards, found ' + cards.length); }
     const byN = new Map(cards.map((c) => [c.n, c]));
     if (byN.size !== cards.length) { fail('duplicate data-claim card'); }
-    for (const n of EXCLUDED) {
+    for (const n of [2, 3, 4]) {
       if (byN.has(n)) { fail('personal starting lead ' + n + ' must not be shown as a claim card'); }
     }
+    if (byN.has(6)) { fail('withdrawn local saying (row 6) must not be shown as a claim card'); }
+    if (/Costa brutta/i.test(text)) { fail('withdrawn local saying must not appear in atlante.html'); }
     const counts = { wrong: 0, partly: 0, unconfirmed: 0, unknown: 0 };
     for (const a of serie.affermazioni) {
       if (EXCLUDED.includes(a.numero)) { continue; }
@@ -269,23 +272,24 @@ function runChecks(ctx) {
       if (card.record.length < 30) { fail('claim ' + a.numero + ': record copy is missing'); }
       if (card.sources !== a.fonti_testo) { fail('claim ' + a.numero + ': sources line "' + card.sources + '" differs from serie.json fonti_testo "' + a.fonti_testo + '"'); }
     }
-    if (counts.wrong !== 4 || counts.partly !== 7 || counts.unconfirmed !== 3 || counts.unknown !== 0) {
+    if (counts.wrong !== 4 || counts.partly !== 7 || counts.unconfirmed !== 2 || counts.unknown !== 0) {
       fail('unexpected verdict counts: ' + JSON.stringify(counts));
     }
-    for (const label of ['4 sbagliate', '7 in parte', '3 non confermate']) {
+    for (const label of ['4 sbagliate', '7 in parte', '2 non confermate']) {
       if (!text.includes(label)) { fail('verdict summary missing "' + label + '"'); }
     }
-    if (!text.includes('4 sbagliate, 7 in parte vere, 3 non confermate')) { fail('section dek does not state 4 / 7 / 3'); }
-    if (!text.includes('Quattordici cose che si dicono')) { fail('claims section heading does not say 14'); }
+    if (!text.includes('4 sbagliate, 7 in parte vere, 2 non confermate')) { fail('section dek does not state 4 / 7 / 2'); }
+    if (!text.includes('Tredici cose che si dicono')) { fail('claims section heading does not say 13'); }
     if (/\bPaolo\b|\bDi Bello\b/i.test(text)) { fail('atlante.html must not name the author: a personal name is shown'); }
     if (/Testimonianza/i.test(text)) { fail('personal starting leads must not be presented as testimony'); }
     if (!text.includes('spunti personali iniziali')) { fail('claims note must explain that the three personal starting leads are excluded'); }
+    if (!text.includes('un detto locale non confermato')) { fail('claims note must explain that a withdrawn local saying is excluded'); }
   });
 
   // 9. No invented digits in Italian claim copy.
   add('claim copy: no digit in Italian copy is absent from the English original record', (fail) => {
     const cards = parseClaimCards(html);
-    if (cards.length !== 14) { fail('cannot check claim copy: expected 14 cards, found ' + cards.length); return; }
+    if (cards.length !== 13) { fail('cannot check claim copy: expected 13 cards, found ' + cards.length); return; }
     for (const card of cards) {
       const a = serie.affermazioni.find((x) => x.numero === card.n);
       if (!a) { fail('claim ' + card.n + ' is not in serie.json'); continue; }
@@ -309,11 +313,11 @@ function runChecks(ctx) {
     const pressed = btns.filter((m) => m[2] === 'true').length;
     if (pressed !== 1 || btns[0][2] !== 'true') { fail('exactly the "all" filter must start pressed'); }
     const labels = btns.map((m) => stripTags(m[3]));
-    if (!labels[0].includes('14') || !labels[1].includes('4') || !labels[2].includes('7') || !labels[3].includes('3')) { fail('filter button counts are wrong: ' + JSON.stringify(labels)); }
+    if (!labels[0].includes('13') || !labels[1].includes('4') || !labels[2].includes('7') || !labels[3].includes('2')) { fail('filter button counts are wrong: ' + JSON.stringify(labels)); }
     const script = (html.match(/<script>([\s\S]*?)<\/script>/) || ['', ''])[1];
     if (!/data-verdict/.test(script) || !/c\.hidden = !ok/.test(script)) { fail('inline script does not filter cards by data-verdict'); }
     if (!/aria-pressed/.test(script) || !/affermazioni mostrate/.test(script)) { fail('inline script does not update aria-pressed and the live count'); }
-    if (!/id="claim-count" aria-live="polite">14 affermazioni mostrate</.test(html)) { fail('missing initial live count text'); }
+    if (!/id="claim-count" aria-live="polite">13 affermazioni mostrate</.test(html)) { fail('missing initial live count text'); }
     if (!/affermazione mostrata/.test(script)) { fail('singular live count wording missing'); }
     if (!/@media print\{[\s\S]*?\.claim\[hidden\]\{display:block !important\}/.test(html)) { fail('print CSS must show all filtered claims'); }
   });
@@ -480,7 +484,8 @@ const SELF_TESTS = [
   { expect: 'source badge', desc: 'cite a non-existent source code in a badge', mutate: (c) => { c.html = c.html.replace('<span class="src">[S2]</span>', '<span class="src">[Z99]</span>'); } },
   { expect: 'key numbers', desc: 'change the 30.21% breast screening value', mutate: (c) => { c.html = c.html.split('30,21%').join('30,00%'); } },
   { expect: '21-indicator matrix', desc: 'misclassify indicator S16 as having a code', mutate: (c) => { c.html = c.html.replace('<article class="ind nocode" data-ind="S16">', '<article class="ind code" data-ind="S16">'); } },
-  { expect: '14 public claim cards', desc: 'drop claim card 17', mutate: (c) => { c.html = c.html.replace(/<article class="claim [a-z]+" data-verdict="[a-z]+" data-claim="17">[\s\S]*?<\/article>/, ''); } },
+  { expect: 'public claim cards', desc: 'drop claim card 17', mutate: (c) => { c.html = c.html.replace(/<article class="claim [a-z]+" data-verdict="[a-z]+" data-claim="17">[\s\S]*?<\/article>/, ''); } },
+  { expect: 'public claim cards', desc: 'reinsert the withdrawn local-saying card 6', mutate: (c) => { c.html = c.html.replace('<div class="claims" id="claims">', '<div class="claims" id="claims"><article class="claim unconfirmed" data-verdict="unconfirmed" data-claim="6"><header class="claim-head"><span class="cnum">06</span><span class="chip unconfirmed">Non confermato</span></header><h3 class="cstmt">\u00abCosta brutta.\u00bb (modo di dire locale sul paese)</h3><p class="cverd"><strong>Non confermato</strong> \u2014 Un detto o un ricordo, non una prova.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Non trovato in nessuna fonte pubblicata. \u00c8 un detto o un ricordo, non una prova.</p><p class="csrc">Fonti: [H4, H5]</p></article>'); } },
   { expect: 'claim copy', desc: 'invent a digit in claim 1 copy', mutate: (c) => { c.html = c.html.replace('Il divario è reale ma è di 4,9 punti, non di 15.', 'Il divario è reale ma è di 4,9 punti, non di 25.'); } },
   { expect: 'verdict filter', desc: 'remove the wrong-verdict filter button', mutate: (c) => { c.html = c.html.replace(/<button type="button" class="fbtn" data-filter="wrong"[^>]*>[\s\S]*?<\/button>/, ''); } },
   { expect: '16 open gaps', desc: 'drop the last open-gap item', mutate: (c) => { c.html = c.html.replace(/<li class="gapitem"><span class="gnum">16<\/span>[\s\S]*?<\/li>/, ''); } },

@@ -127,7 +127,7 @@ export function buildAtlante() {
   if (N.inside !== 534) { fail('inside workers should be 534'); }
 
   // -------------------------------------------------------------------------
-  // 3. Italian translations of the 14 public claims (personal starting leads #2-#4 are not shown; numbers checked token by token).
+  // 3. Italian translations of the 13 public claims shown (personal starting leads #2-#4 and the withdrawn local-saying row #6 are not shown; numbers checked token by token).
   // -------------------------------------------------------------------------
   const CAT = {
     wrong: { label: 'Sbagliato', plural: 'Sbagliate', cls: 'wrong' },
@@ -150,11 +150,6 @@ export function buildAtlante() {
       stmt: '\u00abLa scuola media si chiama \u201cGiovanni XXIII\u201d.\u00bb (nome usato in paese)',
       verdict: 'Nessun atto pubblico con quel nome.',
       record: 'La scuola si chiama \u201cPascoli\u201d (CEMM89601E): \u00e8 il nome nel registro nazionale delle scuole (Scuola in Chiaro) e sul sito della scuola, e il Comune lo conferma in Consiglio. \u201cGiovanni XXIII\u201d non \u00e8 stato trovato nei documenti pubblici.'
-    },
-    6: {
-      stmt: '\u00abCosta brutta.\u00bb (modo di dire locale sul paese)',
-      verdict: 'Un detto o un ricordo, non una prova.',
-      record: 'Non trovato in nessuna fonte pubblicata. \u00c8 un detto o un ricordo, non una prova.'
     },
     7: {
       stmt: '\u00abIl paese si sta spopolando.\u00bb',
@@ -215,11 +210,13 @@ export function buildAtlante() {
 
   // Personal starting leads (rows 2-4: the author's own memories, given as investigation
   // prompts) are not public claims and are not shown in this presentation page.
-  const EXCLUDED_LEADS = new Set([2, 3, 4]);
-  for (const n of EXCLUDED_LEADS) {
-    if (!serie.affermazioni.some((a) => a.numero === n)) { fail('expected personal lead row ' + n + ' in serie.json'); }
+  // Row 6 (the local saying "Costa brutta") was removed from this page at the author's
+  // request; it stays in the study record and in the evidence pack.
+  const EXCLUDED_CLAIMS = new Set([2, 3, 4, 6]);
+  for (const n of EXCLUDED_CLAIMS) {
+    if (!serie.affermazioni.some((a) => a.numero === n)) { fail('expected excluded row ' + n + ' in serie.json'); }
   }
-  const claims = serie.affermazioni.filter((c) => !EXCLUDED_LEADS.has(c.numero)).map((c) => {
+  const claims = serie.affermazioni.filter((c) => !EXCLUDED_CLAIMS.has(c.numero)).map((c) => {
     const it = CLAIMS_IT[c.numero];
     if (!it) { fail('missing Italian copy for claim ' + c.numero); }
     const allowed = new Set([
@@ -232,10 +229,10 @@ export function buildAtlante() {
     const cat = catOf(c.verdetto);
     return { n: c.numero, cat, ...it, fonti: c.fonti_testo };
   }).sort((a, b) => a.n - b.n);
-  if (claims.length !== 14) { fail('expected 14 public claims, got ' + claims.length); }
+  if (claims.length !== 13) { fail('expected 13 public claims, got ' + claims.length); }
   const catCount = { wrong: 0, partly: 0, unconfirmed: 0 };
   claims.forEach((c) => { catCount[c.cat]++; });
-  if (catCount.wrong !== 4 || catCount.partly !== 7 || catCount.unconfirmed !== 3) { fail('unexpected verdict counts'); }
+  if (catCount.wrong !== 4 || catCount.partly !== 7 || catCount.unconfirmed !== 2) { fail('unexpected verdict counts'); }
 
   // -------------------------------------------------------------------------
   // 4. Indicator matrix: every one of the 21 indicators, classified honestly.
@@ -622,7 +619,7 @@ export function buildAtlante() {
   const secVerita = `
 <section class="sec alt" id="verita" aria-labelledby="h-verita">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-verita">Quattordici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate.</p></div></div>
+    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-verita">Tredici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate.</p></div></div>
     <div class="verdictbar reveal" role="img" aria-label="${claims.length} affermazioni: ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate">
       <span class="vb wrong" style="width:${(catCount.wrong / claims.length * 100).toFixed(2)}%">${catCount.wrong} sbagliate</span>
       <span class="vb partly" style="width:${(catCount.partly / claims.length * 100).toFixed(2)}%">${catCount.partly} in parte</span>
@@ -636,7 +633,7 @@ export function buildAtlante() {
       <span class="count" id="claim-count" aria-live="polite">${claims.length} affermazioni mostrate</span>
     </div>
     <div class="claims" id="claims">${claimCards}</div>
-    <p class="chart-note">Le ${claims.length} affermazioni sono le affermazioni pubbliche verificate una per una contro i documenti. I numeri sono gli stessi del testo originale; la traduzione italiana \u00e8 fedele e ogni cifra \u00e8 controllata. Tre spunti personali iniziali (nati come piste di verifica e non come affermazioni pubbliche) sono esclusi da questa pagina.</p>
+    <p class="chart-note">Le ${claims.length} affermazioni mostrate sono state verificate una per una contro i documenti. I numeri sono gli stessi del testo originale; la traduzione italiana \u00e8 fedele e ogni cifra \u00e8 controllata. Tre spunti personali iniziali (nati come piste di verifica e non come affermazioni pubbliche) e un detto locale non confermato sono esclusi da questa pagina.</p>
   </div>
 </section>`;
 
@@ -1085,7 +1082,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Casapesenna — Atlante civico dei numeri</title>
-<meta name="description" content="Atlante civico di Casapesenna: 336 fonti, 21 indicatori, 14 luoghi comuni verificati, 16 domande aperte. Dati pubblici, nessun modulo da riempire.">
+<meta name="description" content="Atlante civico di Casapesenna: 336 fonti, 21 indicatori, 13 luoghi comuni verificati, 16 domande aperte. Dati pubblici, nessun modulo da riempire.">
 <style>${css}</style>
 </head>
 <body>

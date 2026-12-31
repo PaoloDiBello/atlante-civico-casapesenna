@@ -10,7 +10,7 @@ Repository: `PaoloDiBello/atlante-civico-casapesenna` · l'atlante è anche un f
 
 ## In English
 
-**Civic Atlas of Casapesenna** — an independent public-data study of Casapesenna (Caserta, Italy), published as one self-contained HTML page that works offline. It brings together **336 cited sources**, **21 tracked indicators** (10 with a source code, 3 a number without code, 8 not published), **14 public claims checked one by one** (4 wrong, 7 partly true, 3 unconfirmed) and **16 open questions**. Every number carries a source code or an explicit label; missing data is shown as missing, never as zero or success.
+**Civic Atlas of Casapesenna** — an independent public-data study of Casapesenna (Caserta, Italy), published as one self-contained HTML page that works offline. It brings together **336 cited sources**, **21 tracked indicators** (10 with a source code, 3 a number without code, 8 not published), **13 public claims checked one by one** (4 wrong, 7 partly true, 2 unconfirmed) and **16 open questions**. Every number carries a source code or an explicit label; missing data is shown as missing, never as zero or success.
 
 The repository also contains the full study, a machine-readable evidence pack (`dati/`), six offline field tools and **17 zero-dependency test suites** (pure-logic checks, mutation self-tests and headless Chrome CDP browser tests). The atlas is generated deterministically from the evidence pack; a build-time assertion fails if a number, label or source code drifts. No tracking, cookies, network requests, forms or personal data.
 
@@ -28,7 +28,7 @@ The repository also contains the full study, a machine-readable evidence pack (`
 | Tempi di pagamento ai fornitori (2025) | **126 giorni** (la legge prevede 30 giorni) [Part A1.2] |
 | Beni confiscati (2023) | **31** [S91] |
 
-L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **14 affermazioni pubbliche controllate una per una** (4 sbagliate, 7 in parte vere, 3 non confermate) e **16 domande ancora aperte**. Ogni numero porta il suo codice fonte; ogni calcolo è marcato «calcolato».
+L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **13 affermazioni pubbliche controllate una per una** (4 sbagliate, 7 in parte vere, 2 non confermate) e **16 domande ancora aperte**. Ogni numero porta il suo codice fonte; ogni calcolo è marcato «calcolato».
 
 ## Cosa c'è nel repository
 
@@ -42,14 +42,14 @@ L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **14 affermazioni 
 ## Come è fatto
 
 - **Atlante generato, non scritto a mano.** `agente/costruisci-atlante.mjs` legge il pacchetto dati e produce un unico file HTML con CSS e JavaScript inline: nessuna richiesta di rete, nessun cookie, nessun modulo, nessuna libreria esterna. Le sezioni sono visibili anche senza JavaScript; il filtro è un miglioramento progressivo.
-- **Controlli che non si accontentano di passare.** `agente/verifica-atlante.mjs` esegue 18 controlli statici e un `--self-test` di 20 mutazioni (rompe di proposito il file per verificare che i test se ne accorgano); `agente/verifica-atlante-browser.mjs` esegue 10 controlli in Chrome headless via CDP: filtro delle affermazioni, schermata 390 px, stampa A4. I kit hanno test di logica pura e test browser con lo stesso schema. `agente/verifica-coerenza.mjs` e `agente/verifica-dati.mjs` impediscono che un numero corretto torni indietro o che due file si contraddicano.
+- **Controlli che non si accontentano di passare.** `agente/verifica-atlante.mjs` esegue 18 controlli statici e un `--self-test` di 21 mutazioni (rompe di proposito il file per verificare che i test se ne accorgano); `agente/verifica-atlante-browser.mjs` esegue 10 controlli in Chrome headless via CDP: filtro delle affermazioni, schermata 390 px, stampa A4. I kit hanno test di logica pura e test browser con lo stesso schema. `agente/verifica-coerenza.mjs` e `agente/verifica-dati.mjs` impediscono che un numero corretto torni indietro o che due file si contraddicano.
 - **Zero dipendenze.** Solo Node 22 o superiore. I test browser parlano direttamente con Chrome/Edge tramite CDP; non serve `npm install`.
 
 ## Cosa è verificato e cosa no
 
 Ogni numero ha un'etichetta: **FOUND** (trovato in una fonte), **NOT FOUND**, **INFERRED**, **ASSUMPTION**, **PROJECTION**. Lo studio non inventa cifre: se un dato non è pubblicato, lo dice.
 
-Dei **21 indicatori** seguiti: 10 hanno un numero con codice fonte, 3 hanno un numero senza codice (S16, S18, S21), 8 non sono pubblicati. Delle **14 affermazioni pubbliche** controllate: 4 sono sbagliate, 7 in parte vere, 3 non confermate. Tre spunti personali iniziali (righe 2–4 della tabella dello studio, nati come piste di verifica) sono esclusi dalla presentazione.
+Dei **21 indicatori** seguiti: 10 hanno un numero con codice fonte, 3 hanno un numero senza codice (S16, S18, S21), 8 non sono pubblicati. Delle **13 affermazioni pubbliche** mostrate: 4 sono sbagliate, 7 in parte vere, 2 non confermate. Tre spunti personali iniziali (righe 2–4 della tabella dello studio, nati come piste di verifica) e un detto locale non confermato (riga 6) sono esclusi dalla presentazione.
 
 Non è una campagna politica, non è un documento ufficiale del Comune e non contiene dati personali di terzi o di minori.
 
@@ -61,7 +61,7 @@ Serve Node 22 o superiore, nessuna dipendenza da installare:
 node agente/verifica-tutto.mjs
 ```
 
-Esegue tutte le 17 suite: coerenza dello studio, integrità del pacchetto dati, atlante (18 controlli statici + 20 mutazioni + 10 controlli in browser headless) e i sei kit. Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
+Esegue tutte le 17 suite: coerenza dello studio, integrità del pacchetto dati, atlante (18 controlli statici + 21 mutazioni + 10 controlli in browser headless) e i sei kit. Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
 
 ## Nome e identità
 
