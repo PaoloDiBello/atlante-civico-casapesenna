@@ -11,7 +11,8 @@ Independent civic study of Casapesenna (Caserta), offline field kits and a gener
 ## Data flow
 - Study `.md` → `agente/costruisci-dati.mjs` → `dati/` (`fonti.json`, `serie.json`, `domande.json`, `10-numeri.md`). `dati/` is a compiled mirror: never hand-edit it; `verifica-dati.mjs` fails on drift.
 - `dati/` + study targets → `agente/costruisci-atlante.mjs` → `atlante.html`, then copy byte-identical to `index.html`.
-- Six kits (`kit-*/`) are single offline HTML files with versioned `localStorage`, CSV/JSON export, A4 print and 390 px mobile. They are field tools, not the product; tested with sample data only.
+- Six kits (`kit-*/`) are field tools; each page is a single offline HTML file with versioned `localStorage`, CSV/JSON export, A4 print and 390 px mobile. Tested with sample data only; not the product.
+- `kit-differenziata` has two pages, each with its own key and browser test: `pagina-dati.html` (`verifica-browser.mjs`) and `zone.html` for the two initial door-to-door zones and the reports view (`verifica-zone-browser.mjs`).
 
 ## Hard boundaries
 - No invented numbers, no personal data of third parties or minors, no contacting real people, no spending, no push without an explicit user instruction.

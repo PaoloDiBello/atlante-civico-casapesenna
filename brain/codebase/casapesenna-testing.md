@@ -1,7 +1,7 @@
 # Casapesenna testing — proof and traps
 
-- One-command proof: `node agente/verifica-tutto.mjs` (17 suites; reads commands from `AGENTS.md` `## Tests`). Current counts live in `agente/STATO.md`; expected result is `0 failed`. Quote the exact result; never reuse an older run (L15).
-- Logic and static suites come with a `--self-test` mutation pass; UI suites run headless Chrome via CDP (`verifica-atlante-browser.mjs`, `kit-*/verifica-browser.mjs`).
+- One-command proof: `node agente/verifica-tutto.mjs` (19 suites; reads commands from `AGENTS.md` `## Tests`). Current counts live in `agente/STATO.md`; expected result is `0 failed`. Quote the exact result; never reuse an older run (L15).
+- Logic and static suites come with a `--self-test` mutation pass; UI suites run headless Chrome via CDP (`verifica-atlante-browser.mjs`, each kit's `verifica-browser.mjs`, plus `kit-differenziata/verifica-zone-browser.mjs` for the zones page).
 - Never weaken or skip a test: fix the product, or justify a changed expectation in writing (L10). A check that cannot fail is worse than none (L14).
 - Tests mirror the study: baselines, gates and quoted sentences are asserted against `the-solution.md` / `cause-profonde.md`, not hard-coded silently (L9, L19).
 - Generated artifacts get build-time assertions plus a byte-drift test (L25).
