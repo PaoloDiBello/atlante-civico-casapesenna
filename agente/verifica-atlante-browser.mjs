@@ -242,28 +242,31 @@ try {
 
   await check('indicator filter: 10 code / 3 nocode / 8 gap / 21 all, aria-pressed and live count; progress bar follows scroll', async () => {
     const state = () => evaluate(`(() => {
-      const vis = [...document.querySelectorAll('.matrix .ind')].filter((c) => !c.hidden && c.getClientRects().length > 0);
+      const all = [...document.querySelectorAll('.matrix .ind')];
+      const vis = all.filter((c) => c.getClientRects().length > 0);
       return {
         visible: vis.length,
+        hidden: all.filter((c) => c.hidden).length,
+        hiddenWithBox: all.filter((c) => c.hidden && c.getClientRects().length > 0).length,
         statuses: [...new Set(vis.flatMap((c) => [...c.classList].filter((x) => x !== 'ind')))],
         count: document.getElementById('ind-count').textContent,
         pressed: [...document.querySelectorAll('.ibtn')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-ind'))
       };
     })()`);
     let s = await state();
-    assert.equal(s.visible, 21); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
+    assert.equal(s.visible, 21); assert.equal(s.hidden, 0); assert.equal(s.hiddenWithBox, 0); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
     await evaluate('document.querySelector(".ibtn[data-ind=code]").click()');
     s = await state();
-    assert.equal(s.visible, 10); assert.deepEqual(s.statuses, ['code']); assert.equal(s.count, '10 indicatori mostrati'); assert.deepEqual(s.pressed, ['code']);
+    assert.equal(s.visible, 10); assert.equal(s.hidden, 11); assert.equal(s.hiddenWithBox, 0); assert.deepEqual(s.statuses, ['code']); assert.equal(s.count, '10 indicatori mostrati'); assert.deepEqual(s.pressed, ['code']);
     await evaluate('document.querySelector(".ibtn[data-ind=nocode]").click()');
     s = await state();
-    assert.equal(s.visible, 3); assert.deepEqual(s.statuses, ['nocode']); assert.equal(s.count, '3 indicatori mostrati'); assert.deepEqual(s.pressed, ['nocode']);
+    assert.equal(s.visible, 3); assert.equal(s.hidden, 18); assert.equal(s.hiddenWithBox, 0); assert.deepEqual(s.statuses, ['nocode']); assert.equal(s.count, '3 indicatori mostrati'); assert.deepEqual(s.pressed, ['nocode']);
     await evaluate('document.querySelector(".ibtn[data-ind=gap]").click()');
     s = await state();
-    assert.equal(s.visible, 8); assert.deepEqual(s.statuses, ['gap']); assert.equal(s.count, '8 indicatori mostrati'); assert.deepEqual(s.pressed, ['gap']);
+    assert.equal(s.visible, 8); assert.equal(s.hidden, 13); assert.equal(s.hiddenWithBox, 0); assert.deepEqual(s.statuses, ['gap']); assert.equal(s.count, '8 indicatori mostrati'); assert.deepEqual(s.pressed, ['gap']);
     await evaluate('document.querySelector(".ibtn[data-ind=all]").click()');
     s = await state();
-    assert.equal(s.visible, 21); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
+    assert.equal(s.visible, 21); assert.equal(s.hidden, 0); assert.equal(s.hiddenWithBox, 0); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
     await evaluate('(() => { const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, r.scrollHeight); r.style.scrollBehavior = ""; })()');
     await waitFor(() => evaluate('(() => { const m = /scaleX\\(([\\d.]+)\\)/.exec(document.getElementById("progress-fill").style.transform); return !!m && Number(m[1]) > 0.9; })()'), 2500);
     await evaluate('(() => { const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, 0); r.style.scrollBehavior = ""; })()');

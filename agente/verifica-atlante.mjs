@@ -268,6 +268,9 @@ function runChecks(ctx) {
     const iscript = (html.match(/<script>([\s\S]*?)<\/script>/) || ['', ''])[1];
     if (!/querySelectorAll\('\.ibtn'\)/.test(iscript) || !/classList\.contains\(f\)/.test(iscript) || !/indicatore mostrato/.test(iscript) || !/indicatori mostrati/.test(iscript)) { fail('inline script does not filter the indicator matrix by status'); }
     if (!/id="ind-count" aria-live="polite">21 indicatori mostrati</.test(html)) { fail('missing initial indicator live count text'); }
+    const screenInd = html.indexOf('.ind[hidden]{display:none}');
+    const printInd = html.indexOf('@media print{');
+    if (screenInd < 0 || printInd < 0 || screenInd > printInd) { fail('screen CSS must hide filtered indicator cards before the print block (.ind uses display:flex, so [hidden] needs display:none)'); }
     if (!/@media print\{[\s\S]*?\.ind\[hidden\]\{display:flex !important\}/.test(html)) { fail('print CSS must show all filtered indicators'); }
   });
 
