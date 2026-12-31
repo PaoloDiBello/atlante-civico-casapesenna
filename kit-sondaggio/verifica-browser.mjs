@@ -222,7 +222,7 @@ try {
     assert.equal(await text('v-done'), '0 / 15');
     assert.equal(await text('s-done'), 'compilate: 0 · da controllare: 0');
     assert.equal(await text('v-range'), '300–400');
-    assert.ok((await text('s-range')).includes('the-solution.md §7'), await text('s-range'));
+    assert.ok((await text('s-range')).includes('piano dello studio §7'), await text('s-range'));
     assert.equal(await text('v-draft'), 'BOZZA');
     assert.ok((await text('s-draft')).includes("da rivedere con uno psicologo o sociologo prima dell'uso"), await text('s-draft'));
     assert.equal(await evaluate(`document.querySelectorAll('#qgrid .qcard').length`), 15);

@@ -306,6 +306,36 @@ export function buildAtlante() {
   const lettoIl = fonti.fonti.filter((f) => f.letto_il).length;
   if (senzaUrl !== 10 || lettoIl !== 33) { fail('unexpected source metadata counts'); }
 
+  // Full source list (section 08, collapsible): one item per source, grouped by family.
+  // URLs are cut out: the page stays offline, and the verifier forbids http(s) links in the file.
+  const cleanSrc = (t) => {
+    const i = t.search(/https?:\/\//);
+    let s = i >= 0 ? t.slice(0, i) : t;
+    s = s.replace(/\[\s*\]/g, '').replace(/\s+/g, ' ').replace(/[\s;,:\u2013\u2014-]+$/, '').trim();
+    return s;
+  };
+  const srcMarkup = (t) => esc(cleanSrc(t))
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  const srcByFam = {};
+  for (const f of fonti.fonti) { (srcByFam[f.famiglia] = srcByFam[f.famiglia] || []).push(f); }
+  let srcCount = 0;
+  const srcFamilies = famEntries.map(([k, v]) => {
+    const list = (srcByFam[k] || []).slice().sort((a, b) => parseInt(a.id.slice(1), 10) - parseInt(b.id.slice(1), 10));
+    if (list.length !== v) { fail('source list family count differs from fonti.json: ' + k); }
+    const items = list.map((f) => {
+      srcCount++;
+      if (!cleanSrc(f.testo)) { fail('empty source text for ' + f.id); }
+      const noUrl = f.senza_url && f.motivo_senza_url
+        ? ' <span class="srcnourl">senza URL: ' + esc(f.motivo_senza_url) + '</span>'
+        : '';
+      return '<li id="fonte-' + esc(f.id) + '"><span class="src">[' + esc(f.id) + ']</span> ' + srcMarkup(f.testo) + noUrl + '</li>';
+    }).join('');
+    return '<div class="srcfam"><h3><span class="famlet">' + esc(k) + '</span> ' + v + ' fonti</h3><ul class="srcitems">' + items + '</ul></div>';
+  }).join('');
+  if (srcCount !== 336 || srcCount !== fonti.totale) { fail('source list should contain all 336 sources, got ' + srcCount); }
+  if (/https?:\/\//i.test(srcFamilies)) { fail('source list still contains a URL'); }
+
   // -------------------------------------------------------------------------
   // 7. Small chart builders (plain HTML + CSS, no libraries, no SVG needed).
   // -------------------------------------------------------------------------
@@ -340,7 +370,7 @@ export function buildAtlante() {
   const hero = `
 <section class="hero" id="top">
   <div class="wrap">
-    <p class="kicker">Atlante civico <span class="dot">\u00b7</span> dati pubblici <span class="dot">\u00b7</span> 30 dicembre 2026</p>
+    <p class="kicker">Atlante civico <span class="dot">\u00b7</span> dati pubblici <span class="dot">\u00b7</span> 31 dicembre 2026</p>
     <h1>Casapesenna<br><em>in numeri</em></h1>
     <p class="lede">Un ritratto del paese costruito solo con dati pubblici e fonti citate: ${fonti.totale} fonti, ${indicatori.length} indicatori seguiti, ${claims.length} luoghi comuni verificati uno per uno, ${GAPS_IT.length} domande ancora senza risposta.</p>
     <div class="hero-stats">
@@ -635,6 +665,11 @@ export function buildAtlante() {
     <div class="srcchart reveal" role="img" aria-label="Fonti per famiglia: ${famEntries.map(([k, v]) => k + ' ' + v).join(', ')}">
       ${famBars}
     </div>
+    <details class="srclist reveal" id="elenco-fonti">
+      <summary>Tutte le ${fonti.totale} fonti, famiglia per famiglia</summary>
+      <p class="srcnote">L\u2019elenco completo delle fonti, una riga per codice. Il testo \u00e8 quello registrato per ogni fonte. Gli indirizzi web non sono in questa pagina: il file resta offline. Per trovare un documento, cerca il titolo o l\u2019ente in un motore di ricerca.</p>
+      <div class="srcfamilies">${srcFamilies}</div>
+    </details>
     <div class="method reveal">
       <div>
         <h3>Come \u00e8 fatto questo atlante</h3>
@@ -643,10 +678,10 @@ export function buildAtlante() {
       </div>
       <div>
         <h3>Limiti</h3>
-        <p>I dati sono quelli dello studio al 26 dicembre 2026. Dove una fonte manca, la pagina lo dice: \u00abnon pubblicato\u00bb non \u00e8 zero. Le percentuali marcate \u00abcalcolato\u00bb sono semplici divisioni o differenze tra i due numeri citati. Questo atlante \u00e8 un ritratto civico, non un documento ufficiale del Comune. Ultimo aggiornamento: 30 dicembre 2026.</p>
+        <p>I dati sono quelli dello studio al 26 dicembre 2026. Dove una fonte manca, la pagina lo dice: \u00abnon pubblicato\u00bb non \u00e8 zero. Le percentuali marcate \u00abcalcolato\u00bb sono semplici divisioni o differenze tra i due numeri citati. Questo atlante \u00e8 un ritratto civico, non un documento ufficiale del Comune. Ultimo aggiornamento: 31 dicembre 2026.</p>
       </div>
     </div>
-    <p class="colophon">Atlante civico di Casapesenna \u00b7 dati al 26 dicembre 2026 \u00b7 aggiornato il 30 dicembre 2026 \u00b7 nessun dato personale.</p>
+    <p class="colophon">Atlante civico di Casapesenna \u00b7 dati al 26 dicembre 2026 \u00b7 aggiornato il 31 dicembre 2026 \u00b7 nessun dato personale.</p>
   </div>
 </footer>`;
 
@@ -862,6 +897,19 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .ffill{display:block;width:100%;background:#e7b9a2;border-radius:2px 2px 0 0;transition:height .8s ease}
 .fval{font-family:Georgia,serif;font-size:1.05rem;color:var(--paper);font-variant-numeric:tabular-nums}
 .fname{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:#d6ccba}
+.srclist{border:1px solid rgba(244,238,225,.28);border-radius:6px;margin:0 0 30px;background:rgba(244,238,225,.04)}
+.srclist>summary{cursor:pointer;padding:14px 18px;font-size:.92rem;color:var(--paper);font-weight:600}
+.srclist>summary:hover{color:#e7b9a2}
+.srclist[open]>summary{border-bottom:1px solid rgba(244,238,225,.2)}
+.srcnote{margin:0;padding:14px 18px 0;font-size:.82rem;color:#c8beac;line-height:1.6}
+.srcfamilies{padding:2px 18px 16px}
+.srcfam{margin-top:18px}
+.srcfam h3{margin:0 0 8px;font-size:1.02rem;color:var(--paper);display:flex;align-items:center;gap:8px;font-weight:400}
+.famlet{display:inline-flex;align-items:center;justify-content:center;min-width:1.7em;padding:1px 7px;border:1px solid rgba(244,238,225,.5);border-radius:4px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.8rem;color:#efe7d8;background:rgba(255,255,255,.05)}
+.srcitems{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.srcitems li{font-size:.82rem;line-height:1.5;color:#ddd3c1}
+.srcitems li .src{margin-right:4px}
+.srcnourl{color:#b6ac9a;font-style:italic}
 .method{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid rgba(244,238,225,.2);padding-top:26px}
 .method h3{margin:0 0 8px;color:var(--paper);font-size:1.15rem}
 .method p{margin:0 0 10px;font-size:.86rem;color:#c8beac;line-height:1.6}
@@ -947,6 +995,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .foot .snum,.foot .sechead h2,.foot .dek,.foot .chart-note,.method h3,.method p,.colophon,.fval,.fname{color:#000}
   .foot code{background:#eee;color:#000}
   .foot .src{color:#000;border-color:#666;background:#fff}
+  .srclist{border-color:#999;background:#fff}
+  .srclist>summary,.srcitems li,.srcfam h3,.famlet,.srcnote,.srcnourl{color:#000}
+  .famlet{border-color:#666;background:#eee}
   .ffill{background:#555}
   .srcchart{border-color:#000;height:110pt}
   .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}

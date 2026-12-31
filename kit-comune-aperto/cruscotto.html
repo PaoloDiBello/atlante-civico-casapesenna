@@ -228,7 +228,7 @@
       <p class="small muted" style="margin:8px 0 0">Regola: non cambiare piano perché i primi 6 mesi sono lenti. Cambia prima solo se il partner è un muro (2 «no» su 5 e nessun movimento dopo 6 mesi), il contraente crolla, i soldi vengono cancellati o la persona che guida il progetto se ne va.</p>
     </div>
   </div>
-  <p class="small muted">Fonti e soglie: <code>the-solution.md</code> §6 e §9, <code>debug-primi-principi.md</code> §4 e §7, <code>sistema-e-bug.md</code> B01–B12. Ogni numero inserito qui è un dato del gruppo civico, non un dato ufficiale: indica sempre fonte e data.</p>
+  <p class="small muted">Fonti e soglie: piano dello studio §6 e §9, principi del debug civico §4 e §7, elenco dei bug del Comune B01–B12. Ogni numero inserito qui è un dato del gruppo civico, non un dato ufficiale: indica sempre fonte e data.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -318,14 +318,14 @@
       </fieldset>
     </div>
     <div class="verdict" id="lt-verdict" role="status" aria-live="polite"></div>
-    <p class="small muted" style="margin:0">Atteso dagli studi sulle lettere di sollecito: circa +3–7 punti (<code>casi-proven.md</code> A1). Un risultato nullo o negativo è un risultato: si pubblica lo stesso. L'intervallo di confidenza è approssimato e serve a non scambiare il rumore per un effetto.</p>
+    <p class="small muted" style="margin:0">Atteso dagli studi sulle lettere di sollecito: circa +3–7 punti (casi provati, A1). Un risultato nullo o negativo è un risultato: si pubblica lo stesso. L'intervallo di confidenza è approssimato e serve a non scambiare il rumore per un effetto.</p>
   </div>
 </section>
 
 <!-- ===================================================================== -->
 <section id="cruscotto">
   <h2>5. Cruscotto — i 21 numeri da pubblicare</h2>
-  <p class="small muted">Baseline e fonti sono quelli dello studio (<code>the-solution.md</code> §6). Compila «Valore attuale», «Data» e «Stato» quando il dato arriva. Se un numero manca, lascialo vuoto: lo stato «Dato mancante» è già un'informazione.</p>
+  <p class="small muted">Baseline e fonti sono quelli dello studio (piano dello studio §6). Compila «Valore attuale», «Data» e «Stato» quando il dato arriva. Se un numero manca, lascialo vuoto: lo stato «Dato mancante» è già un'informazione.</p>
   <div class="cards">
     <div class="card"><div class="k">Dati pubblicati</div><div class="v" id="score-pub">0 / 21</div><div class="s">valore + data inseriti</div></div>
     <div class="card ok"><div class="k">Raggiunti</div><div class="v" id="score-reached">0</div></div>
@@ -346,7 +346,7 @@
 <!-- ===================================================================== -->
 <section id="bug">
   <h2>6. Registro dei bug — B01–B12</h2>
-  <p class="small muted">I 12 bug del Comune da <code>sistema-e-bug.md</code>. Per ognuno: stato, prossima azione, scadenza, prova (numero o link) e data di chiusura. «Chiuso» solo quando il test «Chiuso quando» è vero e pubblicato.</p>
+  <p class="small muted">I 12 bug del Comune dall’elenco dei bug dello studio. Per ognuno: stato, prossima azione, scadenza, prova (numero o link) e data di chiusura. «Chiuso» solo quando il test «Chiuso quando» è vero e pubblicato.</p>
   <div class="cards">
     <div class="card ok"><div class="k">Chiusi</div><div class="v" id="bug-closed">0 / 12</div></div>
     <div class="card"><div class="k">In corso</div><div class="v" id="bug-progress">0</div></div>
@@ -367,7 +367,7 @@
 <!-- ===================================================================== -->
 <section id="traguardi">
   <h2>7. Traguardi e fallimenti — quando cambiare piano</h2>
-  <p class="small muted">Da <code>the-solution.md</code> §9. Segna le condizioni che sono vere alla data del gate. Se ne segni anche una sola, il gate è scattato: fai quello che dice la riga «Allora».</p>
+  <p class="small muted">Dal piano dello studio §9. Segna le condizioni che sono vere alla data del gate. Se ne segni anche una sola, il gate è scattato: fai quello che dice la riga «Allora».</p>
   <div class="grid2" id="gates"></div>
   <div class="box" style="margin-top:12px">
     <h3>Cambia piano prima del gate se…</h3>
@@ -396,7 +396,7 @@
 
 <footer class="footer">
   <p><strong>Privacy e limiti.</strong> Questo file non invia dati a nessun server e non usa cookie. Tutto resta nel <code>localStorage</code> di questo browser: fai un backup JSON prima di cambiare computer o cancellare i dati del browser. Non inserire dati personali di terzi (nomi di cittadini, dipendenti, fornitori persone fisiche): usa ruoli, iniziali o numeri di protocollo.</p>
-  <p>Baseline e soglie: <code>the-solution.md</code> §6 e §9; <code>debug-primi-principi.md</code> §4, §6, §7; <code>sistema-e-bug.md</code>; <code>casi-proven.md</code>. I numeri inseriti sono del gruppo civico e vanno sempre accompagnati da fonte e data. Questo cruscotto non sostituisce i documenti ufficiali.</p>
+  <p>Baseline e soglie: piano dello studio §6 e §9; principi del debug civico §4, §6, §7; elenco dei bug del Comune; casi provati. I numeri inseriti sono del gruppo civico e vanno sempre accompagnati da fonte e data. Questo cruscotto non sostituisce i documenti ufficiali.</p>
 </footer>
 
 <script>
@@ -412,7 +412,7 @@
   var SCORE_STATUS = ['Dato mancante', 'Pubblicato', 'In linea', 'Raggiunto', 'In ritardo'];
   var BUG_STATUS = ['Aperto', 'In corso', 'Chiuso', 'Bloccato'];
 
-  // Baseline from the-solution.md section 6 (21 numbers). Do not edit numbers here
+  // Baseline from the study plan, section 6 (21 numbers). Do not edit numbers here
   // without updating the study first: this page is a mirror, not a source.
   var SCOREBOARD = [
     { id: 'S01', name: 'Raccolta differenziata', freq: 'Mensile', base: '58,77% (2025) [S12]', target: '65% al mese 24; 75% al mese 48' },
@@ -438,7 +438,7 @@
     { id: 'S21', name: 'Registro bug: bug chiusi nei tempi (di 12)', freq: 'Mensile', base: '0 di 12', target: 'Pubblicare ogni mese' }
   ];
 
-  // The 12 bugs from sistema-e-bug.md, Part 2.
+  // The 12 bugs from the town bug list, Part 2.
   var BUGS = [
     { id: 'B01', title: 'Acqua non testata (o risultati non pubblicati)', severity: 'Rischi vite', owner: 'Sindaco + ufficio ambiente', fixedWhen: 'Tabella (data, sostanza, valore, limite, fonte) sul sito del Comune entro 90 giorni' },
     { id: 'B02', title: 'Screening troppo basso', severity: 'Rischi vite', owner: 'ASL Caserta + ufficio sociale (ambito)', fixedWhen: 'Copertura comunale 45–50% in 12–24 mesi, pubblicata' },
@@ -454,7 +454,7 @@
     { id: 'B12', title: 'Nessuno risponde, nessuno è responsabile', severity: 'Uccide la fiducia', owner: 'Segretario comunale', fixedWhen: 'Tempo mediano di risposta ≤30 giorni, pubblicato ogni mese per 6 mesi' }
   ];
 
-  // Failure gates from the-solution.md section 9.
+  // Failure gates from the study plan, section 9.
   var GATES = [
     {
       id: 'g12', months: 12, title: '12 mesi — trasparenza',
@@ -510,7 +510,7 @@
     'Pozzi testati e risultati pubblicati: nessun dato trovato (cruscotto, numero 6).'
   ];
 
-  var BULLETIN_LIMITS = 'Fonti: the-solution.md §6 (21 numeri) e §9 (traguardi); sistema-e-bug.md (B01–B12); debug-primi-principi.md §4 e §7; where-the-gaps-are.md. Dati inseriti dal gruppo civico, non ufficiali. Solo conteggi: nessun nome, ufficio, nota o fornitore. Un numero mancante non è zero.';
+  var BULLETIN_LIMITS = 'Fonti: piano dello studio §6 (21 numeri) e §9 (traguardi); elenco dei bug del Comune (B01–B12); principi del debug civico §4 e §7; domande aperte dello studio. Dati inseriti dal gruppo civico, non ufficiali. Solo conteggi: nessun nome, ufficio, nota o fornitore. Un numero mancante non è zero.';
 
   // ------------------------------------------------------------------
   // Pure helpers (exported for Node tests)

@@ -173,7 +173,7 @@
         <div class="card">
           <div class="k">Obiettivo</div>
           <div class="v">45–50%</div>
-          <div class="s">in 12–24 mesi · the-solution.md §3</div>
+          <div class="s">in 12–24 mesi · piano dello studio §3</div>
         </div>
         <div class="card" id="c-gate">
           <div class="k">Stato dei gate</div>
@@ -266,15 +266,15 @@
           <p class="small" id="gate-m60-detail">Il dato ufficiale 2031 non è pubblicato. Il gate si valuta sul dato ASL Caserta dell'anno 2031.</p>
         </article>
       </div>
-      <p class="note"><strong>Obiettivo:</strong> 45–50% in 12–24 mesi (<code>the-solution.md</code> §3, progetto 2). <strong>Come si leggono i gate:</strong> il riferimento è dicembre 2026; il gate del mese 24 si misura sul dato ufficiale 2028 e quello del mese 60 sul dato ufficiale 2031. Sotto la soglia il gate scatta; uguale o sopra no. Se l'anno è passato e il dato ufficiale non è pubblicato, il gate resta «dato non pubblicato»: chiedilo ad ASL Caserta. Un gate scattato non si cancella con un dato di un altro anno.</p>
+      <p class="note"><strong>Obiettivo:</strong> 45–50% in 12–24 mesi (piano dello studio §3, progetto 2). <strong>Come si leggono i gate:</strong> il riferimento è dicembre 2026; il gate del mese 24 si misura sul dato ufficiale 2028 e quello del mese 60 sul dato ufficiale 2031. Sotto la soglia il gate scatta; uguale o sopra no. Se l'anno è passato e il dato ufficiale non è pubblicato, il gate resta «dato non pubblicato»: chiedilo ad ASL Caserta. Un gate scattato non si cancella con un dato di un altro anno.</p>
     </section>
 
     <section aria-labelledby="h-fonti" class="sources" id="fonti">
       <h2 id="h-fonti">Fonti e limiti <span class="en">/ Sources and limits</span></h2>
       <ul>
-        <li><strong>[S49]</strong> ISPRA, «Aspetti di salute pubblica», IX aggiornamento (31 gennaio 2026): copertura ASL Caserta 2024 — mammella 30,21%, colon-retto 27,93%. In <code>casapesenna-study.md</code>, sezione 8.</li>
-        <li><strong>Obiettivo e traguardi:</strong> <code>the-solution.md</code> §3 (progetto 2 «Il controllo che salva»: 45–50% in 12–24 mesi) e §9 (24 mesi sotto il 35% → ferma o ridisegna; 60 mesi sotto il 50% → fallimento). Riferimento del piano: dicembre 2026; anno del gate mese 24 = 2028, anno del gate mese 60 = 2031.</li>
-        <li><strong>Perché conta:</strong> <code>sistema-e-bug.md</code> B02 (screening troppo basso); <code>esperti-e-metodo.md</code> §2.6 (azione n. 3: protezione della salute). Evidenza su promemoria e appuntamenti prenotati: <code>the-solution.md</code> §3, progetto 2 [D61–D66].</li>
+        <li><strong>[S49]</strong> ISPRA, «Aspetti di salute pubblica», IX aggiornamento (31 gennaio 2026): copertura ASL Caserta 2024 — mammella 30,21%, colon-retto 27,93%. Nello studio, sezione 8.</li>
+        <li><strong>Obiettivo e traguardi:</strong> piano dello studio §3 (progetto 2 «Il controllo che salva»: 45–50% in 12–24 mesi) e §9 (24 mesi sotto il 35% → ferma o ridisegna; 60 mesi sotto il 50% → fallimento). Riferimento del piano: dicembre 2026; anno del gate mese 24 = 2028, anno del gate mese 60 = 2031.</li>
+        <li><strong>Perché conta:</strong> elenco dei bug del Comune B02 (screening troppo basso); studio sul metodo §2.6 (azione n. 3: protezione della salute). Evidenza su promemoria e appuntamenti prenotati: piano dello studio §3, progetto 2 [D61–D66].</li>
         <li><strong>Contatti ASL:</strong> questa pagina non contiene numeri o indirizzi ASL. Cercali sul sito ufficiale dell'ASL Caserta prima di chiamare o scrivere; non usare numeri inventati o trovati in chat.</li>
         <li><strong>Cosa non è:</strong> non è una pagina ufficiale dell'ASL o del Comune, non dà consigli medici, non prenota esami, non raccoglie referti o dati sanitari. Per un dubbio di salute rivolgersi al proprio medico di famiglia o all'ASL.</li>
         <li><strong>Limite del dato:</strong> la copertura disponibile è quella dell'ASL Caserta (area vasta), non del solo Comune di Casapesenna; il dato 2024 è l'unico pubblicato nello studio. Se ASL pubblica un dato distrettuale o comunale, scrivilo nella fonte.</li>
@@ -978,7 +978,7 @@
     if (m60.status === 'triggered') {
       card.className = 'card alert';
       v.textContent = 'gate mese 60 fallito';
-      s.textContent = 'sotto il 50% nel 2031 · the-solution.md §9';
+      s.textContent = 'sotto il 50% nel 2031 · piano dello studio §9';
     } else if (m24.status === 'triggered') {
       card.className = 'card alert';
       v.textContent = 'gate mese 24 scattato';

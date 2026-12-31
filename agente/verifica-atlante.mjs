@@ -277,7 +277,7 @@ function runChecks(ctx) {
     }
     if (!text.includes('4 sbagliate, 7 in parte vere, 3 non confermate')) { fail('section dek does not state 4 / 7 / 3'); }
     if (!text.includes('Quattordici cose che si dicono')) { fail('claims section heading does not say 14'); }
-    if (/Paolo|Di Bello/i.test(text)) { fail('atlante.html must not name the author: a personal name is shown'); }
+    if (/\bPaolo\b|\bDi Bello\b/i.test(text)) { fail('atlante.html must not name the author: a personal name is shown'); }
     if (/Testimonianza/i.test(text)) { fail('personal starting leads must not be presented as testimony'); }
     if (!text.includes('spunti personali iniziali')) { fail('claims note must explain that the three personal starting leads are excluded'); }
   });
@@ -349,6 +349,18 @@ function runChecks(ctx) {
     }
     if (!text.includes('336 fonti registrate')) { fail('footer does not say 336 fonti registrate'); }
     if (!text.includes('10 sono senza URL') || !text.includes('33 hanno una data di lettura')) { fail('footer metadata counts missing'); }
+    // Full collapsible source list: one item per source, code inside equals the id, non-empty text.
+    const items = [...html.matchAll(/<li id="fonte-([A-Z]\d+)"><span class="src">\[([A-Z]\d+)\]<\/span> ([\s\S]*?)<\/li>/g)];
+    if (items.length !== 336) { fail('full source list: expected 336 items, found ' + items.length); }
+    const seen = new Set();
+    for (const m of items) {
+      if (m[1] !== m[2]) { fail('source list item code mismatch: ' + m[1] + ' / ' + m[2]); }
+      if (seen.has(m[1])) { fail('duplicate source list item ' + m[1]); }
+      seen.add(m[1]);
+      if (stripTags(m[3]).length < 15) { fail('source list item ' + m[1] + ' has no description'); }
+    }
+    for (const f of fonti.fonti) if (!seen.has(f.id)) { fail('full source list is missing ' + f.id); }
+    if (!/<details class="srclist reveal" id="elenco-fonti">\s*<summary>Tutte le 336 fonti, famiglia per famiglia<\/summary>/.test(html)) { fail('missing collapsible full source list'); }
   });
 
   // 13. Calculations explained and correct.
@@ -473,6 +485,7 @@ const SELF_TESTS = [
   { expect: 'verdict filter', desc: 'remove the wrong-verdict filter button', mutate: (c) => { c.html = c.html.replace(/<button type="button" class="fbtn" data-filter="wrong"[^>]*>[\s\S]*?<\/button>/, ''); } },
   { expect: '16 open gaps', desc: 'drop the last open-gap item', mutate: (c) => { c.html = c.html.replace(/<li class="gapitem"><span class="gnum">16<\/span>[\s\S]*?<\/li>/, ''); } },
   { expect: 'source footer', desc: 'change a source family count in the footer chart', mutate: (c) => { c.html = c.html.replace('<span class="fval">111</span>', '<span class="fval">112</span>'); } },
+  { expect: 'source footer', desc: 'drop one source from the full source list', mutate: (c) => { c.html = c.html.replace(/<li id="fonte-S1"><span class="src">\[S1\]<\/span> [\s\S]*?<\/li>/, ''); } },
   { expect: 'calculated figures', desc: 'change computed income gap label', mutate: (c) => { c.html = c.html.replace('−21,2%, calcolato', '−22,5%, calcolato'); } },
   { expect: 'calculated figures', desc: 'change inferred cash-proxy bar width', mutate: (c) => { c.html = c.html.replace('class="ghostfill" style="width:48%"', 'class="ghostfill" style="width:47%"'); } },
   { expect: 'print stylesheet', desc: 'break the A4 page rule', mutate: (c) => { c.html = c.html.replace('@page{size:A4;margin:12mm}', '@page{margin:12mm}'); } },
