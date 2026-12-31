@@ -12,7 +12,7 @@ Repository: `PaoloDiBello/atlante-civico-casapesenna` · l'atlante è anche un f
 
 **Civic Atlas of Casapesenna** — an independent public-data study of Casapesenna (Caserta, Italy), published as one self-contained HTML page that works offline. It brings together **336 cited sources**, **21 tracked indicators** (10 with a source code, 3 a number without code, 8 not published), **13 public claims checked one by one** (4 wrong, 7 partly true, 2 unconfirmed) and **16 open questions**. Every number carries a source code or an explicit label; missing data is shown as missing, never as zero or success.
 
-The repository also contains the full study, a machine-readable evidence pack (`dati/`), six offline field tools and **17 zero-dependency test suites** (pure-logic checks, mutation self-tests and headless Chrome CDP browser tests). The atlas is generated deterministically from the evidence pack; a build-time assertion fails if a number, label or source code drifts. No tracking, cookies, network requests, forms or personal data.
+The repository also contains the full study, a machine-readable evidence pack (`dati/`), six offline field tools across seven HTML pages (`kit-differenziata` has two pages: town data and the two initial door-to-door zones) and **19 zero-dependency test suites** (pure-logic checks, mutation self-tests and headless Chrome CDP browser tests). The atlas is generated deterministically from the evidence pack; a build-time assertion fails if a number, label or source code drifts. No tracking, cookies, network requests, forms or personal data.
 
 **Live:** https://paolodibello.github.io/atlante-civico-casapesenna/ · **Verify:** `node agente/verifica-tutto.mjs` (Node 22+, no dependencies).
 
@@ -36,7 +36,7 @@ L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **13 affermazioni 
 - **[`indice.md`](indice.md)** — la mappa di lettura: ogni file, in che ordine leggerlo, dove sta la risposta a ogni domanda.
 - **Lo studio** — [`cause-profonde.md`](cause-profonde.md) (tabella delle affermazioni verificate e cause), [`the-solution.md`](the-solution.md) (cinque progetti, 21 indicatori, gate di fallimento), [`summary.md`](summary.md) (una pagina), [`esperti-e-metodo.md`](esperti-e-metodo.md) (le quattro azioni principali) e gli altri file di analisi.
 - **`dati/`** — il pacchetto dati leggibile da una macchina, compilato dallo studio: 336 fonti con link o motivo, 17 righe della tabella delle affermazioni, 21 indicatori, 16 domande, 10 numeri chiave. È uno specchio, non una fonte: la fonte è lo studio.
-- **`kit-*/`** — sei strumenti di campo offline: registro richieste e contratti ([`kit-comune-aperto/cruscotto.html`](kit-comune-aperto/cruscotto.html)), dati rifiuti, screening, 31 beni confiscati, follow-up scuola, sondaggio in bozza. Sono strumenti operativi per chi fa il lavoro, non il prodotto da mostrare; sono stati provati solo con dati di esempio e non sono ancora stati usati sul campo.
+- **`kit-*/`** — sei strumenti di campo offline: registro richieste e contratti ([`kit-comune-aperto/cruscotto.html`](kit-comune-aperto/cruscotto.html)), dati rifiuti (due pagine: [`pagina-dati.html`](kit-differenziata/pagina-dati.html) e [`zone.html`](kit-differenziata/zone.html) per le due zone iniziali e i rapporti), screening, 31 beni confiscati, follow-up scuola, sondaggio in bozza. Sono strumenti operativi per chi fa il lavoro, non il prodotto da mostrare; sono stati provati solo con dati di esempio e non sono ancora stati usati sul campo.
 - **`agente/`** — il metodo di lavoro e i controlli automatici; [`AGENTS.md`](AGENTS.md) è il punto di ingresso per un agente.
 
 ## Come è fatto
@@ -61,7 +61,7 @@ Serve Node 22 o superiore, nessuna dipendenza da installare:
 node agente/verifica-tutto.mjs
 ```
 
-Esegue tutte le 17 suite: coerenza dello studio, integrità del pacchetto dati, atlante (18 controlli statici + 21 mutazioni + 10 controlli in browser headless) e i sei kit. Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
+Esegue tutte le 19 suite: coerenza dello studio, integrità del pacchetto dati, atlante (18 controlli statici + 21 mutazioni + 10 controlli in browser headless) e i sei kit (sette pagine HTML: `kit-differenziata` ha due pagine, con un test browser per ciascuna). Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
 
 ## Nome e identità
 
