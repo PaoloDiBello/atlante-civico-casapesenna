@@ -178,9 +178,9 @@ None right now. Trust-breaking bugs take the next round; material bugs are added
 - **Deliverable:** `agente/costruisci-atlante.mjs` excludes row 6, drops its Italian copy and expects 13 public claims (4 wrong / 7 partly / 2 unconfirmed); `atlante.html` and `index.html` regenerated (heading «Tredici cose che si dicono», counts, filter, meta description, note); `agente/verifica-atlante.mjs` (13 cards, 4/7/2, fails if row 6 or the phrase returns, 21st self-test mutation) and `agente/verifica-atlante-browser.mjs` (13 claims); `README.md`, `agente/README.md`, `indice.md` aligned.
 - **DoD:** no «Costa brutta.» card in `atlante.html`/`index.html`; counts and filter consistent (13, 4/7/2); study record and `dati/` unchanged; state files updated.
 - **Proof:** `node agente/verifica-atlante.mjs` → `18 checks passed, 0 failed.`; `--self-test` → `21 of 21 mutations detected, 0 missed; 0 failed.`; `node agente/verifica-atlante-browser.mjs` → `Browser: 10 checks passed, 0 failed.`; `node agente/verifica-agente.mjs` → `18 checks passed, 0 failed.`; `node agente/verifica-tutto.mjs` → `17 passed, 0 skipped, 0 failed (of 17 suites).`; `atlante.html` == `index.html` with no «Costa brutta».
-- **Constraints:** public atlante only; no study source or `dati/` edit; no new numbers; no push made.
+- **Constraints:** public atlante only; no study source or `dati/` edit; no new numbers; pushed on explicit user instruction (commit `c041f3a`).
 - **Rounds:** 1 (R18, user-directed follow-up).
-- **Outcome (R18):** row 6 removed from the atlante; 13 public claims shown (4 wrong / 7 partly / 2 unconfirmed); atlas 156,650 bytes, sha256 `b9c2409c…`; C10 remains NEXT.
+- **Outcome (R18):** row 6 removed from the atlante; 13 public claims shown (4 wrong / 7 partly / 2 unconfirmed); atlas 156,650 bytes, sha256 `b9c2409c…`; pushed on explicit user instruction: commit `c041f3a` on `main`, Pages built, live atlas byte-identical, no «Costa brutta»; C10 remains NEXT.
 
 ### R01 — Research the missing numbers (study backlog items 1–10)
 - **Status:** BLOCKED — web search returned HTTP 402 (December 2026) and no new primary documents were supplied.
