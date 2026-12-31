@@ -9,6 +9,9 @@
 :root{--paper:#f4eee1;--paper2:#ebe3d2;--card:#fbf7ee;--ink:#18201f;--muted:#59615d;--line:#cfc4ae;--line2:#b9ad95;--blue:#1d4e5f;--blue-soft:#9fc0c4;--warm:#c4552d;--warm-soft:#e9b39a;--green:#3f6b4f;--gold:#b98a2e;--shadow:0 1px 0 rgba(24,32,31,.06)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:60;pointer-events:none}
+#progress-fill{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--warm),var(--gold))}
+.sec,.foot{scroll-margin-top:92px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.hn,.big,.bignum,.qbig,.snum{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
@@ -49,6 +52,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .hero .src{border-color:rgba(244,238,225,.35);color:var(--paper);background:rgba(255,255,255,.06)}
 .hero-note{max-width:760px;margin:28px 0 0;font-size:.86rem;color:#c8beac}
 .hero-note .src{border-color:rgba(244,238,225,.3)}
+.takeaways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.takeaway{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--warm);border-radius:6px;padding:22px 22px 18px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.takeaway:nth-child(1),.takeaway:nth-child(2){grid-column:span 3}
+.takeaway:nth-child(2),.takeaway:nth-child(4){border-top-color:var(--blue)}
+.takeaway:nth-child(5){border-top-color:var(--gold)}
+@media (hover:hover){.takeaway:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}}
+.tk-num{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1;color:var(--warm);font-variant-numeric:tabular-nums}
+.tk-tag{margin:5px 0 8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.takeaway h3{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:1.32rem;line-height:1.22;font-weight:400}
+.takeaway p{margin:0 0 16px;font-size:.92rem;line-height:1.55;color:var(--ink)}
+.tk-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto}
+.tk-link{margin-top:auto;align-self:flex-start;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--blue);border-bottom:1px solid currentColor;padding-bottom:2px}
+.tk-links .tk-link{margin-top:0}
+.tk-link:hover{color:var(--warm)}
 
 .sec{padding:74px 0}
 .sec.alt{background:var(--paper2)}
@@ -157,6 +174,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 .matrixkey{display:flex;gap:22px;flex-wrap:wrap;margin:-8px 0 18px;font-size:.86rem;color:var(--muted)}
 .matrixkey b{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-right:5px;font-variant-numeric:tabular-nums}
+.indfilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px}
 .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ind{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;background:var(--card);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
 .ind.nocode{border-left-color:var(--gold)}
@@ -175,11 +193,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .vb.partly{background:var(--gold)}
 .vb.unconfirmed{background:var(--blue)}
 .filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
-.fbtn{font:inherit;font-size:.84rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
-.fbtn b{font-variant-numeric:tabular-nums}
-.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.fbtn:hover{background:rgba(24,32,31,.08)}
-.fbtn[aria-pressed="true"]:hover{background:var(--ink)}
+.fbtn,.ibtn{font:inherit;font-size:.84rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
+.fbtn b,.ibtn b{font-variant-numeric:tabular-nums}
+.fbtn[aria-pressed="true"],.ibtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fbtn:hover,.ibtn:hover{background:rgba(24,32,31,.08)}
+.fbtn[aria-pressed="true"]:hover,.ibtn[aria-pressed="true"]:hover{background:var(--ink)}
 .count{font-size:.82rem;color:var(--muted);margin-left:6px}
 .claims{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .claim{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:4px;padding:18px 20px 16px;break-inside:avoid}
@@ -234,6 +252,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .foot code{background:rgba(244,238,225,.12);color:#efe7d8}
 .foot .src{border-color:rgba(244,238,225,.3);color:#efe7d8;background:rgba(255,255,255,.05)}
 .colophon{margin:26px 0 0;padding-top:16px;border-top:1px solid rgba(244,238,225,.2);font-size:.76rem;color:#a79d8b}
+.footnav{margin:0}
+.totop{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#efe7d8;border:1px solid rgba(244,238,225,.35);border-radius:99px;padding:7px 13px}
+.totop:hover{border-color:#e7b9a2;color:#e7b9a2}
 
 /* progressive reveal: only when JS is on */
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -245,6 +266,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .js .reveal{opacity:1;transform:none;transition:none}
   .js .reveal .bfill,.js .reveal .tfill,.js .reveal .gfill,.js .reveal .ffill{transition:none;transform:none}
   .tfill,.bfill{transition:none}
+  .takeaway{transition:none}
+  .takeaway:hover{transform:none}
 }
 @media screen and (prefers-color-scheme: dark){
 
@@ -259,10 +282,12 @@ html:not([data-theme="light"]) .hero{background:#0c1211;color:#f4eee1}
 html:not([data-theme="light"]) .hero .src{color:#f4eee1}
 html:not([data-theme="light"]) .ttrack,html:not([data-theme="light"]) .btrack,html:not([data-theme="light"]) .gtrack{background:rgba(255,255,255,.09)}
 html:not([data-theme="light"]) .missing>div,html:not([data-theme="light"]) .tile{background:rgba(255,255,255,.04)}
-html:not([data-theme="light"]) .fbtn:hover{background:rgba(255,255,255,.08)}
-html:not([data-theme="light"]) .fbtn[aria-pressed="true"]:hover{background:var(--ink)}
-html:not([data-theme="light"]) .snum,html:not([data-theme="light"]) .delta.down,html:not([data-theme="light"]) .qbig,html:not([data-theme="light"]) .gnum,html:not([data-theme="light"]) .dot{color:#e89670}
+html:not([data-theme="light"]) .fbtn:hover,html:not([data-theme="light"]) .ibtn:hover{background:rgba(255,255,255,.08)}
+html:not([data-theme="light"]) .fbtn[aria-pressed="true"]:hover,html:not([data-theme="light"]) .ibtn[aria-pressed="true"]:hover{background:var(--ink)}
+html:not([data-theme="light"]) .snum,html:not([data-theme="light"]) .tk-num,html:not([data-theme="light"]) .delta.down,html:not([data-theme="light"]) .qbig,html:not([data-theme="light"]) .gnum,html:not([data-theme="light"]) .dot{color:#e89670}
 html:not([data-theme="light"]) .delta.up{color:var(--blue-soft)}
+html:not([data-theme="light"]) .tk-link{color:var(--blue-soft)}
+html:not([data-theme="light"]) .tk-link:hover{color:#e89670}
 html:not([data-theme="light"]) .claim.wrong{border-top-color:#c25a3b}
 html:not([data-theme="light"]) .sw.tick.stop,html:not([data-theme="light"]) .gtick.stop{background:#d0654a}
 html:not([data-theme="light"]) .sw.band,html:not([data-theme="light"]) .gband{background:rgba(111,168,128,.22)}
@@ -283,10 +308,12 @@ html[data-theme="dark"] .hero{background:#0c1211;color:#f4eee1}
 html[data-theme="dark"] .hero .src{color:#f4eee1}
 html[data-theme="dark"] .ttrack,html[data-theme="dark"] .btrack,html[data-theme="dark"] .gtrack{background:rgba(255,255,255,.09)}
 html[data-theme="dark"] .missing>div,html[data-theme="dark"] .tile{background:rgba(255,255,255,.04)}
-html[data-theme="dark"] .fbtn:hover{background:rgba(255,255,255,.08)}
-html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover{background:var(--ink)}
-html[data-theme="dark"] .snum,html[data-theme="dark"] .delta.down,html[data-theme="dark"] .qbig,html[data-theme="dark"] .gnum,html[data-theme="dark"] .dot{color:#e89670}
+html[data-theme="dark"] .fbtn:hover,html[data-theme="dark"] .ibtn:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover,html[data-theme="dark"] .ibtn[aria-pressed="true"]:hover{background:var(--ink)}
+html[data-theme="dark"] .snum,html[data-theme="dark"] .tk-num,html[data-theme="dark"] .delta.down,html[data-theme="dark"] .qbig,html[data-theme="dark"] .gnum,html[data-theme="dark"] .dot{color:#e89670}
 html[data-theme="dark"] .delta.up{color:var(--blue-soft)}
+html[data-theme="dark"] .tk-link{color:var(--blue-soft)}
+html[data-theme="dark"] .tk-link:hover{color:#e89670}
 html[data-theme="dark"] .claim.wrong{border-top-color:#c25a3b}
 html[data-theme="dark"] .sw.tick.stop,html[data-theme="dark"] .gtick.stop{background:#d0654a}
 html[data-theme="dark"] .sw.band,html[data-theme="dark"] .gband{background:rgba(111,168,128,.22)}
@@ -300,6 +327,8 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   .hstat:nth-child(even){padding-left:16px}
   .hstat:nth-last-child(-n+2){border-bottom:0}
   .matrix{grid-template-columns:1fr 1fr}
+  .takeaways{grid-template-columns:1fr 1fr}
+  .takeaway,.takeaway:nth-child(1),.takeaway:nth-child(2){grid-column:auto}
   .method{grid-template-columns:1fr}
 }
 @media (max-width:700px){
@@ -314,6 +343,7 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   .sechead{gap:14px;margin-bottom:24px}
   .snum{font-size:1.7rem;min-width:40px}
   .grid2{grid-template-columns:1fr}
+  .takeaways{grid-template-columns:1fr}
   .hero{padding:52px 0 40px}
   .hero-stats{grid-template-columns:1fr 1fr}
   .lede{font-size:1rem}
@@ -339,6 +369,7 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   html{scroll-behavior:auto}
   body{background:#fff;color:#000;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topbar,.skip,.noprint,.filterbar{display:none !important}
+  .progress,.totop{display:none !important}
   .wrap{max-width:none;padding:0}
   .hero{background:#fff;color:#000;padding:0 0 12pt;border-bottom:2pt solid #000}
   .hero::after{display:none}
@@ -368,6 +399,7 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
   .tfill,.bfill,.gfill,.ffill{transition:none !important;transform:none !important}
   .claim[hidden]{display:block !important}
+  .ind[hidden]{display:flex !important}
   .claim,.ind,.gapitem,.tile,.missing>div,.trend,.trow{break-inside:avoid}
   .claims{gap:8pt}
   .claim{padding:9pt;border-width:1pt;border-top-width:3pt}
@@ -384,6 +416,8 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   .vb.partly{background:#eee}
   .vb.unconfirmed{background:#f5f5f5}
   .src{border-color:#777;background:#fff}
+  .takeaway{background:#fff;border:1pt solid #999;border-top-width:3pt;padding:9pt;box-shadow:none}
+  .tk-num,.tk-link{color:#000}
   a{color:#000;text-decoration:none}
   .foot a{color:#000}
 }
@@ -391,18 +425,20 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai ai contenuti</a>
+<div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#top">Atlante civico <span>Casapesenna</span></a>
     <nav class="nav" aria-label="Sezioni">
-      <a href="#persone">01 Persone</a>
-      <a href="#lavoro">02 Lavoro</a>
-      <a href="#servizi">03 Rifiuti e salute</a>
-      <a href="#beni">04 Beni e conti</a>
-      <a href="#indicatori">05 Indicatori</a>
-      <a href="#verita">06 Verità</a>
-      <a href="#domande">07 Domande</a>
-      <a href="#fonti">08 Fonti</a>
+      <a href="#sintesi">01 Sintesi</a>
+      <a href="#persone">02 Persone</a>
+      <a href="#lavoro">03 Lavoro</a>
+      <a href="#servizi">04 Rifiuti e salute</a>
+      <a href="#beni">05 Beni e conti</a>
+      <a href="#indicatori">06 Indicatori</a>
+      <a href="#verita">07 Verità</a>
+      <a href="#domande">08 Domande</a>
+      <a href="#fonti">09 Fonti</a>
     </nav>
     <button type="button" class="pbtn" id="btn-theme">Tema scuro</button>
     <button type="button" class="pbtn" id="btn-print">Stampa / PDF</button>
@@ -425,9 +461,53 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec" id="persone" aria-labelledby="h-persone">
+<section class="sec" id="sintesi" aria-labelledby="h-sintesi">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">01</span><div><h2 id="h-persone">Le persone</h2><p class="dek">Il paese non si svuota: cambia. La popolazione cresce, i bambini diminuiscono.</p></div></div>
+    <div class="sechead reveal"><span class="snum">01</span><div><h2 id="h-sintesi">Cinque cose che i dati dicono</h2><p class="dek">La sintesi in trenta secondi. Ogni punto apre il capitolo con i grafici e le fonti.</p></div></div>
+    <ol class="takeaways">
+      <li class="takeaway reveal">
+        <span class="tk-num">01</span>
+        <span class="tk-tag">Persone</span>
+        <h3>La popolazione cresce, i bambini calano.</h3>
+        <p>6.869 residenti nel 2021 → 7.314 al 1º gennaio 2026. Bambini e ragazzi 3–18 anni: 1.513 nel 2011 → 1.086 nel 2026 (−28%). <a class="src" href="#fonte-F15" aria-label="Vai alla fonte F15">[F15]</a> <a class="src" href="#fonte-E19" aria-label="Vai alla fonte E19">[E19]</a> <a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a> <a class="src" href="#fonte-E21" aria-label="Vai alla fonte E21">[E21]</a></p>
+        <a class="tk-link" href="#persone">Apri Persone</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">02</span>
+        <span class="tk-tag">Lavoro e reddito</span>
+        <h3>Il reddito resta sotto la provincia.</h3>
+        <p>Reddito medio dichiarato: €16.182 nel 2024 contro €20.525 in provincia (−21,2%, calcolato). Occupazione 15+: 36,0% contro 40,9%. <a class="src" href="#fonte-S7" aria-label="Vai alla fonte S7">[S7]</a> <a class="src" href="#fonte-S8" aria-label="Vai alla fonte S8">[S8]</a> <a class="src" href="#fonte-K1" aria-label="Vai alla fonte K1">[K1]</a></p>
+        <a class="tk-link" href="#lavoro">Apri Lavoro e reddito</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">03</span>
+        <span class="tk-tag">Rifiuti e salute</span>
+        <h3>Due obiettivi ancora lontani.</h3>
+        <p>Raccolta differenziata al 58,77% nel 2025 (571 kg per abitante); obiettivo 65% entro 24 mesi. Screening: mammella 30,21%, colon-retto 27,93%; obiettivo 45–50% in 12–24 mesi. <a class="src" href="#fonte-S12" aria-label="Vai alla fonte S12">[S12]</a> <a class="src" href="#fonte-S49" aria-label="Vai alla fonte S49">[S49]</a></p>
+        <a class="tk-link" href="#servizi">Apri Rifiuti e salute</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">04</span>
+        <span class="tk-tag">Beni e conti</span>
+        <h3>31 beni confiscati, 10 progetti PNRR.</h3>
+        <p>Su 31 immobili confiscati (2023), 11 sono nell’elenco Agrorinasce (2026). Progetti PNRR: 10 per €1.110.256,77, 5 segnati completati. <a class="src" href="#fonte-S91" aria-label="Vai alla fonte S91">[S91]</a> <a class="src" href="#fonte-S87" aria-label="Vai alla fonte S87">[S87]</a> <a class="src" href="#fonte-S83" aria-label="Vai alla fonte S83">[S83]</a></p>
+        <a class="tk-link" href="#beni">Apri Beni e conti</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">05</span>
+        <span class="tk-tag">Questo atlante</span>
+        <h3>8 indicatori su 21 non hanno un dato pubblicato.</h3>
+        <p>21 indicatori seguiti: 10 con un codice fonte, 3 con un numero senza codice, 8 senza dato pubblicato. 16 domande restano senza risposta pubblica.</p>
+        <div class="tk-links"><a class="tk-link" href="#indicatori">Apri gli indicatori</a><a class="tk-link" href="#domande">Apri le domande</a></div>
+      </li>
+    </ol>
+    <p class="chart-note">Le cifre della sintesi vengono dai capitoli qui sotto e portano gli stessi codici fonte. La sintesi non aggiunge dati: collega quelli già verificati.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="persone" aria-labelledby="h-persone">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">02</span><div><h2 id="h-persone">Le persone</h2><p class="dek">Il paese non si svuota: cambia. La popolazione cresce, i bambini diminuiscono.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Popolazione e bambini</h3>
@@ -462,9 +542,9 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec alt" id="lavoro" aria-labelledby="h-lavoro">
+<section class="sec" id="lavoro" aria-labelledby="h-lavoro">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">02</span><div><h2 id="h-lavoro">Lavoro e reddito</h2><p class="dek">Si lavora fuori, si guadagna meno. Il divario c’è, ma è di 4,9 punti, non di 15.</p></div></div>
+    <div class="sechead reveal"><span class="snum">03</span><div><h2 id="h-lavoro">Lavoro e reddito</h2><p class="dek">Si lavora fuori, si guadagna meno. Il divario c’è, ma è di 4,9 punti, non di 15.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Dove lavorano i residenti</h3>
@@ -510,9 +590,9 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec" id="servizi" aria-labelledby="h-servizi">
+<section class="sec alt" id="servizi" aria-labelledby="h-servizi">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">03</span><div><h2 id="h-servizi">Rifiuti e salute</h2><p class="dek">Due numeri misurati, due obiettivi ancora lontani.</p></div></div>
+    <div class="sechead reveal"><span class="snum">04</span><div><h2 id="h-servizi">Rifiuti e salute</h2><p class="dek">Due numeri misurati, due obiettivi ancora lontani.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Raccolta differenziata</h3>
@@ -557,9 +637,9 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec alt" id="beni" aria-labelledby="h-beni">
+<section class="sec" id="beni" aria-labelledby="h-beni">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">04</span><div><h2 id="h-beni">Beni e conti pubblici</h2><p class="dek">Trentuno immobili confiscati, dieci progetti PNRR, un Comune che paga tardi e non pubblica quanto incassa.</p></div></div>
+    <div class="sechead reveal"><span class="snum">05</span><div><h2 id="h-beni">Beni e conti pubblici</h2><p class="dek">Trentuno immobili confiscati, dieci progetti PNRR, un Comune che paga tardi e non pubblica quanto incassa.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Beni confiscati</h3>
@@ -618,22 +698,29 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec" id="indicatori" aria-labelledby="h-indicatori">
+<section class="sec alt" id="indicatori" aria-labelledby="h-indicatori">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">05</span><div><h2 id="h-indicatori">I 21 indicatori</h2><p class="dek">Cosa il paese misura, e cosa no. Dieci indicatori hanno una fonte con codice; otto dicono «non pubblicato» o «nessun dato»; tre hanno un numero senza codice.</p></div></div>
+    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-indicatori">I 21 indicatori</h2><p class="dek">Cosa il paese misura, e cosa no. Dieci indicatori hanno una fonte con codice; otto dicono «non pubblicato» o «nessun dato»; tre hanno un numero senza codice.</p></div></div>
     <div class="matrixkey reveal">
       <span><b>10</b> con codice fonte</span>
       <span><b>3</b> numero senza codice</span>
       <span><b>8</b> dato non pubblicato</span>
+    </div>
+    <div class="indfilter noprint reveal" role="group" aria-label="Filtra gli indicatori per stato del dato">
+      <button type="button" class="ibtn" data-ind="all" aria-pressed="true">Tutti <b>21</b></button>
+      <button type="button" class="ibtn" data-ind="code" aria-pressed="false">Con codice <b>10</b></button>
+      <button type="button" class="ibtn" data-ind="nocode" aria-pressed="false">Senza codice <b>3</b></button>
+      <button type="button" class="ibtn" data-ind="gap" aria-pressed="false">Non pubblicato <b>8</b></button>
+      <span class="count" id="ind-count" aria-live="polite">21 indicatori mostrati</span>
     </div>
     <div class="matrix"><article class="ind code" data-ind="S01"><header><span class="icode">S01</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Raccolta differenziata</h3><p class="ival">58.77% (2025) [S12]</p><p class="imeta">Monthly · Regione / ATO · S12</p></article><article class="ind code" data-ind="S02"><header><span class="icode">S02</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Rifiuti per abitante</h3><p class="ival">571 kg (2025) [S12]</p><p class="imeta">Monthly · Regione / ATO · S12</p></article><article class="ind gap" data-ind="S03"><header><span class="icode">S03</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Ritiri saltati</h3><p class="ival">not published</p><p class="imeta">Monthly · Contractor / ATO</p></article><article class="ind gap" data-ind="S04"><header><span class="icode">S04</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Costo rifiuti per abitante</h3><p class="ival">not published; the environment mission total is €4.3m in 2025 (incl. investments); the waste service cost is not separated</p><p class="imeta">Yearly · Town treasurer / EDA</p></article><article class="ind code" data-ind="S05"><header><span class="icode">S05</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Screening mammella / colon-retto</h3><p class="ival">30.21% / 27.93% (ASL Caserta, 2024) [S49]</p><p class="imeta">Yearly · ASL Caserta · S49</p></article><article class="ind gap" data-ind="S06"><header><span class="icode">S06</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Pozzi testati, risultati pubblicati</h3><p class="ival">none found</p><p class="imeta">When done · ASL / ARPAC</p></article><article class="ind code" data-ind="S07"><header><span class="icode">S07</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Stato ex-FS Albanova</h3><p class="ival">&quot;documents requested&quot; (Feb 2026) [S95]</p><p class="imeta">Every 6 months · Commissioner · S95</p></article><article class="ind code" data-ind="S08"><header><span class="icode">S08</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Beni confiscati in uso</h3><p class="ival">31 total (2023) [S91]; 11 listed by Agrorinasce (2026) [S87]</p><p class="imeta">Yearly · Agrorinasce / ANBSC · S91, S87</p></article><article class="ind code" data-ind="S09"><header><span class="icode">S09</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Lavoratori sui beni confiscati</h3><p class="ival">3 in a 5-asset sample (2022) [S88]; today unknown</p><p class="imeta">Every 6 months · Agrorinasce / co-ops · S88</p></article><article class="ind code" data-ind="S10"><header><span class="icode">S10</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Progetti PNRR finiti</h3><p class="ival">10 projects for €1,110,256.77; 5 marked completed [S83]</p><p class="imeta">Every 6 months · Town hall (ReGiS) · S83</p></article><article class="ind code" data-ind="S11"><header><span class="icode">S11</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Alunni</h3><p class="ival">about 606 in the two main sites [S111]</p><p class="imeta">Yearly · School · S111</p></article><article class="ind gap" data-ind="S12"><header><span class="icode">S12</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Alunni alle superiori e in 2ª</h3><p class="ival">not published</p><p class="imeta">Yearly · School</p></article><article class="ind gap" data-ind="S13"><header><span class="icode">S13</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Abbandono scolastico comunale</h3><p class="ival">not published</p><p class="imeta">Yearly · School / Region</p></article><article class="ind code" data-ind="S14"><header><span class="icode">S14</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Reddito medio</h3><p class="ival">€16,182 (2024) [S7]</p><p class="imeta">Yearly · Tax agency data · S7</p></article><article class="ind code" data-ind="S15"><header><span class="icode">S15</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Occupazione 15+</h3><p class="ival">36.0% (2023); same-series province 40.9%, Campania 40.0% [S8, K1]</p><p class="imeta">Yearly · ISTAT · S8, K1</p></article><article class="ind nocode" data-ind="S16"><header><span class="icode">S16</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Bilancio comunale</h3><p class="ival">2025: current revenue €5.8m, current spending €4.7m, own taxes €3.3m (28% of revenue), debt €6.4m</p><p class="imeta">Yearly · OpenBDAP (readable via Delibo)</p></article><article class="ind gap" data-ind="S17"><header><span class="icode">S17</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Riscossione TARI e IMU</h3><p class="ival">not published; overall current-revenue cash proxy €2.8m of €5.8m (2025, inferred)</p><p class="imeta">Yearly · Town treasurer (Tributi)</p></article><article class="ind nocode" data-ind="S18"><header><span class="icode">S18</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Tempo di pagamento ai fornitori</h3><p class="ival">126 days (2025; law 30 days)</p><p class="imeta">Yearly · Town treasurer</p></article><article class="ind gap" data-ind="S19"><header><span class="icode">S19</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Fiducia nel Comune</h3><p class="ival">no town survey</p><p class="imeta">Every 2 years · Town team survey</p></article><article class="ind gap" data-ind="S20"><header><span class="icode">S20</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Test lettere di sollecito</h3><p class="ival">not tested</p><p class="imeta">Once (2027) · Town treasurer</p></article><article class="ind nocode" data-ind="S21"><header><span class="icode">S21</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Registro bug: chiusi nei tempi</h3><p class="ival">0 of 12</p><p class="imeta">Monthly · Council secretary</p></article></div>
     <p class="chart-note">I valori e i metadati (frequenza, fonte descrittiva) sono riportati nella formulazione originale dello studio (in inglese). Frequenze: mensile, annuale, ogni 6 mesi, ogni 2 anni, quando fatto, una volta (2027).</p>
   </div>
 </section>
 
-<section class="sec alt" id="verita" aria-labelledby="h-verita">
+<section class="sec" id="verita" aria-labelledby="h-verita">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-verita">Tredici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. 4 sbagliate, 7 in parte vere, 2 non confermate.</p></div></div>
+    <div class="sechead reveal"><span class="snum">07</span><div><h2 id="h-verita">Tredici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. 4 sbagliate, 7 in parte vere, 2 non confermate.</p></div></div>
     <div class="verdictbar reveal" role="img" aria-label="13 affermazioni: 4 sbagliate, 7 in parte vere, 2 non confermate">
       <span class="vb wrong" style="width:30.77%">4 sbagliate</span>
       <span class="vb partly" style="width:53.85%">7 in parte</span>
@@ -651,9 +738,9 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
   </div>
 </section>
 
-<section class="sec" id="domande" aria-labelledby="h-domande">
+<section class="sec alt" id="domande" aria-labelledby="h-domande">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">07</span><div><h2 id="h-domande">Sedici domande senza risposta pubblica</h2><p class="dek">Quello che il Comune o gli enti non pubblicano (ancora). Ogni riga è un dato che manca, non un’opinione.</p></div></div>
+    <div class="sechead reveal"><span class="snum">08</span><div><h2 id="h-domande">Sedici domande senza risposta pubblica</h2><p class="dek">Quello che il Comune o gli enti non pubblicano (ancora). Ogni riga è un dato che manca, non un’opinione.</p></div></div>
     <ol class="gaps reveal"><li class="gapitem"><span class="gnum">01</span><p>Bilancio comunale ufficiale (preventivo, consuntivo), debito, «debiti fuori bilancio»</p></li><li class="gapitem"><span class="gnum">02</span><p>Tasso di riscossione dei tributi (riscossione), TARI</p></li><li class="gapitem"><span class="gnum">03</span><p>Pianta organica (dotazione organica), posti coperti e vacanti, ruoli apicali</p></li><li class="gapitem"><span class="gnum">04</span><p>Commissari, dissesto o crisi del Consiglio</p></li><li class="gapitem"><span class="gnum">05</span><p>Fondi regionali, FSC, POR, POC e risorse non spese</p></li><li class="gapitem"><span class="gnum">06</span><p>Richieste di condono edilizio, ordinanze di costruire, ordinanze di demolizione</p></li><li class="gapitem"><span class="gnum">07</span><p>I 20 beni confiscati fuori dall’elenco di Agrorinasce (31 nel 2023, 11 elencati)</p></li><li class="gapitem"><span class="gnum">08</span><p>Se i posti di lavoro dei beni confiscati sono andati ai residenti</p></li><li class="gapitem"><span class="gnum">09</span><p>Decessi e tumori a livello comunale dopo il 2011</p></li><li class="gapitem"><span class="gnum">10</span><p>Qualità dell’aria comunale e incendi locali</p></li><li class="gapitem"><span class="gnum">11</span><p>Contaminazione delle falde e ex-FS Albanova: cause, proprietario, stato della bonifica</p></li><li class="gapitem"><span class="gnum">12</span><p>Imprese per comune, andamento 5–10 anni, maggiori datori di lavoro</p></li><li class="gapitem"><span class="gnum">13</span><p>Pendolari verso Aversa e Napoli; passeggeri della stazione di Albanova</p></li><li class="gapitem"><span class="gnum">14</span><p>Abbandono scolastico; progetti giovani (Servizio civile, «Giovani in Comune»); vita online dei giovani</p></li><li class="gapitem"><span class="gnum">15</span><p>I 30.000 euro del 2013 per il controllo incendi (fondo per comune)</p></li><li class="gapitem"><span class="gnum">16</span><p>«Fabbrica delle idee», area «Aversa–Acerra», promesse di trasporto «Casapesenna–Aversa»</p></li></ol>
     <p class="chart-note">Elenco delle domande ancora senza risposta pubblica (16 lacune): dati che il Comune o gli enti non pubblicano (ancora).</p>
   </div>
@@ -662,7 +749,7 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
 
 <footer class="foot" id="fonti">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">08</span><div><h2 id="h-fonti">Le fonti</h2><p class="dek">336 fonti registrate, una per codice. 10 sono senza URL con il motivo dichiarato; 33 hanno una data di lettura.</p></div></div>
+    <div class="sechead reveal"><span class="snum">09</span><div><h2 id="h-fonti">Le fonti</h2><p class="dek">336 fonti registrate, una per codice. 10 sono senza URL con il motivo dichiarato; 33 hanno una data di lettura.</p></div></div>
     <div class="srcchart reveal" role="img" aria-label="Fonti per famiglia: S 111, D 77, H 62, E 32, G 25, F 20, K 9">
       <div class="fcol"><span class="fval">111</span><span class="ftrack"><span class="ffill" style="height:100.00%"></span></span><span class="fname">S</span></div><div class="fcol"><span class="fval">77</span><span class="ftrack"><span class="ffill" style="height:69.37%"></span></span><span class="fname">D</span></div><div class="fcol"><span class="fval">62</span><span class="ftrack"><span class="ffill" style="height:55.86%"></span></span><span class="fname">H</span></div><div class="fcol"><span class="fval">32</span><span class="ftrack"><span class="ffill" style="height:28.83%"></span></span><span class="fname">E</span></div><div class="fcol"><span class="fval">25</span><span class="ftrack"><span class="ffill" style="height:22.52%"></span></span><span class="fname">G</span></div><div class="fcol"><span class="fval">20</span><span class="ftrack"><span class="ffill" style="height:18.02%"></span></span><span class="fname">F</span></div><div class="fcol"><span class="fval">9</span><span class="ftrack"><span class="ffill" style="height:8.11%"></span></span><span class="fname">K</span></div>
     </div>
@@ -683,6 +770,7 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
       </div>
     </div>
     <p class="colophon">Atlante civico di Casapesenna · dati al 26 dicembre 2026 · aggiornato il 31 dicembre 2026 · nessun dato personale.</p>
+    <p class="footnav"><a class="totop" href="#top">Torna su <span aria-hidden="true">↑</span></a></p>
   </div>
 </footer>
 <script>
@@ -716,6 +804,24 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
         if (ok) { shown++; }
       });
       if (live) { live.textContent = shown + (shown === 1 ? ' affermazione mostrata' : ' affermazioni mostrate'); }
+    });
+  });
+  var ibtns = Array.prototype.slice.call(document.querySelectorAll('.ibtn'));
+  var matrix = document.querySelector('.matrix');
+  var ilive = document.getElementById('ind-count');
+  ibtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-ind');
+      ibtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (!matrix) { return; }
+      var cards = matrix.querySelectorAll('.ind');
+      var shown = 0;
+      Array.prototype.forEach.call(cards, function(c){
+        var ok = f === 'all' || c.classList.contains(f);
+        c.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      if (ilive) { ilive.textContent = shown + (shown === 1 ? ' indicatore mostrato' : ' indicatori mostrati'); }
     });
   });
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
@@ -780,6 +886,19 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
     });
     syncThemeBtn();
     if (darkMq && darkMq.addEventListener) { darkMq.addEventListener('change', syncThemeBtn); }
+  }
+  var pfill = document.getElementById('progress-fill');
+  if (pfill) {
+    var setProgress = function(){
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      pfill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', setProgress, { passive: true });
+    window.addEventListener('resize', setProgress);
+    setProgress();
   }
   var pbtn = document.getElementById('btn-print');
   if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }

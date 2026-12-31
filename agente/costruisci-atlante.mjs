@@ -384,10 +384,55 @@ export function buildAtlante() {
   </div>
 </section>`;
 
-  const secPersone = `
-<section class="sec" id="persone" aria-labelledby="h-persone">
+  const secSintesi = `
+<section class="sec" id="sintesi" aria-labelledby="h-sintesi">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">01</span><div><h2 id="h-persone">Le persone</h2><p class="dek">Il paese non si svuota: cambia. La popolazione cresce, i bambini diminuiscono.</p></div></div>
+    <div class="sechead reveal"><span class="snum">01</span><div><h2 id="h-sintesi">Cinque cose che i dati dicono</h2><p class="dek">La sintesi in trenta secondi. Ogni punto apre il capitolo con i grafici e le fonti.</p></div></div>
+    <ol class="takeaways">
+      <li class="takeaway reveal">
+        <span class="tk-num">01</span>
+        <span class="tk-tag">Persone</span>
+        <h3>La popolazione cresce, i bambini calano.</h3>
+        <p>${itNum(N.pop2021)} residenti nel 2021 \u2192 ${itNum(N.pop2026)} al 1\u00ba gennaio 2026. Bambini e ragazzi 3\u201318 anni: ${itNum(N.kids2011)} nel 2011 \u2192 ${itNum(N.kids2026)} nel 2026 (\u221228%). ${src('[F15] [E19] [S2] [E21]')}</p>
+        <a class="tk-link" href="#persone">Apri Persone</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">02</span>
+        <span class="tk-tag">Lavoro e reddito</span>
+        <h3>Il reddito resta sotto la provincia.</h3>
+        <p>Reddito medio dichiarato: \u20ac${itNum(N.incomeTown)} nel 2024 contro \u20ac${itNum(N.incomeProv)} in provincia (\u2212${Math.abs(incomeGapPct).toFixed(1).replace('.', ',')}%, calcolato). Occupazione 15+: ${itNum(N.empTown, 1)}% contro ${itNum(N.empProv, 1)}%. ${src('[S7] [S8] [K1]')}</p>
+        <a class="tk-link" href="#lavoro">Apri Lavoro e reddito</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">03</span>
+        <span class="tk-tag">Rifiuti e salute</span>
+        <h3>Due obiettivi ancora lontani.</h3>
+        <p>Raccolta differenziata al ${itNum(N.wastePct, 2)}% nel 2025 (${itNum(N.wasteKg)} kg per abitante); obiettivo ${N.wasteTarget24}% entro 24 mesi. Screening: mammella ${itNum(N.breast, 2)}%, colon-retto ${itNum(N.bowel, 2)}%; obiettivo ${N.screenTargetMin}\u2013${N.screenTargetMax}% in 12\u201324 mesi. ${src('[S12] [S49]')}</p>
+        <a class="tk-link" href="#servizi">Apri Rifiuti e salute</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">04</span>
+        <span class="tk-tag">Beni e conti</span>
+        <h3>${N.assetsTotal} beni confiscati, ${N.pnrrProjects} progetti PNRR.</h3>
+        <p>Su ${N.assetsTotal} immobili confiscati (2023), ${N.assetsListed} sono nell\u2019elenco Agrorinasce (2026). Progetti PNRR: ${N.pnrrProjects} per \u20ac${itNum(N.pnrrTotal, 2)}, ${N.pnrrDone} segnati completati. ${src('[S91] [S87] [S83]')}</p>
+        <a class="tk-link" href="#beni">Apri Beni e conti</a>
+      </li>
+      <li class="takeaway reveal">
+        <span class="tk-num">05</span>
+        <span class="tk-tag">Questo atlante</span>
+        <h3>${indCount.gap} indicatori su ${indicatori.length} non hanno un dato pubblicato.</h3>
+        <p>${indicatori.length} indicatori seguiti: ${indCount.code} con un codice fonte, ${indCount.nocode} con un numero senza codice, ${indCount.gap} senza dato pubblicato. ${GAPS_IT.length} domande restano senza risposta pubblica.</p>
+        <div class="tk-links"><a class="tk-link" href="#indicatori">Apri gli indicatori</a><a class="tk-link" href="#domande">Apri le domande</a></div>
+      </li>
+    </ol>
+    <p class="chart-note">Le cifre della sintesi vengono dai capitoli qui sotto e portano gli stessi codici fonte. La sintesi non aggiunge dati: collega quelli gi\u00e0 verificati.</p>
+  </div>
+</section>`;
+
+  const secPersone = `
+<section class="sec alt" id="persone" aria-labelledby="h-persone">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">02</span><div><h2 id="h-persone">Le persone</h2><p class="dek">Il paese non si svuota: cambia. La popolazione cresce, i bambini diminuiscono.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Popolazione e bambini</h3>
@@ -423,9 +468,9 @@ export function buildAtlante() {
 </section>`;
 
   const secLavoro = `
-<section class="sec alt" id="lavoro" aria-labelledby="h-lavoro">
+<section class="sec" id="lavoro" aria-labelledby="h-lavoro">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">02</span><div><h2 id="h-lavoro">Lavoro e reddito</h2><p class="dek">Si lavora fuori, si guadagna meno. Il divario c\u2019\u00e8, ma \u00e8 di 4,9 punti, non di 15.</p></div></div>
+    <div class="sechead reveal"><span class="snum">03</span><div><h2 id="h-lavoro">Lavoro e reddito</h2><p class="dek">Si lavora fuori, si guadagna meno. Il divario c\u2019\u00e8, ma \u00e8 di 4,9 punti, non di 15.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Dove lavorano i residenti</h3>
@@ -472,9 +517,9 @@ export function buildAtlante() {
 </section>`;
 
   const secServizi = `
-<section class="sec" id="servizi" aria-labelledby="h-servizi">
+<section class="sec alt" id="servizi" aria-labelledby="h-servizi">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">03</span><div><h2 id="h-servizi">Rifiuti e salute</h2><p class="dek">Due numeri misurati, due obiettivi ancora lontani.</p></div></div>
+    <div class="sechead reveal"><span class="snum">04</span><div><h2 id="h-servizi">Rifiuti e salute</h2><p class="dek">Due numeri misurati, due obiettivi ancora lontani.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Raccolta differenziata</h3>
@@ -525,9 +570,9 @@ export function buildAtlante() {
 </section>`;
 
   const secBeni = `
-<section class="sec alt" id="beni" aria-labelledby="h-beni">
+<section class="sec" id="beni" aria-labelledby="h-beni">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">04</span><div><h2 id="h-beni">Beni e conti pubblici</h2><p class="dek">Trentuno immobili confiscati, dieci progetti PNRR, un Comune che paga tardi e non pubblica quanto incassa.</p></div></div>
+    <div class="sechead reveal"><span class="snum">05</span><div><h2 id="h-beni">Beni e conti pubblici</h2><p class="dek">Trentuno immobili confiscati, dieci progetti PNRR, un Comune che paga tardi e non pubblica quanto incassa.</p></div></div>
     <div class="grid2">
       <article class="card reveal">
         <h3>Beni confiscati</h3>
@@ -597,13 +642,20 @@ export function buildAtlante() {
   }).join('');
 
   const secIndicatori = `
-<section class="sec" id="indicatori" aria-labelledby="h-indicatori">
+<section class="sec alt" id="indicatori" aria-labelledby="h-indicatori">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">05</span><div><h2 id="h-indicatori">I 21 indicatori</h2><p class="dek">Cosa il paese misura, e cosa no. Dieci indicatori hanno una fonte con codice; otto dicono \u00abnon pubblicato\u00bb o \u00abnessun dato\u00bb; tre hanno un numero senza codice.</p></div></div>
+    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-indicatori">I 21 indicatori</h2><p class="dek">Cosa il paese misura, e cosa no. Dieci indicatori hanno una fonte con codice; otto dicono \u00abnon pubblicato\u00bb o \u00abnessun dato\u00bb; tre hanno un numero senza codice.</p></div></div>
     <div class="matrixkey reveal">
       <span><b>${indCount.code}</b> con codice fonte</span>
       <span><b>${indCount.nocode}</b> numero senza codice</span>
       <span><b>${indCount.gap}</b> dato non pubblicato</span>
+    </div>
+    <div class="indfilter noprint reveal" role="group" aria-label="Filtra gli indicatori per stato del dato">
+      <button type="button" class="ibtn" data-ind="all" aria-pressed="true">Tutti <b>${indicatori.length}</b></button>
+      <button type="button" class="ibtn" data-ind="code" aria-pressed="false">Con codice <b>${indCount.code}</b></button>
+      <button type="button" class="ibtn" data-ind="nocode" aria-pressed="false">Senza codice <b>${indCount.nocode}</b></button>
+      <button type="button" class="ibtn" data-ind="gap" aria-pressed="false">Non pubblicato <b>${indCount.gap}</b></button>
+      <span class="count" id="ind-count" aria-live="polite">${indicatori.length} indicatori mostrati</span>
     </div>
     <div class="matrix">${indicatorCards}</div>
     <p class="chart-note">I valori e i metadati (frequenza, fonte descrittiva) sono riportati nella formulazione originale dello studio (in inglese). Frequenze: ${freqText}.</p>
@@ -621,9 +673,9 @@ export function buildAtlante() {
   )).join('');
 
   const secVerita = `
-<section class="sec alt" id="verita" aria-labelledby="h-verita">
+<section class="sec" id="verita" aria-labelledby="h-verita">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-verita">Tredici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate.</p></div></div>
+    <div class="sechead reveal"><span class="snum">07</span><div><h2 id="h-verita">Tredici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate.</p></div></div>
     <div class="verdictbar reveal" role="img" aria-label="${claims.length} affermazioni: ${catCount.wrong} sbagliate, ${catCount.partly} in parte vere, ${catCount.unconfirmed} non confermate">
       <span class="vb wrong" style="width:${(catCount.wrong / claims.length * 100).toFixed(2)}%">${catCount.wrong} sbagliate</span>
       <span class="vb partly" style="width:${(catCount.partly / claims.length * 100).toFixed(2)}%">${catCount.partly} in parte</span>
@@ -651,9 +703,9 @@ export function buildAtlante() {
   )).join('');
 
   const secDomande = `
-<section class="sec" id="domande" aria-labelledby="h-domande">
+<section class="sec alt" id="domande" aria-labelledby="h-domande">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">07</span><div><h2 id="h-domande">Sedici domande senza risposta pubblica</h2><p class="dek">Quello che il Comune o gli enti non pubblicano (ancora). Ogni riga \u00e8 un dato che manca, non un\u2019opinione.</p></div></div>
+    <div class="sechead reveal"><span class="snum">08</span><div><h2 id="h-domande">Sedici domande senza risposta pubblica</h2><p class="dek">Quello che il Comune o gli enti non pubblicano (ancora). Ogni riga \u00e8 un dato che manca, non un\u2019opinione.</p></div></div>
     <ol class="gaps reveal">${gapItems}</ol>
     <p class="chart-note">Elenco delle domande ancora senza risposta pubblica (${domande.totale} lacune): dati che il Comune o gli enti non pubblicano (ancora).</p>
   </div>
@@ -662,7 +714,7 @@ export function buildAtlante() {
   const footer = `
 <footer class="foot" id="fonti">
   <div class="wrap">
-    <div class="sechead reveal"><span class="snum">08</span><div><h2 id="h-fonti">Le fonti</h2><p class="dek">${fonti.totale} fonti registrate, una per codice. ${senzaUrl} sono senza URL con il motivo dichiarato; ${lettoIl} hanno una data di lettura.</p></div></div>
+    <div class="sechead reveal"><span class="snum">09</span><div><h2 id="h-fonti">Le fonti</h2><p class="dek">${fonti.totale} fonti registrate, una per codice. ${senzaUrl} sono senza URL con il motivo dichiarato; ${lettoIl} hanno una data di lettura.</p></div></div>
     <div class="srcchart reveal" role="img" aria-label="Fonti per famiglia: ${famEntries.map(([k, v]) => k + ' ' + v).join(', ')}">
       ${famBars}
     </div>
@@ -683,6 +735,7 @@ export function buildAtlante() {
       </div>
     </div>
     <p class="colophon">Atlante civico di Casapesenna \u00b7 dati al 26 dicembre 2026 \u00b7 aggiornato il 31 dicembre 2026 \u00b7 nessun dato personale.</p>
+    <p class="footnav"><a class="totop" href="#top">Torna su <span aria-hidden="true">\u2191</span></a></p>
   </div>
 </footer>`;
 
@@ -701,10 +754,12 @@ html[data-theme="dark"] .hero{background:#0c1211;color:#f4eee1}
 html[data-theme="dark"] .hero .src{color:#f4eee1}
 html[data-theme="dark"] .ttrack,html[data-theme="dark"] .btrack,html[data-theme="dark"] .gtrack{background:rgba(255,255,255,.09)}
 html[data-theme="dark"] .missing>div,html[data-theme="dark"] .tile{background:rgba(255,255,255,.04)}
-html[data-theme="dark"] .fbtn:hover{background:rgba(255,255,255,.08)}
-html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover{background:var(--ink)}
-html[data-theme="dark"] .snum,html[data-theme="dark"] .delta.down,html[data-theme="dark"] .qbig,html[data-theme="dark"] .gnum,html[data-theme="dark"] .dot{color:#e89670}
+html[data-theme="dark"] .fbtn:hover,html[data-theme="dark"] .ibtn:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover,html[data-theme="dark"] .ibtn[aria-pressed="true"]:hover{background:var(--ink)}
+html[data-theme="dark"] .snum,html[data-theme="dark"] .tk-num,html[data-theme="dark"] .delta.down,html[data-theme="dark"] .qbig,html[data-theme="dark"] .gnum,html[data-theme="dark"] .dot{color:#e89670}
 html[data-theme="dark"] .delta.up{color:var(--blue-soft)}
+html[data-theme="dark"] .tk-link{color:var(--blue-soft)}
+html[data-theme="dark"] .tk-link:hover{color:#e89670}
 html[data-theme="dark"] .claim.wrong{border-top-color:#c25a3b}
 html[data-theme="dark"] .sw.tick.stop,html[data-theme="dark"] .gtick.stop{background:#d0654a}
 html[data-theme="dark"] .sw.band,html[data-theme="dark"] .gband{background:rgba(111,168,128,.22)}
@@ -715,6 +770,9 @@ html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[dat
 :root{--paper:#f4eee1;--paper2:#ebe3d2;--card:#fbf7ee;--ink:#18201f;--muted:#59615d;--line:#cfc4ae;--line2:#b9ad95;--blue:#1d4e5f;--blue-soft:#9fc0c4;--warm:#c4552d;--warm-soft:#e9b39a;--green:#3f6b4f;--gold:#b98a2e;--shadow:0 1px 0 rgba(24,32,31,.06)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+.progress{position:fixed;left:0;top:0;width:100%;height:3px;z-index:60;pointer-events:none}
+#progress-fill{display:block;width:100%;height:100%;transform-origin:left center;transform:scaleX(0);background:linear-gradient(90deg,var(--warm),var(--gold))}
+.sec,.foot{scroll-margin-top:92px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 h1,h2,h3,.hn,.big,.bignum,.qbig,.snum{font-family:Georgia,"Times New Roman",serif;font-weight:400}
 .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
@@ -755,6 +813,20 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .hero .src{border-color:rgba(244,238,225,.35);color:var(--paper);background:rgba(255,255,255,.06)}
 .hero-note{max-width:760px;margin:28px 0 0;font-size:.86rem;color:#c8beac}
 .hero-note .src{border-color:rgba(244,238,225,.3)}
+.takeaways{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.takeaway{grid-column:span 2;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--warm);border-radius:6px;padding:22px 22px 18px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.takeaway:nth-child(1),.takeaway:nth-child(2){grid-column:span 3}
+.takeaway:nth-child(2),.takeaway:nth-child(4){border-top-color:var(--blue)}
+.takeaway:nth-child(5){border-top-color:var(--gold)}
+@media (hover:hover){.takeaway:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.12)}}
+.tk-num{font-family:Georgia,"Times New Roman",serif;font-size:1.15rem;line-height:1;color:var(--warm);font-variant-numeric:tabular-nums}
+.tk-tag{margin:5px 0 8px;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.takeaway h3{margin:0 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:1.32rem;line-height:1.22;font-weight:400}
+.takeaway p{margin:0 0 16px;font-size:.92rem;line-height:1.55;color:var(--ink)}
+.tk-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:auto}
+.tk-link{margin-top:auto;align-self:flex-start;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:var(--blue);border-bottom:1px solid currentColor;padding-bottom:2px}
+.tk-links .tk-link{margin-top:0}
+.tk-link:hover{color:var(--warm)}
 
 .sec{padding:74px 0}
 .sec.alt{background:var(--paper2)}
@@ -863,6 +935,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 
 .matrixkey{display:flex;gap:22px;flex-wrap:wrap;margin:-8px 0 18px;font-size:.86rem;color:var(--muted)}
 .matrixkey b{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-right:5px;font-variant-numeric:tabular-nums}
+.indfilter{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-6px 0 18px}
 .matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ind{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;background:var(--card);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
 .ind.nocode{border-left-color:var(--gold)}
@@ -881,11 +954,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .vb.partly{background:var(--gold)}
 .vb.unconfirmed{background:var(--blue)}
 .filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
-.fbtn{font:inherit;font-size:.84rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
-.fbtn b{font-variant-numeric:tabular-nums}
-.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.fbtn:hover{background:rgba(24,32,31,.08)}
-.fbtn[aria-pressed="true"]:hover{background:var(--ink)}
+.fbtn,.ibtn{font:inherit;font-size:.84rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
+.fbtn b,.ibtn b{font-variant-numeric:tabular-nums}
+.fbtn[aria-pressed="true"],.ibtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fbtn:hover,.ibtn:hover{background:rgba(24,32,31,.08)}
+.fbtn[aria-pressed="true"]:hover,.ibtn[aria-pressed="true"]:hover{background:var(--ink)}
 .count{font-size:.82rem;color:var(--muted);margin-left:6px}
 .claims{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .claim{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:4px;padding:18px 20px 16px;break-inside:avoid}
@@ -940,6 +1013,9 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 .foot code{background:rgba(244,238,225,.12);color:#efe7d8}
 .foot .src{border-color:rgba(244,238,225,.3);color:#efe7d8;background:rgba(255,255,255,.05)}
 .colophon{margin:26px 0 0;padding-top:16px;border-top:1px solid rgba(244,238,225,.2);font-size:.76rem;color:#a79d8b}
+.footnav{margin:0}
+.totop{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:.76rem;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;color:#efe7d8;border:1px solid rgba(244,238,225,.35);border-radius:99px;padding:7px 13px}
+.totop:hover{border-color:#e7b9a2;color:#e7b9a2}
 
 /* progressive reveal: only when JS is on */
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
@@ -951,6 +1027,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .js .reveal{opacity:1;transform:none;transition:none}
   .js .reveal .bfill,.js .reveal .tfill,.js .reveal .gfill,.js .reveal .ffill{transition:none;transform:none}
   .tfill,.bfill{transition:none}
+  .takeaway{transition:none}
+  .takeaway:hover{transform:none}
 }
 @media screen and (prefers-color-scheme: dark){
 ${darkRules.replaceAll('html[data-theme="dark"]', 'html:not([data-theme="light"])')}
@@ -964,6 +1042,8 @@ ${darkRules}}
   .hstat:nth-child(even){padding-left:16px}
   .hstat:nth-last-child(-n+2){border-bottom:0}
   .matrix{grid-template-columns:1fr 1fr}
+  .takeaways{grid-template-columns:1fr 1fr}
+  .takeaway,.takeaway:nth-child(1),.takeaway:nth-child(2){grid-column:auto}
   .method{grid-template-columns:1fr}
 }
 @media (max-width:700px){
@@ -978,6 +1058,7 @@ ${darkRules}}
   .sechead{gap:14px;margin-bottom:24px}
   .snum{font-size:1.7rem;min-width:40px}
   .grid2{grid-template-columns:1fr}
+  .takeaways{grid-template-columns:1fr}
   .hero{padding:52px 0 40px}
   .hero-stats{grid-template-columns:1fr 1fr}
   .lede{font-size:1rem}
@@ -1003,6 +1084,7 @@ ${darkRules}}
   html{scroll-behavior:auto}
   body{background:#fff;color:#000;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .topbar,.skip,.noprint,.filterbar{display:none !important}
+  .progress,.totop{display:none !important}
   .wrap{max-width:none;padding:0}
   .hero{background:#fff;color:#000;padding:0 0 12pt;border-bottom:2pt solid #000}
   .hero::after{display:none}
@@ -1032,6 +1114,7 @@ ${darkRules}}
   .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
   .tfill,.bfill,.gfill,.ffill{transition:none !important;transform:none !important}
   .claim[hidden]{display:block !important}
+  .ind[hidden]{display:flex !important}
   .claim,.ind,.gapitem,.tile,.missing>div,.trend,.trow{break-inside:avoid}
   .claims{gap:8pt}
   .claim{padding:9pt;border-width:1pt;border-top-width:3pt}
@@ -1048,6 +1131,8 @@ ${darkRules}}
   .vb.partly{background:#eee}
   .vb.unconfirmed{background:#f5f5f5}
   .src{border-color:#777;background:#fff}
+  .takeaway{background:#fff;border:1pt solid #999;border-top-width:3pt;padding:9pt;box-shadow:none}
+  .tk-num,.tk-link{color:#000}
   a{color:#000;text-decoration:none}
   .foot a{color:#000}
 }
@@ -1084,6 +1169,24 @@ ${darkRules}}
         if (ok) { shown++; }
       });
       if (live) { live.textContent = shown + (shown === 1 ? ' affermazione mostrata' : ' affermazioni mostrate'); }
+    });
+  });
+  var ibtns = Array.prototype.slice.call(document.querySelectorAll('.ibtn'));
+  var matrix = document.querySelector('.matrix');
+  var ilive = document.getElementById('ind-count');
+  ibtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-ind');
+      ibtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (!matrix) { return; }
+      var cards = matrix.querySelectorAll('.ind');
+      var shown = 0;
+      Array.prototype.forEach.call(cards, function(c){
+        var ok = f === 'all' || c.classList.contains(f);
+        c.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      if (ilive) { ilive.textContent = shown + (shown === 1 ? ' indicatore mostrato' : ' indicatori mostrati'); }
     });
   });
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
@@ -1149,6 +1252,19 @@ ${darkRules}}
     syncThemeBtn();
     if (darkMq && darkMq.addEventListener) { darkMq.addEventListener('change', syncThemeBtn); }
   }
+  var pfill = document.getElementById('progress-fill');
+  if (pfill) {
+    var setProgress = function(){
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var y = window.pageYOffset || doc.scrollTop || 0;
+      var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+      pfill.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    };
+    window.addEventListener('scroll', setProgress, { passive: true });
+    window.addEventListener('resize', setProgress);
+    setProgress();
+  }
   var pbtn = document.getElementById('btn-print');
   if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }
 })();
@@ -1165,18 +1281,20 @@ ${darkRules}}
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai ai contenuti</a>
+<div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#top">Atlante civico <span>Casapesenna</span></a>
     <nav class="nav" aria-label="Sezioni">
-      <a href="#persone">01 Persone</a>
-      <a href="#lavoro">02 Lavoro</a>
-      <a href="#servizi">03 Rifiuti e salute</a>
-      <a href="#beni">04 Beni e conti</a>
-      <a href="#indicatori">05 Indicatori</a>
-      <a href="#verita">06 Verit\u00e0</a>
-      <a href="#domande">07 Domande</a>
-      <a href="#fonti">08 Fonti</a>
+      <a href="#sintesi">01 Sintesi</a>
+      <a href="#persone">02 Persone</a>
+      <a href="#lavoro">03 Lavoro</a>
+      <a href="#servizi">04 Rifiuti e salute</a>
+      <a href="#beni">05 Beni e conti</a>
+      <a href="#indicatori">06 Indicatori</a>
+      <a href="#verita">07 Verit\u00e0</a>
+      <a href="#domande">08 Domande</a>
+      <a href="#fonti">09 Fonti</a>
     </nav>
     <button type="button" class="pbtn" id="btn-theme">Tema scuro</button>
     <button type="button" class="pbtn" id="btn-print">Stampa / PDF</button>
@@ -1184,6 +1302,7 @@ ${darkRules}}
 </header>
 <main id="contenuto">
 ${hero}
+${secSintesi}
 ${secPersone}
 ${secLavoro}
 ${secServizi}

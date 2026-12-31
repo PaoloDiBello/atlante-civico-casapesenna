@@ -182,13 +182,13 @@ try {
 
   await reload();
 
-  await check('initial render: title, hero, 8 sections, 21 indicators, 13 public claims, no errors', async () => {
+  await check('initial render: title, hero, 9 sections, 21 indicators, 13 public claims, no errors', async () => {
     await scrollThrough();
     assert.equal(await evaluate('document.title'), 'Casapesenna — Atlante civico dei numeri');
     assert.equal(await evaluate('document.documentElement.lang'), 'it');
     assert.equal(await evaluate('document.querySelector("h1").innerText.replace(/\\s+/g, " ").trim()'), 'Casapesenna in numeri');
-    assert.equal(await evaluate('document.querySelectorAll("main section").length'), 8);
-    assert.equal(await evaluate('document.querySelectorAll(".nav a").length'), 8);
+    assert.equal(await evaluate('document.querySelectorAll("main section").length'), 9);
+    assert.equal(await evaluate('document.querySelectorAll(".nav a").length'), 9);
     assert.equal(await evaluate('document.querySelectorAll("#claims .claim").length'), 13);
     assert.equal(await evaluate('document.querySelectorAll(".matrix .ind").length'), 21);
     assert.equal(await evaluate('document.querySelectorAll(".gaps .gapitem").length'), 16);
@@ -240,7 +240,37 @@ try {
     assert.deepEqual(pageErrors, []);
   });
 
-  await check('desktop 1280 px: all 8 top-bar navigation links are fully visible, no hidden horizontal scroll', async () => {
+  await check('indicator filter: 10 code / 3 nocode / 8 gap / 21 all, aria-pressed and live count; progress bar follows scroll', async () => {
+    const state = () => evaluate(`(() => {
+      const vis = [...document.querySelectorAll('.matrix .ind')].filter((c) => !c.hidden && c.getClientRects().length > 0);
+      return {
+        visible: vis.length,
+        statuses: [...new Set(vis.flatMap((c) => [...c.classList].filter((x) => x !== 'ind')))],
+        count: document.getElementById('ind-count').textContent,
+        pressed: [...document.querySelectorAll('.ibtn')].filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.getAttribute('data-ind'))
+      };
+    })()`);
+    let s = await state();
+    assert.equal(s.visible, 21); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
+    await evaluate('document.querySelector(".ibtn[data-ind=code]").click()');
+    s = await state();
+    assert.equal(s.visible, 10); assert.deepEqual(s.statuses, ['code']); assert.equal(s.count, '10 indicatori mostrati'); assert.deepEqual(s.pressed, ['code']);
+    await evaluate('document.querySelector(".ibtn[data-ind=nocode]").click()');
+    s = await state();
+    assert.equal(s.visible, 3); assert.deepEqual(s.statuses, ['nocode']); assert.equal(s.count, '3 indicatori mostrati'); assert.deepEqual(s.pressed, ['nocode']);
+    await evaluate('document.querySelector(".ibtn[data-ind=gap]").click()');
+    s = await state();
+    assert.equal(s.visible, 8); assert.deepEqual(s.statuses, ['gap']); assert.equal(s.count, '8 indicatori mostrati'); assert.deepEqual(s.pressed, ['gap']);
+    await evaluate('document.querySelector(".ibtn[data-ind=all]").click()');
+    s = await state();
+    assert.equal(s.visible, 21); assert.equal(s.count, '21 indicatori mostrati'); assert.deepEqual(s.pressed, ['all']);
+    await evaluate('(() => { const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, r.scrollHeight); r.style.scrollBehavior = ""; })()');
+    await waitFor(() => evaluate('(() => { const m = /scaleX\\(([\\d.]+)\\)/.exec(document.getElementById("progress-fill").style.transform); return !!m && Number(m[1]) > 0.9; })()'), 2500);
+    await evaluate('(() => { const r = document.documentElement; r.style.scrollBehavior = "auto"; window.scrollTo(0, 0); r.style.scrollBehavior = ""; })()');
+    assert.deepEqual(pageErrors, []);
+  });
+
+  await check('desktop 1280 px: all 9 top-bar navigation links are fully visible, no hidden horizontal scroll', async () => {
     const m = await evaluate(`(() => {
       const nav = document.querySelector('.nav');
       const r = nav.getBoundingClientRect();
@@ -250,7 +280,7 @@ try {
       });
       return { overflow: nav.scrollWidth - nav.clientWidth, navLeft: r.left, navRight: r.right, links, vw: window.innerWidth };
     })()`);
-    assert.equal(m.links.length, 8);
+    assert.equal(m.links.length, 9);
     for (const l of m.links) {
       assert.ok(l.visible, 'nav link has no box: ' + l.text);
       assert.ok(l.left >= m.navLeft - 1 && l.right <= m.navRight + 1, 'nav link clipped: ' + l.text + ' (' + Math.round(l.left) + '..' + Math.round(l.right) + ' vs ' + Math.round(m.navLeft) + '..' + Math.round(m.navRight) + ')');
@@ -271,7 +301,7 @@ try {
     const m = await evaluate(`(() => {
       const de = document.documentElement;
       const vw = window.innerWidth;
-      const overflowers = [...document.querySelectorAll('.wrap, .card, .claim, .ind, .sechead, .foot, .topbar-in, .hero, .gaps, .matrix, .claims')]
+      const overflowers = [...document.querySelectorAll('.wrap, .card, .claim, .ind, .takeaway, .sechead, .foot, .topbar-in, .hero, .gaps, .matrix, .claims')]
         .filter((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && (r.right > vw + 1 || r.left < -1); })
         .map((el) => el.className + ' right=' + Math.round(el.getBoundingClientRect().right));
       const sb = document.querySelector('.stackbar');
@@ -373,9 +403,11 @@ try {
     await scrollThrough();
   });
 
-  await check('print A4: toolbar and filters hidden, all 13 claims printed, PDF is A4', async () => {
+  await check('print A4: toolbar and filters hidden, all 13 claims and 21 indicators printed, PDF is A4', async () => {
     await evaluate('document.querySelector(".fbtn[data-filter=wrong]").click()');
+    await evaluate('document.querySelector(".ibtn[data-ind=gap]").click()');
     assert.equal(await evaluate('[...document.querySelectorAll(".claim")].filter((c) => !c.hidden).length'), 4);
+    assert.equal(await evaluate('[...document.querySelectorAll(".matrix .ind")].filter((c) => !c.hidden).length'), 8);
     await cdp.send('Emulation.setEmulatedMedia', { media: 'print' });
     await sleep(150);
     const p = await evaluate(`(() => {
@@ -384,6 +416,7 @@ try {
       return {
         topbar: cs('.topbar'), filter: cs('.filterbar'), skip: cs('.skip'),
         claimsDisplayed: claims.filter((c) => getComputedStyle(c).display !== 'none').length,
+        indicatorsDisplayed: [...document.querySelectorAll('.matrix .ind')].filter((c) => getComputedStyle(c).display !== 'none').length,
         revealOpacity: [...document.querySelectorAll('.reveal')].filter((el) => getComputedStyle(el).opacity !== '1').length,
         bg: getComputedStyle(document.body).backgroundColor
       };
@@ -392,6 +425,7 @@ try {
     assert.equal(p.filter, 'none');
     assert.equal(p.skip, 'none');
     assert.equal(p.claimsDisplayed, 13);
+    assert.equal(p.indicatorsDisplayed, 21);
     assert.equal(p.revealOpacity, 0);
     const pdf = await cdp.send('Page.printToPDF', { printBackground: true, preferCSSPageSize: true });
     const buf = Buffer.from(pdf.data, 'base64');

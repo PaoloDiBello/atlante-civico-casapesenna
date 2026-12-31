@@ -32,7 +32,7 @@ L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **13 affermazioni 
 
 ## Cosa c'è nel repository
 
-- **[`atlante.html`](atlante.html)** — la pagina di presentazione: 8 sezioni con grafici, il quadro dei 21 indicatori, il filtro delle affermazioni, le domande aperte e l'elenco completo delle 336 fonti (oltre al grafico per famiglia). Tema chiaro e tema scuro (segue il tema del sistema, con pulsante nella barra in alto); stampa A4 e mobile. È generata da [`agente/costruisci-atlante.mjs`](agente/costruisci-atlante.mjs). `index.html` è la stessa pagina servita da GitHub Pages all'indirizzo live.
+- **[`atlante.html`](atlante.html)** — la pagina di presentazione: 9 sezioni, dalla sintesi in cinque punti («Cinque cose che i dati dicono») ai grafici, al quadro dei 21 indicatori con filtro per stato del dato, al filtro delle affermazioni, alle domande aperte e all'elenco completo delle 336 fonti (oltre al grafico per famiglia); barra di avanzamento della lettura e link «Torna su». Tema chiaro e tema scuro (segue il tema del sistema, con pulsante nella barra in alto); stampa A4 e mobile. È generata da [`agente/costruisci-atlante.mjs`](agente/costruisci-atlante.mjs). `index.html` è la stessa pagina servita da GitHub Pages all'indirizzo live.
 - **[`indice.md`](indice.md)** — la mappa di lettura: ogni file, in che ordine leggerlo, dove sta la risposta a ogni domanda.
 - **Lo studio** — [`cause-profonde.md`](cause-profonde.md) (tabella delle affermazioni verificate e cause), [`the-solution.md`](the-solution.md) (cinque progetti, 21 indicatori, gate di fallimento), [`summary.md`](summary.md) (una pagina), [`esperti-e-metodo.md`](esperti-e-metodo.md) (le quattro azioni principali) e gli altri file di analisi.
 - **`dati/`** — il pacchetto dati leggibile da una macchina, compilato dallo studio: 336 fonti con link o motivo, 17 righe della tabella delle affermazioni, 21 indicatori, 16 domande, 10 numeri chiave. È uno specchio, non una fonte: la fonte è lo studio.
@@ -42,7 +42,7 @@ L'atlante raccoglie **336 fonti**, **21 indicatori** seguiti, **13 affermazioni 
 ## Come è fatto
 
 - **Atlante generato, non scritto a mano.** `agente/costruisci-atlante.mjs` legge il pacchetto dati e produce un unico file HTML con CSS e JavaScript inline: nessuna richiesta di rete, nessun cookie, nessun modulo, nessuna libreria esterna. Le sezioni sono visibili anche senza JavaScript; il filtro è un miglioramento progressivo.
-- **Controlli che non si accontentano di passare.** `agente/verifica-atlante.mjs` esegue 19 controlli statici e un `--self-test` di 22 mutazioni (rompe di proposito il file per verificare che i test se ne accorgano); `agente/verifica-atlante-browser.mjs` esegue 11 controlli in Chrome headless via CDP: filtro delle affermazioni, schermata 390 px, tema scuro, stampa A4. I kit hanno test di logica pura e test browser con lo stesso schema. `agente/verifica-coerenza.mjs` e `agente/verifica-dati.mjs` impediscono che un numero corretto torni indietro o che due file si contraddicano.
+- **Controlli che non si accontentano di passare.** `agente/verifica-atlante.mjs` esegue 20 controlli statici e un `--self-test` di 24 mutazioni (rompe di proposito il file per verificare che i test se ne accorgano); `agente/verifica-atlante-browser.mjs` esegue 12 controlli in Chrome headless via CDP: filtro delle affermazioni, filtro degli indicatori, schermata 390 px, tema scuro, stampa A4. I kit hanno test di logica pura e test browser con lo stesso schema. `agente/verifica-coerenza.mjs` e `agente/verifica-dati.mjs` impediscono che un numero corretto torni indietro o che due file si contraddicano.
 - **Zero dipendenze.** Solo Node 22 o superiore. I test browser parlano direttamente con Chrome/Edge tramite CDP; non serve `npm install`.
 
 ## Cosa è verificato e cosa no
@@ -61,7 +61,7 @@ Serve Node 22 o superiore, nessuna dipendenza da installare:
 node agente/verifica-tutto.mjs
 ```
 
-Esegue tutte le 19 suite: coerenza dello studio, integrità del pacchetto dati, atlante (19 controlli statici + 22 mutazioni + 11 controlli in browser headless) e i sei kit (sette pagine HTML: `kit-differenziata` ha due pagine, con un test browser per ciascuna). Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
+Esegue tutte le 19 suite: coerenza dello studio, integrità del pacchetto dati, atlante (20 controlli statici + 24 mutazioni + 12 controlli in browser headless) e i sei kit (sette pagine HTML: `kit-differenziata` ha due pagine, con un test browser per ciascuna). Per rigenerare l'atlante dopo un cambio ai dati: `node agente/costruisci-atlante.mjs`.
 
 ## Nome e identità
 

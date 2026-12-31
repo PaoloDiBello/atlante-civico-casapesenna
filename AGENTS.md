@@ -54,7 +54,7 @@ node agente/verifica-tutto.mjs                # every suite below, one result; u
 node agente/verifica-agente.mjs               # this loop's own files are consistent
 node agente/verifica-coerenza.mjs             # study/kit numbers, baselines and map agree across files
 node agente/verifica-dati.mjs                 # evidence pack (dati/) mirrors the study; links and source codes valid
-node agente/verifica-atlante.mjs              # atlante.html is fresh from dati/, offline, sourced, honest (19 checks + --self-test)
+node agente/verifica-atlante.mjs              # atlante.html is fresh from dati/, offline, sourced, honest (20 checks + --self-test)
 node agente/verifica-atlante-browser.mjs      # atlante.html in headless Chrome/Edge: filter, 390 px, A4 print; prints SKIP if none
 node kit-comune-aperto/verifica.mjs           # static + pure logic
 node kit-comune-aperto/verifica-browser.mjs   # headless Chrome/Edge; prints SKIP if none

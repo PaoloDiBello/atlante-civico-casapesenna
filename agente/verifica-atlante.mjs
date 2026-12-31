@@ -258,6 +258,17 @@ function runChecks(ctx) {
     if (!text.includes('Dieci indicatori hanno una fonte con codice') || !text.includes('tre hanno un numero senza codice')) {
       fail('matrix introduction does not state the counts in words');
     }
+    if (!/class="indfilter noprint reveal" role="group" aria-label="Filtra gli indicatori/.test(html)) { fail('missing indicator status filter group'); }
+    const ibtns = [...html.matchAll(/<button type="button" class="ibtn" data-ind="([a-z]+)" aria-pressed="(true|false)">([\s\S]*?)<\/button>/g)];
+    const ifilters = ibtns.map((m) => m[1]);
+    if (JSON.stringify(ifilters) !== JSON.stringify(['all', 'code', 'nocode', 'gap'])) { fail('unexpected indicator filter buttons: ' + JSON.stringify(ifilters)); }
+    if (ibtns.filter((m) => m[2] === 'true').length !== 1 || !ibtns[0] || ibtns[0][2] !== 'true') { fail('exactly the "all" indicator filter must start pressed'); }
+    const ilabels = ibtns.map((m) => stripTags(m[3]));
+    if (!ilabels[0].includes('21') || !ilabels[1].includes('10') || !ilabels[2].includes('3') || !ilabels[3].includes('8')) { fail('indicator filter counts are wrong: ' + JSON.stringify(ilabels)); }
+    const iscript = (html.match(/<script>([\s\S]*?)<\/script>/) || ['', ''])[1];
+    if (!/querySelectorAll\('\.ibtn'\)/.test(iscript) || !/classList\.contains\(f\)/.test(iscript) || !/indicatore mostrato/.test(iscript) || !/indicatori mostrati/.test(iscript)) { fail('inline script does not filter the indicator matrix by status'); }
+    if (!/id="ind-count" aria-live="polite">21 indicatori mostrati</.test(html)) { fail('missing initial indicator live count text'); }
+    if (!/@media print\{[\s\S]*?\.ind\[hidden\]\{display:flex !important\}/.test(html)) { fail('print CSS must show all filtered indicators'); }
   });
 
   // 8. Claim cards and verdict counts.
@@ -521,6 +532,41 @@ function runChecks(ctx) {
     if (!/class="gband" style="left:75\.00%;width:8\.33%"/.test(html)) { fail('screening 45–50% band on 0–60 axis should be left 75.00% width 8.33%'); }
   });
 
+  // 20. Synthesis and reading aids.
+  add('sintesi and reading aids: five takeaways, 9-chapter nav, progress bar, back-to-top', (fail) => {
+    const sec = html.match(/<section class="sec" id="sintesi" aria-labelledby="h-sintesi">([\s\S]*?)<\/section>/);
+    if (!sec) { fail('missing sintesi section'); return; }
+    if (!/<h2 id="h-sintesi">Cinque cose che i dati dicono<\/h2>/.test(sec[1])) { fail('sintesi heading changed'); }
+    const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+    const items = [...sec[1].matchAll(/<li class="takeaway reveal">([\s\S]*?)<\/li>/g)].map((m) => m[1]);
+    if (items.length !== 5) { fail('expected 5 synthesis takeaways, found ' + items.length); }
+    let sourced = 0;
+    for (let i = 0; i < items.length; i++) {
+      const item = items[i];
+      if (!/<h3>[^<]+<\/h3>/.test(item) || !/<p>[\s\S]+<\/p>/.test(item)) { fail('synthesis takeaway ' + (i + 1) + ' needs a title and a text'); }
+      const link = item.match(/<a class="tk-link" href="#([a-z-]+)">/);
+      if (!link || !ids.has(link[1])) { fail('synthesis takeaway ' + (i + 1) + ' link is missing or points to a missing id'); }
+      if (/<a class="src"/.test(item)) { sourced++; }
+    }
+    if (sourced < 4) { fail('expected source links in the four data takeaways, found ' + sourced); }
+    if (!/href="#indicatori"/.test(items[4]) || !/href="#domande"/.test(items[4])) { fail('transparency takeaway must link to indicators and questions'); }
+    for (const s of ['La popolazione cresce, i bambini calano.', 'Il reddito resta sotto la provincia.', 'Due obiettivi ancora lontani.', '8 indicatori su 21 non hanno un dato pubblicato.']) {
+      if (!text.includes(s)) { fail('sintesi copy missing: ' + JSON.stringify(s)); }
+    }
+    const nums = [...html.matchAll(/<span class="snum">(\d\d)<\/span><div><h2 id="h-([a-z]+)">/g)].map((m) => m[1] + ':' + m[2]);
+    const wantNums = ['01:sintesi', '02:persone', '03:lavoro', '04:servizi', '05:beni', '06:indicatori', '07:verita', '08:domande', '09:fonti'];
+    if (JSON.stringify(nums) !== JSON.stringify(wantNums)) { fail('chapter numbering changed: ' + JSON.stringify(nums)); }
+    const nav = (html.match(/<nav class="nav" aria-label="Sezioni">([\s\S]*?)<\/nav>/) || ['', ''])[1];
+    const navIds = [...nav.matchAll(/<a href="#([a-z-]+)">(\d\d) /g)].map((m) => m[1] + ':' + m[2]);
+    const wantNav = ['sintesi:01', 'persone:02', 'lavoro:03', 'servizi:04', 'beni:05', 'indicatori:06', 'verita:07', 'domande:08', 'fonti:09'];
+    if (JSON.stringify(navIds) !== JSON.stringify(wantNav)) { fail('top-bar chapter links changed: ' + JSON.stringify(navIds)); }
+    if (!/<div class="progress" aria-hidden="true"><span id="progress-fill"><\/span><\/div>/.test(html)) { fail('missing reading progress bar'); }
+    if (!/<a class="totop" href="#top">/.test(html) || !/id="top"/.test(html)) { fail('missing back-to-top link or its target'); }
+    const script = (html.match(/<script>([\s\S]*?)<\/script>/) || ['', ''])[1];
+    if (!/getElementById\('progress-fill'\)/.test(script) || !/addEventListener\('scroll', setProgress/.test(script)) { fail('inline script does not drive the progress bar'); }
+    if (!/@media print\{[\s\S]*?\.progress,\.totop\{display:none !important\}/.test(html)) { fail('print CSS must hide the progress bar and back-to-top link'); }
+  });
+
   return results;
 }
 
@@ -534,6 +580,7 @@ const SELF_TESTS = [
   { expect: 'source badge', desc: 'cite a non-existent source code in an inline source link', mutate: (c) => { c.html = c.html.replace('<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a>', '<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[Z99]</a>'); } },
   { expect: 'key numbers', desc: 'change the 30.21% breast screening value', mutate: (c) => { c.html = c.html.split('30,21%').join('30,00%'); } },
   { expect: '21-indicator matrix', desc: 'misclassify indicator S16 as having a code', mutate: (c) => { c.html = c.html.replace('<article class="ind nocode" data-ind="S16">', '<article class="ind code" data-ind="S16">'); } },
+  { expect: '21-indicator matrix', desc: 'drop the gap indicator filter button', mutate: (c) => { c.html = c.html.replace(/<button type="button" class="ibtn" data-ind="gap"[^>]*>[\s\S]*?<\/button>/, ''); } },
   { expect: 'public claim cards', desc: 'drop claim card 17', mutate: (c) => { c.html = c.html.replace(/<article class="claim [a-z]+" data-verdict="[a-z]+" data-claim="17">[\s\S]*?<\/article>/, ''); } },
   { expect: 'public claim cards', desc: 'reinsert the withdrawn local-saying card 6', mutate: (c) => { c.html = c.html.replace('<div class="claims" id="claims">', '<div class="claims" id="claims"><article class="claim unconfirmed" data-verdict="unconfirmed" data-claim="6"><header class="claim-head"><span class="cnum">06</span><span class="chip unconfirmed">Non confermato</span></header><h3 class="cstmt">\u00abCosta brutta.\u00bb (modo di dire locale sul paese)</h3><p class="cverd"><strong>Non confermato</strong> \u2014 Un detto o un ricordo, non una prova.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Non trovato in nessuna fonte pubblicata. \u00c8 un detto o un ricordo, non una prova.</p><p class="csrc">Fonti: [H4, H5]</p></article>'); } },
   { expect: 'claim copy', desc: 'invent a digit in claim 1 copy', mutate: (c) => { c.html = c.html.replace('Il divario è reale ma è di 4,9 punti, non di 15.', 'Il divario è reale ma è di 4,9 punti, non di 25.'); } },
@@ -541,12 +588,13 @@ const SELF_TESTS = [
   { expect: '16 open gaps', desc: 'drop the last open-gap item', mutate: (c) => { c.html = c.html.replace(/<li class="gapitem"><span class="gnum">16<\/span>[\s\S]*?<\/li>/, ''); } },
   { expect: 'source footer', desc: 'change a source family count in the footer chart', mutate: (c) => { c.html = c.html.replace('<span class="fval">111</span>', '<span class="fval">112</span>'); } },
   { expect: 'source footer', desc: 'drop one source from the full source list', mutate: (c) => { c.html = c.html.replace(/<li id="fonte-S1"><span class="src">\[S1\]<\/span> [\s\S]*?<\/li>/, ''); } },
-  { expect: 'calculated figures', desc: 'change computed income gap label', mutate: (c) => { c.html = c.html.replace('−21,2%, calcolato', '−22,5%, calcolato'); } },
+  { expect: 'calculated figures', desc: 'change computed income gap label', mutate: (c) => { c.html = c.html.split('−21,2%, calcolato').join('−22,5%, calcolato'); } },
   { expect: 'calculated figures', desc: 'change inferred cash-proxy bar width', mutate: (c) => { c.html = c.html.replace('class="ghostfill" style="width:48%"', 'class="ghostfill" style="width:47%"'); } },
   { expect: 'print stylesheet', desc: 'break the A4 page rule', mutate: (c) => { c.html = c.html.replace('@page{size:A4;margin:12mm}', '@page{margin:12mm}'); } },
   { expect: 'mobile stylesheet', desc: 'remove the mobile full-width segment rule', mutate: (c) => { c.html = c.html.replace('.sseg{min-height:44px;white-space:normal;width:100% !important}', '.sseg{min-height:44px;white-space:normal}'); } },
   { expect: 'motion preference', desc: 'remove the reduced-motion media query', mutate: (c) => { c.html = c.html.replace('@media (prefers-reduced-motion: reduce){', '@media (prefers-reduced-motion: no-preference){'); } },
   { expect: 'dark mode', desc: 'remove the screen-only system dark block', mutate: (c) => { c.html = c.html.replace(/@media screen and \(prefers-color-scheme: dark\)\{[\s\S]*?\n\}\n@media screen\{/, '@media screen{'); } },
+  { expect: 'sintesi and reading aids', desc: 'break the link of the first synthesis takeaway', mutate: (c) => { c.html = c.html.replace('<a class="tk-link" href="#persone">Apri Persone</a>', '<a class="tk-link" href="#persone-assente">Apri Persone</a>'); } },
   { expect: 'dashboard wiring', desc: 'remove the atlante test command from AGENTS.md', mutate: (c) => { c.files.set('AGENTS.md', c.files.get('AGENTS.md').split('node agente/verifica-atlante.mjs').join('node agente/verifica-nulla.mjs')); } },
   { expect: 'targets and gates', desc: 'change the 45–50% screening target text', mutate: (c) => { c.html = c.html.split('45–50%: obiettivo in 12–24 mesi').join('40–45%: obiettivo in 12–24 mesi'); } }
 ];

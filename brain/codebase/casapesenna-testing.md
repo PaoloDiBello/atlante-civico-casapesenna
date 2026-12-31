@@ -12,6 +12,7 @@
 - `overflow-x:auto` with a hidden scrollbar silently clips nav links; assert each link's rect lies inside the nav box (L27).
 - Scroll-reveal must be progressive; headless tests must scroll with a dwell (L26).
 - Print CSS must target the class the markup actually uses (L4). Dark-mode CSS stays inside `@media screen`, so print is always light; test the dark palette, the toggle and dark-to-print in headless Chrome.
+- When a figure appears in two places (synthesis and chapter), a self-test mutation that uses `replace` hits only the first copy; replace every copy with `split(...).join(...)` so the intended check fails.
 - A green browser suite is not a visual check: inspect seeded desktop/mobile screenshots and a real print PDF, then lock the fix in tests (L31).
 - Italian keyword tests need word boundaries: «metà» contains «età» (L22).
 

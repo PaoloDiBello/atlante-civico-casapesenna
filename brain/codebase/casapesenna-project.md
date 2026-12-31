@@ -10,7 +10,7 @@ Independent civic study of Casapesenna (Caserta), offline field kits and a gener
 
 ## Data flow
 - Study `.md` → `agente/costruisci-dati.mjs` → `dati/` (`fonti.json`, `serie.json`, `domande.json`, `10-numeri.md`). `dati/` is a compiled mirror: never hand-edit it; `verifica-dati.mjs` fails on drift.
-- `dati/` + study targets → `agente/costruisci-atlante.mjs` → `atlante.html`, then copy byte-identical to `index.html`. The atlas follows the system light/dark preference and has a top-bar toggle («Tema scuro» / «Tema chiaro»); print stays light.
+- `dati/` + study targets → `agente/costruisci-atlante.mjs` → `atlante.html`, then copy byte-identical to `index.html`. The atlas has nine chapters: section 01 is a five-point synthesis («Cinque cose che i dati dicono») linking to the chapters 02–08 and the sources footer 09; the 21-indicator matrix has a status filter (all 21 / code 10 / nocode 3 / gap 8); a reading progress bar and a back-to-top link frame the page. It follows the system light/dark preference and has a top-bar toggle («Tema scuro» / «Tema chiaro»); print stays light and prints all filtered cards.
 - Six kits (`kit-*/`) are field tools; each page is a single offline HTML file with versioned `localStorage`, CSV/JSON export, A4 print and 390 px mobile. Tested with sample data only; not the product.
 - `kit-differenziata` has two pages, each with its own key and browser test: `pagina-dati.html` (`verifica-browser.mjs`) and `zone.html` for the two initial door-to-door zones and the reports view (`verifica-zone-browser.mjs`).
 
