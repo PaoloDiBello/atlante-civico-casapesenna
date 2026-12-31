@@ -32,7 +32,7 @@ When the user says **"go on"**, **"continua"**, **"vai avanti"**, **"avanti"**, 
 - **Kits:** single offline HTML file, no network / cookies / tracking, `localStorage`, CSV + JSON export, A4 print, 390 px mobile, keyboard and screen-reader labels.
 - **No personal data** of third parties or minors; use roles, initials, protocol numbers. No publishing, no contacting real people, no spending.
 - **No sixth project, no new plan.** The five projects and the top four actions stand until the money test flips (`agente/STRATEGIA.md`).
-- **There is no git repo.** The files are the state. Update them at the end of every round.
+- **The local folder is not a git clone.** The files are the state; update them at the end of every round. The public repository is `PaoloDiBello/atlante-civico-casapesenna` (live: https://paolodibello.github.io/atlante-civico-casapesenna/), synced as a snapshot only when the user explicitly asks. No publishing or upload without that instruction.
 - **If a tool is unavailable** (for example web search returns HTTP 402), say so, mark the item blocked, do not fake the result.
 
 ## Tests (must pass before a round is closed)

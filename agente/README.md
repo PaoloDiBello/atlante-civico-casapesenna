@@ -9,7 +9,8 @@ This folder is the **instructions, strategy and loop** the agent follows so the 
 | File | What it holds | When to read it |
 |---|---|---|
 | `README.md` | This map: what the folder is, the files, how the user drives the agent. | First time, or when lost. |
-| `../README.md` | Repository front door under the chosen project name **Atlante civico di Casapesenna** (slug `atlante-civico-casapesenna`): main link to `atlante.html`, key sourced numbers, verified vs not, test command, short English note. | First visit; before showing the project to anyone. |
+| `../README.md` | Repository front door under the chosen project name **Atlante civico di Casapesenna** (slug `atlante-civico-casapesenna`, live https://paolodibello.github.io/atlante-civico-casapesenna/): live link, screenshot, key sourced numbers, English summary, how the atlas is built and tested, verified vs not, test command. | First visit; before showing the project to anyone. |
+| `../index.html`, `../screenshot.png` | `index.html` is the exact copy of `atlante.html` served by GitHub Pages; `screenshot.png` is the 1440×900 desktop hero used in the root README. | When publishing or moving the live site. |
 | `../AGENTS.md` | Auto-loaded entry point: the "go on" trigger, hard rules, test commands. | Start of every session. |
 | `ISTRUZIONI.md` | Who we are, role, source discipline, quality gates, what needs the user's decision, hard "do not". | Start of every session. |
 | `STRATEGIA.md` | The real-world goal, diagnosis, theory of change, what we build and why, order of work, proof, red lines. | When choosing, re-scoping or refusing work. |
