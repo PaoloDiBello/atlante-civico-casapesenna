@@ -54,6 +54,12 @@ permissions:
     resource: "node kit-differenziata/verifica-browser.mjs"
     effect: allow
   - action: shell
+    resource: "node kit-differenziata/verifica-zone.mjs"
+    effect: allow
+  - action: shell
+    resource: "node kit-differenziata/verifica-zone-browser.mjs"
+    effect: allow
+  - action: shell
     resource: "node kit-screening/verifica.mjs"
     effect: allow
   - action: shell

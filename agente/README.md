@@ -40,7 +40,7 @@ Outside this folder, at the repository root, `opencode.json` plus `.opencode/` w
 |---|---|
 | `../opencode.json` | Loads `agente/ISTRUZIONI.md` in every session; asks before editing study source files; denies a list of shell network/publishing command prefixes (guardrail, not a sandbox). |
 | `../.opencode/commands/giro.md`, `stato.md`, `prova.md` | Slash commands `/giro [N]` (run rounds), `/stato` (read-only status), `/prova [claim]` (run `verifica-tutto.mjs` and report proof) — `stato` and `prova` run in the read-only `verificatore` subagent. |
-| `../.opencode/agents/verificatore.md`, `ricercatore.md` | Read-only subagents: fresh-eyes audit/proof (`verificatore` can run only the 18 listed Node test commands plus the three `--self-test` flags for the coherence, evidence-pack and atlante checkers) and web/source research (`ricercatore`: read + web, no shell, no edits). |
+| `../.opencode/agents/verificatore.md`, `ricercatore.md` | Read-only subagents: fresh-eyes audit/proof (`verificatore` can run only the 20 listed Node test commands plus the three `--self-test` flags for the coherence, evidence-pack and atlante checkers) and web/source research (`ricercatore`: read + web, no shell, no edits). |
 | `../.opencode/skills/kit-di-campo/SKILL.md` | Skill loaded before building or changing a field kit: contract, code pattern, tests, visual proof, traps. |
 
 `verifica-agente.mjs` checks that these files exist, have valid frontmatter, and still point to the loop files. The files in this folder remain the single source of truth; the slash commands are shortcuts to the same rules.

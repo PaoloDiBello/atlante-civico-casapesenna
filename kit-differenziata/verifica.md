@@ -95,3 +95,67 @@ The page is an instrument; the project succeeds or fails on delivery. Track two 
 - **Tonnes to plant** are not entered separately; once total monthly kg is available, add it rather than estimating from percentages.
 - **"Differenziata 75" name**: 75% is the month-48 goal (72–75% at 48 months in the master plan). Keep the name, but never present 75% as a 24-month promise.
 - **External facts age.** Contacts, tender status and Burc data were read on 26 Dec 2026. Re-check before sending letters; update the date in the footer when public numbers change.
+
+## 6. The zone companion page (`zone.html`)
+
+`zone.html` (added in R19, C10) is the companion page for the two initial door-to-door zones. It is a separate single offline file with the same kit contract as `pagina-dati.html`, and it never modifies the town page's behaviour or its storage key (`casapesenna-dati-rifiuti-v2-*`). The zone page stores everything under one versioned key, `casapesenna-zone-rifiuti-v1`:
+
+```
+{ version: 1,
+  zones: { z1: { name, start }, z2: { name, start } },
+  years: { "2026": { z1: [12 monthly rows], z2: [12 monthly rows] } },
+  lastYear: 2026, updatedAt: "..." }
+```
+
+**What the page does.** Two zone columns: optional zone name (max 60 characters), start date (a zone is active when the date is a valid `YYYY-MM-DD`), then 12 monthly rows per zone with users/households (integer 0–99,999), separate % (0–100, decimals allowed), missed pickups (integer 0–9,999), reports (integer 0–9,999) and a note (max 240 characters). Summary cards show active zones (0–2), the latest valid share per zone against the 65% target at month 24 (then the gap to 75% at month 48), and yearly reports / missed pickups. A separate reports view shows missed pickups and reports month by month and zone by zone, with 0 as a real value and «—» for missing data. Town totals stay on `pagina-dati.html`. Targets mirror the study: 65% or more at month 24, 72–75% at month 48, stop or redesign below 63% at month 24. CSV (BOM, CRLF, quoting, formula guard on notes and zone names), JSON backup / validated import, confirm-guarded clear that removes only its key, A4 print, 390 px mobile, labelled inputs, `aria-invalid`, live warnings and status.
+
+**Defects found and fixed while building (R19).**
+
+| Defect | Why it mattered | Fix |
+|---|---|---|
+| Browser `<input type="date">` silently blanks an impossible saved date (for example `2026-02-31` from an imported backup) | A bad stored start date could look blank instead of being flagged, or could make a zone look active from raw string checks | Pure `isValidDate` + `zoneFieldError` validate any non-empty start; the UI flags the input with `aria-invalid`, lists the error and counts the zone as not active; the browser test seeds a bad stored date and checks the flag and recovery |
+| Zone settings are shared across years while monthly rows are per year | Rebuilding or clearing one year must not drop the zone names or start dates, and active counts must stay consistent across years | State split into global `zones` and per-year `years[YYYY].z1/z2`; clear removes only the key; year switch keeps both; tested in the browser |
+| A missing reports count could be shown as zero if the other zone had data | Mixing missing and zero would break the honesty rule | Totals stay `null` until at least one valid value exists; the summary reports missing and zero in words; tested in pure and browser suites |
+| Reports view needed to distinguish zero reports from no data | «0 segnalazioni» is a fact; blank is a gap | Per-month cells show `0` vs `—`; the per-zone sentence says «nessuna segnalazione registrata nei mesi inseriti» only when valid zeros exist |
+| A companion page could accidentally reuse or clear the town page's key | Data loss across the kit | Own key `casapesenna-zone-rifiuti-v1`; test scans the script for all other kit keys, checks there is no `localStorage.clear`, and that only its own key is removed |
+| At 1280 px the two zone tables needed inner scrolling and clipped the Note column; fixed table widths also overlapped long headers | A volunteer on a normal desktop could not see all fields or headers | Wider page (`max-width:1200px`), fixed column widths with header wrapping, `min-width:520px` only for narrow screens; desktop viewport check asserts two zones sit side by side and each table fits its wrapper; mobile still scrolls inside its wrapper |
+| In print, a long note was cut off inside the one-line input and a zone table split across pages with an orphan footer | The printed record could lose part of a note or look broken | A print-only wrapping note span replaces the note input in print; each zone block avoids page breaks; print check asserts note input hidden and print note visible; visual proof PDF (3 A4 pages) inspected |
+
+**How to debug properly.**
+
+```powershell
+# zone page static + pure logic (21 checks)
+node kit-differenziata/verifica-zone.mjs
+
+# zone page real browser end-to-end in headless Chrome/Edge (13 checks)
+node kit-differenziata/verifica-zone-browser.mjs
+# optional: set CHROME_PATH if the browser is installed elsewhere
+```
+
+Expected: `21 checks passed, 0 failed.` and `Browser: 13 checks passed, 0 failed.`
+
+What the zone browser test proves, in a fresh profile with no network:
+
+- initial page renders empty zones, missing KPIs, blank rows and no invented zeros (12 rows × 5 inputs per zone, empty footers, reports table with 12 rows, no textarea, every button `type="button"`, labels on all inputs);
+- at 390 px: no page-level overflow (document, body, cards, zones), zones stack, each zone table scrolls inside its wrapper; then at 1280 px: zones sit side by side and both tables fit their wrappers without hidden columns;
+- zone name and valid start date activate a zone (0 → 1 → 2), labels follow in titles, captions and reports headers, and an over-long name is flagged and recovers;
+- valid entries update zone averages, yearly totals, latest share and target text, the reports card and the per-month reports view;
+- invalid entries (users 1.5, share 120, missed −2, reports 1.5, note 241 characters) are flagged, excluded from aggregates and recover when fixed;
+- fixing entries clears the warning, reaches the 75% target text, and blanks restore «dato mancante» / «—» instead of zero;
+- data and zone settings survive a reload; an invalid stored start date is flagged on load and recovers;
+- year switch keeps separate monthly rows per year, shares zone settings, remembers the last year and does not touch the other year;
+- CSV download contains both zones, zone settings, escaped names/notes, zeros, blanks and totals;
+- JSON backup downloads; cancelled clear leaves data intact; confirmed clear removes only this kit key; valid import restores data; invalid import is rejected without touching current data;
+- print media hides toolbar, status, warning, nav and year selector, stacks the zones, removes input borders, hides the note input in favour of the wrapping print note, and `Page.printToPDF` yields an A4 portrait PDF (page count and MediaBox checked);
+- no external network requests and no JavaScript errors.
+
+### Manual 5-minute check for `zone.html`
+
+1. Double-click `zone.html` offline. Summary shows «0 di 2» active and «dato mancante».
+2. Enter zone 1 name «Centro» and start date 2026-01-15; badge says «Zona attiva», summary says «1 di 2».
+3. Enter January for zone 1: 120 / 60 / 3 / 2 and a note with comma and quotes. Footer shows 120 / 60,00% / 3 / 2; reports view shows 2 reports and 3 missed pickups.
+4. Reload: values and zone settings are still there.
+5. Enter 120 in February share and 241 characters in a note: cells turn red, warning names the zone and month, totals do not move; fix them to 65.5 and a short note: warning clears, target text says 65% reached and 10 points to 75%.
+6. Switch to the next year: empty rows, same zone settings; enter one value; switch back: both years intact.
+7. Print preview: no buttons/status/warning; two zones stacked; A4. At phone width (390 px) the zones stack and tables scroll sideways inside their box.
+8. Run both zone scripts; expected counts above.

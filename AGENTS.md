@@ -9,6 +9,16 @@ This repository is **Atlante civico di Casapesenna** (repository slug `atlante-c
 3. Skim `agente/STRATEGIA.md` when choosing, re-scoping or refusing work.
 4. For study facts use `indice.md` and `cause-profonde.md` Part 1 (claims table). Do not trust memory for numbers.
 5. Before building or changing a field kit: load the `kit-di-campo` skill (`.opencode/skills/kit-di-campo/SKILL.md`) and read `agente/LEZIONI.md`.
+6. Read `brain/index.md` and the brain files relevant to your task (persistent memory vault; see Brain below).
+
+## Brain (persistent memory)
+
+`brain/` is a markdown vault shared across agent sessions (brainmaxxing).
+
+- **Read first.** Read `brain/index.md` and the brain files relevant to your task before acting.
+- **Write** after mistakes, corrections or notable learnings. One topic per file; link with `[[wikilinks]]`; keep indexes as links only.
+- **Maintain:** delete outdated notes and stale artifacts.
+- **Skills:** `brain`, `reflect`, `ruminate`, `meditate`, `plan`, `review` are in `.opencode/skills/` (also in `.agents/skills/`). `CLAUDE.md` and `.claude/hooks/` are the Claude Code wiring of the same install; the session-start hook has no OpenCode equivalent, so this section is the standing instruction.
 
 ## The "go on" trigger
 
@@ -50,6 +60,8 @@ node kit-comune-aperto/verifica.mjs           # static + pure logic
 node kit-comune-aperto/verifica-browser.mjs   # headless Chrome/Edge; prints SKIP if none
 node kit-differenziata/verifica.mjs
 node kit-differenziata/verifica-browser.mjs
+node kit-differenziata/verifica-zone.mjs            # zone.html static + pure logic
+node kit-differenziata/verifica-zone-browser.mjs    # zone.html in headless Chrome/Edge; prints SKIP if none
 node kit-screening/verifica.mjs
 node kit-screening/verifica-browser.mjs
 node kit-beni-confiscati/verifica.mjs

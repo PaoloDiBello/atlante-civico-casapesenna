@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: due zone iniziali del porta a porta — utenze o famiglie, raccolta differenziata, ritiri saltati, segnalazioni. Pagina senza tracciamento.">
+<title>Casapesenna — Zone rifiuti / Waste zones</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7; --warn:#7a2a12;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1200px; margin:0 auto; padding:18px 14px 40px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:16px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:26px 0 8px; color:var(--accent)}
+  h3{font-size:1.05rem; margin:0 0 6px; color:var(--accent)}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  nav.toc{margin:8px 0 0; font-size:.9rem}
+  nav.toc a{margin-right:12px; white-space:nowrap}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:14px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 12px 10px}
+  .card .k{font-size:.8rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted)}
+  .card .v{font-size:1.45rem; font-weight:700; margin-top:2px; color:var(--ink)}
+  .card .v.small{font-size:1.1rem}
+  .card .s{font-size:.82rem; color:var(--muted); margin-top:2px}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .note{font-size:.9rem; color:var(--muted)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.9rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0}
+  .btn, button{
+    font:inherit; font-size:.95rem; padding:9px 14px; border-radius:8px;
+    border:1px solid var(--accent); background:var(--card); color:var(--accent);
+    cursor:pointer; min-height:44px; display:inline-flex; align-items:center; justify-content:center;
+  }
+  .btn.primary, button.primary{background:var(--accent); color:#fff}
+  .btn.danger, button.danger{border-color:var(--warn); color:var(--warn)}
+  .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+  button:focus-visible, input:focus-visible, a:focus-visible, .btn:focus-visible{outline:3px solid #1a4fd6; outline-offset:2px}
+  .controls{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; margin:10px 0}
+  .field{display:flex; flex-direction:column; gap:4px; min-width:140px}
+  .field label{font-size:.85rem; color:var(--muted)}
+  .field input{
+    font:inherit; font-size:1rem; padding:6px 8px; border:1px solid var(--line);
+    border-radius:6px; background:#fff; min-height:40px; width:100%;
+  }
+  .zones{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin:10px 0}
+  .zone{min-width:0; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px}
+  .zonecfg{display:flex; flex-wrap:wrap; gap:8px 12px; align-items:flex-end; margin:6px 0 10px}
+  .zonecfg .field{min-width:150px; flex:1 1 150px}
+  .zonecfg .field label{font-size:.78rem}
+  .badge{display:inline-block; font-size:.8rem; padding:4px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); background:#fff; margin:0}
+  .badge.on{border-color:var(--accent); color:var(--accent); background:var(--accent-soft)}
+  .zone table{font-size:.86rem; table-layout:fixed; min-width:520px}
+  .zone thead th{font-size:.74rem; overflow-wrap:break-word}
+  .zone th:nth-child(1){width:16%}
+  .zone th:nth-child(2){width:14%}
+  .zone th:nth-child(3){width:17%}
+  .zone th:nth-child(4){width:13%}
+  .zone th:nth-child(5){width:16%}
+  .zone th:nth-child(6){width:24%}
+  .zone td input{min-width:48px}
+  .zone td input[type="text"]{min-width:96px}
+  .note-print{display:none}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; background:var(--card); font-size:.92rem}
+  caption{text-align:left; font-size:.92rem; color:var(--muted); padding:4px 0 8px}
+  th,td{border:1px solid var(--line); padding:6px 6px; text-align:left; vertical-align:middle}
+  thead th{background:#ece9df; font-size:.82rem; line-height:1.2}
+  th.num, td.num{text-align:right}
+  th.month, td.month{white-space:nowrap; font-weight:600; text-align:left}
+  tbody th{font-weight:600; text-align:left}
+  td input{width:100%; min-width:64px; font:inherit; font-size:.95rem; padding:5px 6px; border:1px solid var(--line); border-radius:5px; background:#fff; min-height:38px}
+  td input[type="text"]{min-width:130px}
+  td input[type="number"]{text-align:right}
+  input[aria-invalid="true"]{border-color:var(--warn); background:#fff1ec}
+  tfoot td, tfoot th{font-weight:600; background:#f3f1e9}
+  .sources li{margin:6px 0}
+  .sources code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  @media (max-width:760px){
+    .zones{grid-template-columns:1fr}
+  }
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10pt}
+    .wrap{max-width:none; padding:0}
+    .no-print, .toolbar, nav.toc{display:none !important}
+    h1{font-size:1.25rem}
+    h2{font-size:1.02rem; margin:11px 0 4px; padding-top:6px}
+    h3{font-size:.95rem}
+    .cards{gap:6px; margin:7px 0}
+    .card{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.08rem}
+    .card .v.small{font-size:.95rem}
+    .zones{display:block}
+    .zone{border:0; padding:0; margin:0 0 10px; break-inside:avoid}
+    .zonecfg{gap:4px 12px; margin:4px 0 6px}
+    .zonecfg .field{min-width:0; flex:0 0 auto}
+    .zonecfg .field label{font-size:7.4pt}
+    .zonecfg .field input{border:0; padding:0; min-height:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:8.6pt; width:auto; max-width:100%}
+    input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+    .badge{border:0; padding:0; background:transparent !important; font-size:8pt}
+    .tablewrap{overflow:visible}
+    table{font-size:8pt}
+    caption{padding:3px 0; font-size:8pt}
+    th,td{padding:2px 3px; border-color:#888}
+    thead th{background:#eee !important; font-size:7.2pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    tfoot td, tfoot th{background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    td input{border:0; padding:0; min-height:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:8pt; min-width:0 !important; width:100%}
+    td input[type="number"]{text-align:right}
+    .zone td input[type="text"]{display:none}
+    .note-print{display:inline; white-space:pre-wrap; overflow-wrap:anywhere}
+    .sources{font-size:8pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+    footer.bot{margin-top:12px; padding-top:6px; font-size:7.8pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Zone rifiuti <span class="en">/ Waste zones</span></h1>
+    <p class="sub">Porta a porta in due zone: utenze o famiglie, raccolta differenziata, ritiri saltati e segnalazioni. I totali del Comune restano nella pagina «Dati rifiuti».
+      <span class="en">Door-to-door in two zones: households, separate collection, missed pickups and reports. Town totals stay on the «Dati rifiuti» page.</span></p>
+    <nav class="toc no-print" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#zone">Zone</a>
+      <a href="#segnalazioni">Segnalazioni</a>
+      <a href="#fonti">Fonti</a>
+    </nav>
+  </header>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn primary" id="btn-print">Stampa / Print</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON</label>
+    <input type="file" id="file-import" accept="application/json,.json" class="sr-only">
+    <button type="button" class="btn danger" id="btn-clear">Azzera tutti i dati</button>
+  </div>
+  <p class="warn no-print" id="warn" role="alert"></p>
+  <p class="status no-print" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="note no-print">Tutto resta in questo browser (<code>localStorage</code>): nessun server, nessun cookie, nessun tracciamento. Fai un Backup JSON prima di cambiare computer o cancellare i dati del browser. Solo conteggi aggregati: non scrivere nomi di famiglie o persone, indirizzi o numeri di telefono.</p>
+
+  <main>
+
+    <section aria-labelledby="h-sintesi" id="sintesi">
+      <h2 id="h-sintesi">1. Sintesi <span class="en">/ Summary</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Zone attive <span class="en">/ Active zones</span></div>
+          <div class="v" id="v-active">0 di 2</div>
+          <div class="s" id="s-active">imposta la data di inizio di una zona</div>
+        </div>
+        <div class="card" id="c-z1">
+          <div class="k" id="k-z1">Zona 1 — ultimo dato</div>
+          <div class="v" id="v-z1">dato mancante</div>
+          <div class="s" id="s-z1">nessun mese con percentuale inserita</div>
+        </div>
+        <div class="card" id="c-z2">
+          <div class="k" id="k-z2">Zona 2 — ultimo dato</div>
+          <div class="v" id="v-z2">dato mancante</div>
+          <div class="s" id="s-z2">nessun mese con percentuale inserita</div>
+        </div>
+        <div class="card">
+          <div class="k">Segnalazioni <span class="en">/ Reports</span> (anno)</div>
+          <div class="v" id="v-reports">dato mancante</div>
+          <div class="s" id="s-reports">ritiri saltati: dato mancante</div>
+        </div>
+      </div>
+      <p class="note">Obiettivo del piano: <strong>65% o più entro il mese 24</strong>; <strong>72–75% entro il mese 48</strong>; <strong>sotto il 63% al mese 24</strong> il progetto va fermato o ridisegnato. Riferimento 2025 del Comune: 58,77% [S12], 7.427 abitanti [S1]. Vuoto significa «dato mancante», mai zero; zero è un valore misurato valido. I dati delle zone sono inseriti da chi usa la pagina e non sono un dato ufficiale del Comune.</p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> le tabelle modificabili e i riepiloghi non funzionano. Riferimento 2025 del Comune: raccolta differenziata 58,77% [S12]; 7.427 abitanti [S1]; obiettivo 65% o più al mese 24, 72–75% al mese 48; sotto il 63% al mese 24 il progetto va fermato o ridisegnato. Le zone si compilano con conteggi aggregati: utenze o famiglie, percentuale, ritiri saltati, segnalazioni.</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="h-zone" id="zone">
+      <h2 id="h-zone">2. Le due zone <span class="en">/ The two zones</span></h2>
+      <p class="note no-print">Una zona è attiva quando la sua data di inizio è una data valida. Scegli l'anno e scrivi i conteggi mensili: restano salvati solo in questo browser. Lascia vuoto ciò che non hai. Solo conteggi aggregati: nessun nome di famiglia o persona. I totali del Comune si inseriscono nella pagina «Dati rifiuti», non qui.</p>
+      <div class="controls no-print">
+        <div class="field">
+          <label for="year">Anno <span class="en">/ Year</span></label>
+          <input type="number" id="year" min="2025" max="2100" step="1" inputmode="numeric" value="2026">
+        </div>
+      </div>
+      <div class="zones">
+        <article class="zone" id="zona-z1" aria-labelledby="z1-title">
+          <h3 id="z1-title">Zona 1</h3>
+          <div class="zonecfg">
+            <div class="field">
+              <label for="z1-name">Nome zona 1 (facoltativo) <span class="en">/ optional name</span></label>
+              <input type="text" id="z1-name" maxlength="60" autocomplete="off" placeholder="es. Centro">
+            </div>
+            <div class="field">
+              <label for="z1-start">Data inizio zona 1 <span class="en">/ start date</span></label>
+              <input type="date" id="z1-start">
+            </div>
+            <p class="badge" id="z1-badge" role="status" aria-live="polite">Zona non attiva</p>
+          </div>
+          <div class="tablewrap">
+            <table id="tab-z1">
+              <caption id="cap-z1">Zona 1 — 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mese <span class="en">/ Month</span></th>
+                  <th scope="col" class="num">Utenze / famiglie <span class="en">/ house&shy;holds</span></th>
+                  <th scope="col" class="num">Differenziata %</th>
+                  <th scope="col" class="num">Ritiri saltati <span class="en">/ missed</span></th>
+                  <th scope="col" class="num">Segnalazioni <span class="en">/ reports</span></th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-z1"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Media / totale</th>
+                  <td id="foot-z1-users" class="num">—</td>
+                  <td id="foot-z1-share" class="num">—</td>
+                  <td id="foot-z1-missed" class="num">—</td>
+                  <td id="foot-z1-reports" class="num">—</td>
+                  <td>—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+        <article class="zone" id="zona-z2" aria-labelledby="z2-title">
+          <h3 id="z2-title">Zona 2</h3>
+          <div class="zonecfg">
+            <div class="field">
+              <label for="z2-name">Nome zona 2 (facoltativo) <span class="en">/ optional name</span></label>
+              <input type="text" id="z2-name" maxlength="60" autocomplete="off" placeholder="es. Periferia">
+            </div>
+            <div class="field">
+              <label for="z2-start">Data inizio zona 2 <span class="en">/ start date</span></label>
+              <input type="date" id="z2-start">
+            </div>
+            <p class="badge" id="z2-badge" role="status" aria-live="polite">Zona non attiva</p>
+          </div>
+          <div class="tablewrap">
+            <table id="tab-z2">
+              <caption id="cap-z2">Zona 2 — 2026</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Mese <span class="en">/ Month</span></th>
+                  <th scope="col" class="num">Utenze / famiglie <span class="en">/ house&shy;holds</span></th>
+                  <th scope="col" class="num">Differenziata %</th>
+                  <th scope="col" class="num">Ritiri saltati <span class="en">/ missed</span></th>
+                  <th scope="col" class="num">Segnalazioni <span class="en">/ reports</span></th>
+                  <th scope="col">Note</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-z2"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Media / totale</th>
+                  <td id="foot-z2-users" class="num">—</td>
+                  <td id="foot-z2-share" class="num">—</td>
+                  <td id="foot-z2-missed" class="num">—</td>
+                  <td id="foot-z2-reports" class="num">—</td>
+                  <td>—</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </article>
+      </div>
+      <p class="note">Nella tabella di ogni zona: utenze/famiglie è la media semplice dei mesi compilati; la percentuale è la media semplice dei mesi compilati; ritiri saltati e segnalazioni sono totali dell'anno. Un valore non valido viene segnalato ed escluso dai calcoli. Non scrivere nomi, indirizzi o dati personali nelle note.</p>
+    </section>
+
+    <section aria-labelledby="h-segnalazioni" id="segnalazioni">
+      <h2 id="h-segnalazioni">3. Segnalazioni e ritiri saltati <span class="en">/ Reports and missed pickups</span></h2>
+      <p class="note">Vista per zona e per mese dei ritiri saltati e delle segnalazioni dell'anno scelto. Zero è un valore valido (registrato e pari a zero); «—» significa dato mancante.</p>
+      <div class="tablewrap">
+        <table id="tabella-segnalazioni">
+          <caption id="cap-segnalazioni">Segnalazioni e ritiri saltati — 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mese <span class="en">/ Month</span></th>
+              <th scope="col" class="num" id="th-z1-missed">Zona 1 — Ritiri saltati</th>
+              <th scope="col" class="num" id="th-z1-reports">Zona 1 — Segnalazioni</th>
+              <th scope="col" class="num" id="th-z2-missed">Zona 2 — Ritiri saltati</th>
+              <th scope="col" class="num" id="th-z2-reports">Zona 2 — Segnalazioni</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-segnalazioni"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Totale / Total</th>
+              <td id="seg-foot-z1-missed" class="num">—</td>
+              <td id="seg-foot-z1-reports" class="num">—</td>
+              <td id="seg-foot-z2-missed" class="num">—</td>
+              <td id="seg-foot-z2-reports" class="num">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="note" id="seg-z1">Zona 1: nessun dato su segnalazioni o ritiri saltati per il 2026.</p>
+      <p class="note" id="seg-z2">Zona 2: nessun dato su segnalazioni o ritiri saltati per il 2026.</p>
+    </section>
+
+    <section aria-labelledby="h-fonti" class="sources" id="fonti">
+      <h2 id="h-fonti">4. Fonti e limiti <span class="en">/ Sources and limits</span></h2>
+      <ul>
+        <li><strong>[S12]</strong> Regione Campania / ORGR, Burc (decreto 2 novembre 2026), dati ATO Caserta 2025: 7.427 abitanti; raccolta differenziata 58,77%; 571 kg per abitante per anno. Nello studio, sezione 8.</li>
+        <li><strong>[S14]</strong> Legambiente Campania, Comuni Ricicloni 2026: San Cipriano d'Aversa 75,03% (2025) con il porta a porta. Nello studio, sezione 8.</li>
+        <li><strong>[S1]</strong> Popolazione: 7.427 abitanti (ISTAT, stima al 1° gennaio 2026). Nello studio, sezione 8.</li>
+        <li><strong>Traguardi:</strong> 65% o più al mese 24; 72–75% al mese 48; sotto il 63% al mese 24 il progetto va fermato o ridisegnato (piano dello studio §3 e §9).</li>
+        <li><strong>Zone:</strong> la pagina tiene due zone iniziali del porta a porta; il totale del Comune resta nella pagina «Dati rifiuti». I numeri delle zone sono inseriti da chi usa la pagina e non sono un dato ufficiale del Comune.</li>
+        <li><strong>Questa pagina:</strong> file unico, nessuna libreria, nessun server, nessun tracciamento. I dati restano in questo browser (localStorage), in un'unica chiave versionata, ed esportabili in CSV e JSON. <span class="en">Single file, no libraries, no server, no tracking. Data stays in this browser and can be exported as CSV and JSON.</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit «Differenziata 75» · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento dei dati pubblici: 26 dicembre 2026.<br>
+    <span class="en">Grassroots data page. Public data last updated: 26 December 2026. Not an official town page.</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Single source of truth for the public 2025 baseline, targets and stop rule.
+  var STORAGE_KEY = 'casapesenna-zone-rifiuti-v1';
+  var VERSION = 1;
+  var MIN_YEAR = 2025;
+  var MAX_YEAR = 2100;
+  var POP = 7427;                    // [S1]
+  var BASELINE_SHARE = 58.77;        // [S12], rounded
+  var TARGET_65 = 65;
+  var TARGET_75 = 75;
+  var STOP_BELOW = 63;               // study plan, sections 3 and 9
+  var TARGET_MONTH_65 = 24;
+  var TARGET_MONTH_75 = 48;
+  var ZONE_IDS = ['z1', 'z2'];
+  var ZONE_DEFAULT = { z1: 'Zona 1', z2: 'Zona 2' };
+  var MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+    'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+  var NAME_MAX = 60;
+  var NOTE_MAX = 240;
+  var FIELD_LABEL = {
+    users: 'Utenze o famiglie',
+    share: 'Differenziata percentuale',
+    missed: 'Ritiri saltati',
+    reports: 'Segnalazioni',
+    note: 'Note'
+  };
+  var RULES = {
+    users:   { min: 0, max: 99999, integer: true,  label: 'Utenze/famiglie' },
+    share:   { min: 0, max: 100,   integer: false, label: 'Differenziata %' },
+    missed:  { min: 0, max: 9999,  integer: true,  label: 'Ritiri saltati' },
+    reports: { min: 0, max: 9999,  integer: true,  label: 'Segnalazioni' }
+  };
+
+  function str(v) {
+    return (v === null || typeof v === 'undefined') ? '' : String(v);
+  }
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function fmt2(n) {
+    return Number(n).toFixed(2).replace('.', ',');
+  }
+
+  // Accepts dot or comma decimals, strips thousands separators, rejects junk.
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  // Number inputs only display dot decimals: canonicalise stored numeric strings.
+  // Junk that is not a number becomes blank, never zero.
+  function canonicalNumber(raw) {
+    var n = num(raw);
+    return n === null ? '' : String(n);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function isValidDate(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return false; }
+    var y = Number(iso.slice(0, 4));
+    var m = Number(iso.slice(5, 7));
+    var d = Number(iso.slice(8, 10));
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) { return false; }
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function fieldError(field, raw) {
+    if (field === 'note') {
+      if (str(raw).length > NOTE_MAX) { return 'Note: massimo ' + NOTE_MAX + ' caratteri'; }
+      return null;
+    }
+    var rule = RULES[field];
+    if (!rule) { return null; }
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return rule.label + ': numero non valido'; }
+    if (n < rule.min || n > rule.max) {
+      return rule.label + ': fuori intervallo (' + String(rule.min).replace('.', ',') + '–' + String(rule.max).replace('.', ',') + ')';
+    }
+    if (rule.integer && Math.floor(n) !== n) { return rule.label + ': serve un numero intero'; }
+    return null;
+  }
+
+  function zoneFieldError(field, raw) {
+    if (field === 'name') {
+      if (str(raw).length > NAME_MAX) { return 'Nome zona: massimo ' + NAME_MAX + ' caratteri'; }
+      return null;
+    }
+    if (field === 'start') {
+      if (raw === '' || raw === null || typeof raw === 'undefined') { return null; }
+      if (!isValidDate(String(raw))) { return 'Data inizio: data non valida'; }
+      return null;
+    }
+    return null;
+  }
+
+  function avg(arr) {
+    if (!arr.length) { return null; }
+    var t = 0;
+    for (var j = 0; j < arr.length; j++) { t += arr[j]; }
+    return t / arr.length;
+  }
+
+  function defaultZoneRows() {
+    var rows = [];
+    for (var i = 0; i < 12; i++) {
+      rows.push({ month: MONTHS[i], users: '', share: '', missed: '', reports: '', note: '' });
+    }
+    return rows;
+  }
+
+  function defaultZones() {
+    return {
+      z1: { name: '', start: '' },
+      z2: { name: '', start: '' }
+    };
+  }
+
+  function defaultState() {
+    return {
+      version: VERSION,
+      zones: defaultZones(),
+      years: {},
+      lastYear: '',
+      updatedAt: ''
+    };
+  }
+
+  function normalizeZoneRows(input) {
+    var out = defaultZoneRows();
+    if (!Array.isArray(input)) { return out; }
+    for (var i = 0; i < 12 && i < input.length; i++) {
+      var r = input[i];
+      if (!r || typeof r !== 'object') { continue; }
+      out[i].users = canonicalNumber(r.users);
+      out[i].share = canonicalNumber(r.share);
+      out[i].missed = canonicalNumber(r.missed);
+      out[i].reports = canonicalNumber(r.reports);
+      out[i].note = str(r.note);
+    }
+    return out;
+  }
+
+  function normalizeZones(input) {
+    var out = defaultZones();
+    if (!input || typeof input !== 'object' || Array.isArray(input)) { return out; }
+    ZONE_IDS.forEach(function (zid) {
+      var z = input[zid];
+      if (z && typeof z === 'object' && !Array.isArray(z)) {
+        out[zid] = { name: str(z.name), start: str(z.start) };
+      }
+    });
+    return out;
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return s; }
+    s.zones = normalizeZones(raw.zones);
+    if (raw.years && typeof raw.years === 'object' && !Array.isArray(raw.years)) {
+      Object.keys(raw.years).forEach(function (k) {
+        var y = num(k);
+        if (y === null || Math.floor(y) !== y || y < MIN_YEAR || y > MAX_YEAR) { return; }
+        var v = raw.years[k];
+        if (!v || typeof v !== 'object' || Array.isArray(v)) { return; }
+        s.years[String(y)] = {
+          z1: normalizeZoneRows(v.z1),
+          z2: normalizeZoneRows(v.z2)
+        };
+      });
+    }
+    var ly = num(raw.lastYear);
+    if (ly !== null && Math.floor(ly) === ly && ly >= MIN_YEAR && ly <= MAX_YEAR) { s.lastYear = ly; }
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  function isValidBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return false; }
+    if (raw.version !== VERSION) { return false; }
+    if (!raw.zones || typeof raw.zones !== 'object' || Array.isArray(raw.zones)) { return false; }
+    if (!raw.years || typeof raw.years !== 'object' || Array.isArray(raw.years)) { return false; }
+    for (var i = 0; i < ZONE_IDS.length; i++) {
+      var z = raw.zones[ZONE_IDS[i]];
+      if (z !== undefined && (!z || typeof z !== 'object' || Array.isArray(z))) { return false; }
+    }
+    var keys = Object.keys(raw.years);
+    for (var k = 0; k < keys.length; k++) {
+      var y = num(keys[k]);
+      if (y === null || Math.floor(y) !== y || y < MIN_YEAR || y > MAX_YEAR) { return false; }
+      var val = raw.years[keys[k]];
+      if (!val || typeof val !== 'object' || Array.isArray(val)) { return false; }
+    }
+    return true;
+  }
+
+  function zoneLabel(zones, zid) {
+    var z = zones && zones[zid];
+    var n = z && typeof z.name === 'string' ? z.name.trim() : '';
+    return n ? n : (ZONE_DEFAULT[zid] || zid);
+  }
+
+  function zoneActive(zone) {
+    return !!(zone && typeof zone.start === 'string' && isValidDate(zone.start));
+  }
+
+  function activeCount(state) {
+    var zones = state && state.zones ? state.zones : {};
+    var n = 0;
+    for (var i = 0; i < ZONE_IDS.length; i++) {
+      if (zoneActive(zones[ZONE_IDS[i]])) { n++; }
+    }
+    return n;
+  }
+
+  function zoneRows(state, year, zid) {
+    var y = state && state.years ? state.years[String(year)] : null;
+    if (y && Array.isArray(y[zid]) && y[zid].length === 12) { return y[zid]; }
+    return defaultZoneRows();
+  }
+
+  // Invalid values are excluded from averages and totals; they are reported in errors.
+  function summarizeZone(rows) {
+    var shares = [];
+    var users = [];
+    var missed = 0;
+    var reports = 0;
+    var missedAny = false;
+    var reportsAny = false;
+    var last = null;
+    var errors = [];
+    var fields = ['users', 'share', 'missed', 'reports', 'note'];
+    var list = Array.isArray(rows) ? rows : [];
+
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i] || {};
+      var ok = {};
+      for (var f = 0; f < fields.length; f++) {
+        var field = fields[f];
+        var err = fieldError(field, row[field]);
+        if (err) {
+          errors.push({ row: i, field: field, message: err });
+          ok[field] = false;
+        } else {
+          ok[field] = true;
+        }
+      }
+      var u = ok.users ? num(row.users) : null;
+      var s = ok.share ? num(row.share) : null;
+      var m = ok.missed ? num(row.missed) : null;
+      var r = ok.reports ? num(row.reports) : null;
+      if (u !== null) { users.push(u); }
+      if (s !== null) { shares.push(s); last = { month: row.month || MONTHS[i], share: s, index: i }; }
+      if (m !== null) { missed += m; missedAny = true; }
+      if (r !== null) { reports += r; reportsAny = true; }
+    }
+
+    return {
+      avgShare: avg(shares),
+      avgUsers: avg(users),
+      missed: missedAny ? missed : null,
+      reports: reportsAny ? reports : null,
+      last: last,
+      errors: errors
+    };
+  }
+
+  function reportsView(rows) {
+    var list = Array.isArray(rows) ? rows : [];
+    var missed = 0;
+    var reports = 0;
+    var missedAny = false;
+    var reportsAny = false;
+    var monthsWithCounts = 0;
+    var lastReport = null;
+    var months = [];
+    for (var i = 0; i < 12; i++) {
+      var row = list[i] || {};
+      var m = fieldError('missed', row.missed) ? null : num(row.missed);
+      var r = fieldError('reports', row.reports) ? null : num(row.reports);
+      if (m !== null) { missed += m; missedAny = true; }
+      if (r !== null) {
+        reports += r;
+        reportsAny = true;
+        if (r > 0) { lastReport = { month: MONTHS[i], count: r, index: i }; }
+      }
+      if (m !== null || r !== null) { monthsWithCounts++; }
+      months.push({ month: MONTHS[i], missed: m, reports: r });
+    }
+    return {
+      missed: missedAny ? missed : null,
+      reports: reportsAny ? reports : null,
+      monthsWithCounts: monthsWithCounts,
+      lastReport: lastReport,
+      months: months
+    };
+  }
+
+  function pointsToGo(share, target) {
+    return Math.max(0, Math.round((target - share) * 100) / 100);
+  }
+
+  function targetState(share) {
+    if (share === null || typeof share === 'undefined' || !isFinite(share)) { return { status: 'missing' }; }
+    if (share < TARGET_65) { return { status: 'below', gap: pointsToGo(share, TARGET_65) }; }
+    if (share < TARGET_75) { return { status: 'mid', gap: pointsToGo(share, TARGET_75) }; }
+    return { status: 'met' };
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) {
+    return arr.map(csvCell).join(',');
+  }
+
+  function csvForYear(state, year) {
+    state = state || defaultState();
+    var zones = normalizeZones(state.zones);
+    var lines = [];
+    lines.push(csvRow(['Anno', year]));
+    lines.push(csvRow(['Zona', 'Nome zona', 'Data inizio', 'Zona attiva']));
+    ZONE_IDS.forEach(function (zid) {
+      var z = zones[zid];
+      lines.push(csvRow([ZONE_DEFAULT[zid], z.name, z.start, zoneActive(z) ? 'sì' : 'no']));
+    });
+    ZONE_IDS.forEach(function (zid) {
+      var rows = zoneRows(state, year, zid);
+      var sum = summarizeZone(rows);
+      var label = zoneLabel(zones, zid);
+      lines.push('');
+      lines.push(csvRow(['Zona', zid.toUpperCase(), label, 'Anno', year]));
+      lines.push(csvRow(['Anno', 'Mese', 'Zona', 'Utenze/famiglie', 'Differenziata %', 'Ritiri saltati', 'Segnalazioni', 'Note']));
+      for (var i = 0; i < 12; i++) {
+        var r = rows[i] || {};
+        lines.push(csvRow([year, r.month || MONTHS[i], label, r.users, r.share, r.missed, r.reports, r.note]));
+      }
+      lines.push(csvRow(['', 'Media / totale', label,
+        sum.avgUsers === null ? '' : Math.round(sum.avgUsers * 100) / 100,
+        sum.avgShare === null ? '' : Math.round(sum.avgShare * 100) / 100,
+        sum.missed === null ? '' : sum.missed,
+        sum.reports === null ? '' : sum.reports,
+        '']));
+    });
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    MIN_YEAR: MIN_YEAR,
+    MAX_YEAR: MAX_YEAR,
+    POP: POP,
+    BASELINE_SHARE: BASELINE_SHARE,
+    TARGET_65: TARGET_65,
+    TARGET_75: TARGET_75,
+    STOP_BELOW: STOP_BELOW,
+    TARGET_MONTH_65: TARGET_MONTH_65,
+    TARGET_MONTH_75: TARGET_MONTH_75,
+    ZONE_IDS: ZONE_IDS,
+    ZONE_DEFAULT: ZONE_DEFAULT,
+    MONTHS: MONTHS,
+    NAME_MAX: NAME_MAX,
+    NOTE_MAX: NOTE_MAX,
+    RULES: RULES,
+    num: num,
+    fmtInt: fmtInt,
+    fmt2: fmt2,
+    todayISO: todayISO,
+    isValidDate: isValidDate,
+    fieldError: fieldError,
+    zoneFieldError: zoneFieldError,
+    canonicalNumber: canonicalNumber,
+    defaultZoneRows: defaultZoneRows,
+    defaultZones: defaultZones,
+    defaultState: defaultState,
+    normalizeZoneRows: normalizeZoneRows,
+    normalizeZones: normalizeZones,
+    normalizeState: normalizeState,
+    isValidBackup: isValidBackup,
+    zoneLabel: zoneLabel,
+    zoneActive: zoneActive,
+    activeCount: activeCount,
+    zoneRows: zoneRows,
+    summarizeZone: summarizeZone,
+    reportsView: reportsView,
+    pointsToGo: pointsToGo,
+    targetState: targetState,
+    csvCell: csvCell,
+    csvRow: csvRow,
+    csvForYear: csvForYear
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaZoneKit = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var currentYear = resolveYear(state.lastYear);
+  var saveTimer = null;
+  var dirty = false;
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function loadState() {
+    try {
+      var raw = lsGet(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function resolveYear(v) {
+    var y = num(v);
+    if (y !== null && Math.floor(y) === y && y >= MIN_YEAR && y <= MAX_YEAR) { return y; }
+    var now = new Date().getFullYear();
+    return (now >= MIN_YEAR && now <= MAX_YEAR) ? now : 2026;
+  }
+
+  function validYear(raw) {
+    var y = num(raw);
+    return (y !== null && Math.floor(y) === y && y >= MIN_YEAR && y <= MAX_YEAR) ? y : null;
+  }
+
+  function setStatus(text) {
+    $('status').textContent = text;
+  }
+
+  function labelFor(zid) {
+    return zoneLabel(state.zones, zid);
+  }
+
+  function ensureYear() {
+    var key = String(currentYear);
+    if (!state.years[key] || typeof state.years[key] !== 'object') {
+      state.years[key] = { z1: defaultZoneRows(), z2: defaultZoneRows() };
+    }
+    if (!Array.isArray(state.years[key].z1)) { state.years[key].z1 = defaultZoneRows(); }
+    if (!Array.isArray(state.years[key].z2)) { state.years[key].z2 = defaultZoneRows(); }
+    return state.years[key];
+  }
+
+  function currentRows(zid) {
+    return ensureYear()[zid];
+  }
+
+  function saveNow() {
+    ensureYear();
+    state.updatedAt = new Date().toISOString();
+    state.lastYear = currentYear;
+    var ok = lsSet(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      dirty = false;
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } else {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; if (dirty) { saveNow(); } }, 250);
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return; }
+    if (silent) {
+      ensureYear();
+      state.updatedAt = new Date().toISOString();
+      state.lastYear = currentYear;
+      if (lsSet(STORAGE_KEY, JSON.stringify(state))) { dirty = false; }
+    } else {
+      saveNow();
+    }
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  function syncZoneInputs() {
+    ZONE_IDS.forEach(function (zid) {
+      $(zid + '-name').value = state.zones[zid].name || '';
+      $(zid + '-start').value = state.zones[zid].start || '';
+    });
+  }
+
+  function refreshLabels() {
+    ZONE_IDS.forEach(function (zid) {
+      var label = labelFor(zid);
+      $(zid + '-title').textContent = label;
+      $('cap-' + zid).textContent = label + ' — ' + currentYear;
+      $('th-' + zid + '-missed').textContent = label + ' — Ritiri saltati';
+      $('th-' + zid + '-reports').textContent = label + ' — Segnalazioni';
+      var inputs = $('tbody-' + zid).querySelectorAll('input');
+      for (var j = 0; j < inputs.length; j++) {
+        var el = inputs[j];
+        var field = el.getAttribute('data-field');
+        var ri = Number(el.getAttribute('data-row'));
+        el.setAttribute('aria-label', FIELD_LABEL[field] + ', ' + label + ', ' + MONTHS[ri] + ' ' + currentYear);
+      }
+    });
+    $('cap-segnalazioni').textContent = 'Segnalazioni e ritiri saltati — ' + currentYear;
+  }
+
+  function makeZoneInput(zid, i, field, value, type, min, max, step) {
+    var td = document.createElement('td');
+    if (field !== 'note') { td.className = 'num'; }
+    var input = document.createElement('input');
+    input.type = type;
+    input.value = (value === null || typeof value === 'undefined') ? '' : value;
+    input.setAttribute('aria-label', FIELD_LABEL[field] + ', ' + labelFor(zid) + ', ' + MONTHS[i] + ' ' + currentYear);
+    input.setAttribute('data-zone', zid);
+    input.setAttribute('data-row', String(i));
+    input.setAttribute('data-field', field);
+    if (type === 'number') {
+      input.min = min;
+      input.max = max;
+      input.step = step;
+      input.inputMode = (field === 'users' || field === 'missed' || field === 'reports') ? 'numeric' : 'decimal';
+    } else {
+      input.maxLength = NOTE_MAX;
+    }
+    var noteSpan = null;
+    if (field === 'note') {
+      noteSpan = document.createElement('span');
+      noteSpan.className = 'note-print';
+      noteSpan.textContent = input.value;
+    }
+    var handler = function () {
+      currentRows(zid)[i][field] = input.value;
+      if (noteSpan) { noteSpan.textContent = input.value; }
+      updateAll();
+      scheduleSave();
+    };
+    input.addEventListener('input', handler);
+    input.addEventListener('change', handler);
+    td.appendChild(input);
+    if (noteSpan) { td.appendChild(noteSpan); }
+    return td;
+  }
+
+  function buildZone(zid) {
+    var tbody = $('tbody-' + zid);
+    tbody.innerHTML = '';
+    var rows = ensureYear()[zid];
+    rows.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'month';
+      th.textContent = MONTHS[i];
+      tr.appendChild(th);
+      tr.appendChild(makeZoneInput(zid, i, 'users', row.users, 'number', '0', '99999', '1'));
+      tr.appendChild(makeZoneInput(zid, i, 'share', row.share, 'number', '0', '100', '0.01'));
+      tr.appendChild(makeZoneInput(zid, i, 'missed', row.missed, 'number', '0', '9999', '1'));
+      tr.appendChild(makeZoneInput(zid, i, 'reports', row.reports, 'number', '0', '9999', '1'));
+      tr.appendChild(makeZoneInput(zid, i, 'note', row.note, 'text'));
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderReports(views) {
+    var tbody = $('tbody-segnalazioni');
+    tbody.innerHTML = '';
+    for (var i = 0; i < 12; i++) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'month';
+      th.textContent = MONTHS[i];
+      tr.appendChild(th);
+      ZONE_IDS.forEach(function (zid) {
+        var m = views[zid].months[i];
+        [m.missed, m.reports].forEach(function (val) {
+          var td = document.createElement('td');
+          td.className = 'num';
+          td.textContent = val === null ? '—' : fmtInt(val);
+          tr.appendChild(td);
+        });
+      });
+      tbody.appendChild(tr);
+    }
+    ZONE_IDS.forEach(function (zid) {
+      var v = views[zid];
+      var label = labelFor(zid);
+      $('seg-foot-' + zid + '-missed').textContent = v.missed === null ? '—' : fmtInt(v.missed);
+      $('seg-foot-' + zid + '-reports').textContent = v.reports === null ? '—' : fmtInt(v.reports);
+      var txt;
+      if (v.monthsWithCounts === 0) {
+        txt = label + ': nessun dato su segnalazioni o ritiri saltati per il ' + currentYear + '.';
+      } else {
+        txt = label + ': segnalazioni: ' + (v.reports === null ? 'dato mancante' : fmtInt(v.reports)) +
+          '; ritiri saltati: ' + (v.missed === null ? 'dato mancante' : fmtInt(v.missed)) +
+          '; ' + v.monthsWithCounts + (v.monthsWithCounts === 1 ? ' mese con dati' : ' mesi con dati');
+        if (v.lastReport) {
+          txt += '; ultimo mese con segnalazioni: ' + v.lastReport.month + ' (' + fmtInt(v.lastReport.count) + ')';
+        } else if (v.reports === 0) {
+          txt += '; nessuna segnalazione registrata nei mesi inseriti';
+        }
+        txt += '.';
+      }
+      $('seg-' + zid).textContent = txt;
+    });
+  }
+
+  function updateAll() {
+    var y = ensureYear();
+    var sums = {};
+    var views = {};
+    var warnParts = [];
+
+    ZONE_IDS.forEach(function (zid) {
+      var rows = y[zid];
+      var label = labelFor(zid);
+      var nameErr = zoneFieldError('name', state.zones[zid].name);
+      var startErr = zoneFieldError('start', state.zones[zid].start);
+      markInvalid($(zid + '-name'), !!nameErr, nameErr);
+      markInvalid($(zid + '-start'), !!startErr, startErr);
+      if (nameErr) { warnParts.push(label + ' — ' + nameErr); }
+      if (startErr) { warnParts.push(label + ' — ' + startErr); }
+
+      sums[zid] = summarizeZone(rows);
+      views[zid] = reportsView(rows);
+
+      var inputs = $('tbody-' + zid).querySelectorAll('input');
+      for (var j = 0; j < inputs.length; j++) {
+        var el = inputs[j];
+        var field = el.getAttribute('data-field');
+        var ri = Number(el.getAttribute('data-row'));
+        var err = fieldError(field, rows[ri][field]);
+        markInvalid(el, !!err, err);
+      }
+      sums[zid].errors.forEach(function (e) {
+        warnParts.push(label + ' — ' + MONTHS[e.row] + ' — ' + e.message);
+      });
+    });
+
+    $('warn').textContent = warnParts.length
+      ? 'Valori non validi, esclusi dai calcoli: ' + warnParts.join('; ') + '.'
+      : '';
+
+    var act = 0;
+    var activeNames = [];
+    ZONE_IDS.forEach(function (zid) {
+      if (zoneActive(state.zones[zid])) {
+        act++;
+        activeNames.push(labelFor(zid));
+      }
+    });
+    $('v-active').textContent = act + ' di 2';
+    $('s-active').textContent = act === 0 ? 'imposta la data di inizio di una zona' : ('attive: ' + activeNames.join(', '));
+
+    ZONE_IDS.forEach(function (zid) {
+      var label = labelFor(zid);
+      var sm = sums[zid];
+      $('k-' + zid).textContent = label + ' — ultimo dato';
+      var active = zoneActive(state.zones[zid]);
+      var badge = $(zid + '-badge');
+      badge.textContent = active ? 'Zona attiva' : 'Zona non attiva (data di inizio mancante o non valida)';
+      badge.className = active ? 'badge on' : 'badge';
+
+      var vEl = $('v-' + zid);
+      var sEl = $('s-' + zid);
+      if (!sm.last) {
+        vEl.textContent = 'dato mancante';
+        sEl.textContent = 'nessun mese con percentuale inserita';
+      } else {
+        vEl.textContent = fmt2(sm.last.share) + '%';
+        var ts = targetState(sm.last.share);
+        var parts = [sm.last.month + ' ' + currentYear];
+        if (ts.status === 'below') {
+          parts.push('sotto il 65% (mese 24): mancano ' + fmt2(ts.gap) + ' punti');
+        } else if (ts.status === 'mid') {
+          parts.push('65% (mese 24) raggiunto; mancano ' + fmt2(ts.gap) + ' punti al 75% (mese 48)');
+        } else {
+          parts.push('obiettivi del 65% (mese 24) e del 75% (mese 48) raggiunti');
+        }
+        sEl.textContent = parts.join(' · ');
+      }
+
+      $('foot-' + zid + '-users').textContent = sm.avgUsers === null ? '—' : fmtInt(sm.avgUsers);
+      $('foot-' + zid + '-share').textContent = sm.avgShare === null ? '—' : fmt2(sm.avgShare) + '%';
+      $('foot-' + zid + '-missed').textContent = sm.missed === null ? '—' : fmtInt(sm.missed);
+      $('foot-' + zid + '-reports').textContent = sm.reports === null ? '—' : fmtInt(sm.reports);
+    });
+
+    var rTotal = null;
+    var mTotal = null;
+    ZONE_IDS.forEach(function (zid) {
+      if (views[zid].reports !== null) { rTotal = (rTotal === null ? 0 : rTotal) + views[zid].reports; }
+      if (views[zid].missed !== null) { mTotal = (mTotal === null ? 0 : mTotal) + views[zid].missed; }
+    });
+    $('v-reports').textContent = rTotal === null ? 'dato mancante' : fmtInt(rTotal);
+    $('s-reports').textContent = 'ritiri saltati: ' + (mTotal === null ? 'dato mancante' : fmtInt(mTotal));
+
+    renderReports(views);
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  $('btn-print').addEventListener('click', function () {
+    flushSave(true);
+    window.print();
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    flushSave(true);
+    var filename = 'casapesenna-zone-rifiuti-' + currentYear + '.csv';
+    download(filename, csvForYear(state, currentYear), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-zone-rifiuti-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!Kit.isValidBackup(raw)) { throw new Error('invalid backup'); }
+        state = normalizeState(raw);
+        currentYear = resolveYear(state.lastYear);
+        ensureYear();
+        $('year').value = String(currentYear);
+        syncZoneInputs();
+        refreshLabels();
+        buildZone('z1');
+        buildZone('z2');
+        updateAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato. I dati attuali non sono stati toccati.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzerare tutti i dati delle zone in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    dirty = false;
+    lsRemove(STORAGE_KEY);
+    state = defaultState();
+    currentYear = resolveYear('');
+    ensureYear();
+    $('year').value = String(currentYear);
+    syncZoneInputs();
+    refreshLabels();
+    buildZone('z1');
+    buildZone('z2');
+    updateAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  $('year').addEventListener('change', function () {
+    var y = validYear($('year').value);
+    if (y === null) {
+      $('year').value = String(currentYear);
+      setStatus('Anno non valido / Invalid year');
+      return;
+    }
+    if (y === currentYear) { return; }
+    flushSave(true);
+    currentYear = y;
+    state.lastYear = currentYear;
+    ensureYear();
+    $('year').value = String(currentYear);
+    refreshLabels();
+    buildZone('z1');
+    buildZone('z2');
+    updateAll();
+    saveNow();
+    setStatus('Anno ' + currentYear + ' caricato / Year loaded — Salvato in questo browser');
+  });
+
+  ZONE_IDS.forEach(function (zid) {
+    var nameEl = $(zid + '-name');
+    var startEl = $(zid + '-start');
+    var onName = function () {
+      state.zones[zid].name = nameEl.value;
+      updateAll();
+      refreshLabels();
+      scheduleSave();
+    };
+    nameEl.addEventListener('input', onName);
+    nameEl.addEventListener('change', onName);
+    var onStart = function () {
+      state.zones[zid].start = startEl.value;
+      updateAll();
+      scheduleSave();
+    };
+    startEl.addEventListener('input', onStart);
+    startEl.addEventListener('change', onStart);
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  ensureYear();
+  $('year').value = String(currentYear);
+  syncZoneInputs();
+  refreshLabels();
+  buildZone('z1');
+  buildZone('z2');
+  updateAll();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

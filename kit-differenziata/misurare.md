@@ -73,6 +73,30 @@ The same table is in `pagina-dati.html`: choose the year, type the numbers (the 
 
 ---
 
+## 4b. The two initial zones (`zone.html`)
+
+The rollout starts with door-to-door in **two initial zones**, then the rest of the town. `zone.html` is a separate offline companion page (same single-file kit rules) that tracks those two zones month by month; `pagina-dati.html` keeps the town totals and its own storage (`casapesenna-dati-rifiuti-v2-<year>`). The zone page uses one versioned key, `casapesenna-zone-rifiuti-v1`, and never touches the town page's data.
+
+For each zone: an optional name (max 60 characters, for example «Centro»; never a household name) and a start date (`YYYY-MM-DD`). A zone is **active** when its start date is a valid date; an invalid date is flagged and the zone counts as not active. Monthly rows per zone (12 rows for the selected year):
+
+| Column | Allowed values | Notes |
+|---|---|---|
+| utenze/famiglie (users/households) | integer 0–99,999 | count of users or households in the zone, never names |
+| Differenziata % | 0–100, decimals ok | separate collection in the zone |
+| Ritiri saltati (missed pickups) | integer 0–9,999 | yearly total in the footer |
+| Segnalazioni (reports) | integer 0–9,999 | yearly total in the footer |
+| Note | text up to 240 characters | no names, addresses or personal data |
+
+Blank means "dato mancante", never zero; 0 is a valid measured value. Invalid values are highlighted, listed in a warning and excluded from averages and totals. Every zone footer shows the simple average of filled months for users and share, and the yearly totals for missed pickups and reports.
+
+**KPIs and reports view.** The summary shows how many zones are active (0–2), and for each zone the latest valid monthly share compared with the **65% target at month 24** (gap in points; from 65% up it shows the gap to 75% at month 48). A fourth card and the "Segnalazioni e ritiri saltati" table show, month by month and zone by zone, missed pickups and reports, with yearly totals and a per-zone sentence separating zero from missing data. The town totals stay on `pagina-dati.html`; the zone figures are entered by whoever uses the page and are not an official town figure.
+
+**Targets still apply:** 65% or more at month 24; 72–75% at month 48; below 63% at month 24 the project must be stopped or redesigned. A zone page does not replace the town total and does not change the target.
+
+**Export, backup and print.** CSV downloads both zones for the selected year (UTF-8 BOM, CRLF, quoting, formula guard); JSON backup downloads the whole zone state (both zones, all years) and a validated import rejects a bad file without touching current data; clear asks for confirmation and removes only `casapesenna-zone-rifiuti-v1`; print is A4 (toolbar, status, warnings and year selector hidden; the two zones stack) and the page works at 390 px with tables scrolling inside their boxes.
+
+---
+
 ## 5. Where each monthly number comes from
 
 | Number | Who has it | Ask in writing | If no answer |

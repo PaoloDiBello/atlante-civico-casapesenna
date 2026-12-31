@@ -178,6 +178,8 @@ check('AGENTS.md lists every kit suite, the one-command runner, the agent checke
     'kit-comune-aperto/verifica-browser.mjs',
     'kit-differenziata/verifica.mjs',
     'kit-differenziata/verifica-browser.mjs',
+    'kit-differenziata/verifica-zone.mjs',
+    'kit-differenziata/verifica-zone-browser.mjs',
     'kit-screening/verifica.mjs',
     'kit-screening/verifica-browser.mjs',
     'kit-beni-confiscati/verifica.mjs',
