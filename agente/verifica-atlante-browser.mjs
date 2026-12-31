@@ -309,6 +309,49 @@ try {
     await sleep(150);
   });
 
+  await check('dark mode: system preference applies dark palette, toggle returns to light, print stays light', async () => {
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+    await reload();
+    await scrollThrough();
+    const dark = await evaluate(`(() => {
+      const cs = (sel, prop) => getComputedStyle(document.querySelector(sel))[prop];
+      return {
+        bodyBg: cs('body', 'backgroundColor'), bodyColor: cs('body', 'color'),
+        cardBg: cs('.card', 'backgroundColor'), heroBg: cs('.hero', 'backgroundColor'),
+        heroColor: cs('.hero', 'color'), heroSrc: cs('.hero-note .src', 'color'),
+        scheme: cs('html', 'colorScheme'),
+        btn: document.getElementById('btn-theme').textContent.trim()
+      };
+    })()`);
+    assert.equal(dark.bodyBg, 'rgb(18, 24, 22)');
+    assert.equal(dark.bodyColor, 'rgb(233, 227, 214)');
+    assert.equal(dark.cardBg, 'rgb(28, 37, 34)');
+    assert.equal(dark.heroBg, 'rgb(12, 18, 17)');
+    assert.equal(dark.heroColor, 'rgb(244, 238, 225)');
+    assert.equal(dark.heroSrc, 'rgb(244, 238, 225)');
+    assert.equal(dark.scheme, 'dark');
+    assert.equal(dark.btn, 'Tema chiaro');
+    const darkFile = await screenshot('desktop-dark-1280');
+    assert.ok(fs.statSync(darkFile).size > 80000, 'dark screenshot size');
+    console.log('     dark screenshot: ' + darkFile);
+    await evaluate('document.getElementById("btn-theme").click()');
+    const light = await evaluate('(() => ({ bg: getComputedStyle(document.body).backgroundColor, btn: document.getElementById("btn-theme").textContent.trim(), attr: document.documentElement.getAttribute("data-theme") }))()');
+    assert.equal(light.bg, 'rgb(244, 238, 225)');
+    assert.equal(light.btn, 'Tema scuro');
+    assert.equal(light.attr, 'light');
+    await reload();
+    await cdp.send('Emulation.setEmulatedMedia', { media: 'print', features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+    await sleep(150);
+    const printBg = await evaluate('getComputedStyle(document.body).backgroundColor');
+    const printHero = await evaluate('getComputedStyle(document.querySelector(".hero")).backgroundColor');
+    assert.equal(printBg, 'rgb(255, 255, 255)');
+    assert.equal(printHero, 'rgb(255, 255, 255)');
+    await cdp.send('Emulation.setEmulatedMedia', { media: '', features: [] });
+    await reload();
+    await scrollThrough();
+    assert.deepEqual(pageErrors, []);
+  });
+
   await check('reduced motion: all blocks visible immediately, no reveal animation', async () => {
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
     await reload();

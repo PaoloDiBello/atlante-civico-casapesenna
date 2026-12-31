@@ -444,7 +444,44 @@ function runChecks(ctx) {
     }
   });
 
-  // 17. Dashboard wiring.
+  // 17. Dark mode.
+  add('dark mode: system preference and manual toggle, readable contrast, print stays light', (fail) => {
+    if (!/@media screen and \(prefers-color-scheme: dark\)\{/.test(html)) { fail('missing screen-only prefers-color-scheme: dark media block'); }
+    const rootRule = html.match(/html\[data-theme="dark"\]\{([^}]*)\}/);
+    if (!rootRule) { fail('missing dark palette rule'); return; }
+    if (!/color-scheme:dark/.test(rootRule[1])) { fail('dark palette must set color-scheme:dark'); }
+    const toks = {};
+    for (const m of rootRule[1].matchAll(/--([a-z0-9-]+):(#[0-9a-fA-F]{6})/g)) { toks[m[1]] = m[2]; }
+    for (const k of ['paper', 'paper2', 'card', 'ink', 'muted', 'line', 'line2', 'blue', 'blue-soft', 'warm', 'gold']) {
+      if (!toks[k]) { fail('dark palette missing --' + k); }
+    }
+    const lum = (h) => {
+      const [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    };
+    const contrast = (a, b) => { const x = lum(a); const y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    if (toks.paper && toks.ink && contrast(toks.paper, toks.ink) < 7) { fail('dark body text contrast below 7:1'); }
+    for (const bg of ['paper', 'card']) {
+      if (toks[bg] && toks.muted && contrast(toks[bg], toks.muted) < 4.5) { fail('dark muted text contrast below 4.5:1 on --' + bg); }
+    }
+    if (toks.paper && toks['blue-soft'] && contrast(toks.paper, toks['blue-soft']) < 4.5) { fail('dark link contrast below 4.5:1'); }
+    if (toks.paper && lum(toks.paper) > 0.2) { fail('dark --paper is not dark'); }
+    if (!/html:not\(\[data-theme="light"\]\)\{[^}]*--paper:/.test(html)) { fail('system dark block must exclude an explicit light choice'); }
+    if (!/@media screen\{\s*html\[data-theme="dark"\]\{/.test(html)) { fail('manual dark mode must be screen-only'); }
+    if (!/<button type="button" class="pbtn" id="btn-theme">Tema scuro<\/button>/.test(html)) { fail('missing dark-mode toggle button'); }
+    if (!/\.hero\{background:#0c1211;color:#f4eee1\}/.test(html)) { fail('dark hero override missing'); }
+    const scr = html.match(/<script>([\s\S]*?)<\/script>/);
+    if (!scr || !/prefers-color-scheme: dark/.test(scr[1])) { fail('script does not read prefers-color-scheme: dark'); }
+    if (!scr || !/btn-theme/.test(scr[1]) || !/setAttribute\('data-theme'/.test(scr[1])) { fail('script does not wire the theme toggle'); }
+    const printAt = html.indexOf('@media print{');
+    if (printAt < 0) { fail('print block missing'); return; }
+    const styleEnd = html.indexOf('</style>', printAt);
+    const print = html.slice(printAt, styleEnd);
+    if (/data-theme|prefers-color-scheme/.test(print)) { fail('dark mode rules must not leak into print'); }
+    if (!/@media screen and \(prefers-color-scheme: dark\)\{/.test(html.slice(0, printAt))) { fail('dark rules must be screen-only'); }
+  });
+
+  // 18. Dashboard wiring.
   add('dashboard wiring: test commands, map and verifier allow-list name the atlante files', (fail) => {
     const files = ctx.files;
     const need = (rel, term) => { const t = files.get(rel) || ''; if (!t.includes(term)) { fail(rel + ' does not mention ' + JSON.stringify(term)); } };
@@ -461,7 +498,7 @@ function runChecks(ctx) {
     need('agente/costruisci-atlante.mjs', 'dati/domande.json');
   });
 
-  // 18. Targets and gates in words match the study text.
+  // 19. Targets and gates in words match the study text.
   add('targets and gates in prose match cause-profonde.md / the-solution.md', (fail) => {
     const probes = [
       [solution, '24 months: 65% or more', 'waste target 65% at 24 months'],
@@ -493,7 +530,7 @@ const SELF_TESTS = [
   { expect: 'identical to fresh', desc: 'tamper one key number in atlante.html', mutate: (c) => { c.html = c.html.replace('7.314', '7.315'); } },
   { expect: 'single offline file', desc: 'add an external stylesheet link', mutate: (c) => { c.html = c.html.replace('</head>', '<link rel="stylesheet" href="https://example.com/x.css"></head>'); } },
   { expect: 'single offline file', desc: 'add a fetch() call in the inline script', mutate: (c) => { c.html = c.html.replace("classList.add('js')", "classList.add('js'); fetch('https://example.com/x')"); } },
-  { expect: 'accessible shell', desc: 'drop type="button" from the print button', mutate: (c) => { c.html = c.html.replace('<button type="button" class="pbtn"', '<button class="pbtn"'); } },
+  { expect: 'accessible shell', desc: 'drop type="button" from the theme button', mutate: (c) => { c.html = c.html.replace('<button type="button" class="pbtn" id="btn-theme"', '<button class="pbtn" id="btn-theme"'); } },
   { expect: 'source badge', desc: 'cite a non-existent source code in an inline source link', mutate: (c) => { c.html = c.html.replace('<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[S2]</a>', '<a class="src" href="#fonte-S2" aria-label="Vai alla fonte S2">[Z99]</a>'); } },
   { expect: 'key numbers', desc: 'change the 30.21% breast screening value', mutate: (c) => { c.html = c.html.split('30,21%').join('30,00%'); } },
   { expect: '21-indicator matrix', desc: 'misclassify indicator S16 as having a code', mutate: (c) => { c.html = c.html.replace('<article class="ind nocode" data-ind="S16">', '<article class="ind code" data-ind="S16">'); } },
@@ -509,6 +546,7 @@ const SELF_TESTS = [
   { expect: 'print stylesheet', desc: 'break the A4 page rule', mutate: (c) => { c.html = c.html.replace('@page{size:A4;margin:12mm}', '@page{margin:12mm}'); } },
   { expect: 'mobile stylesheet', desc: 'remove the mobile full-width segment rule', mutate: (c) => { c.html = c.html.replace('.sseg{min-height:44px;white-space:normal;width:100% !important}', '.sseg{min-height:44px;white-space:normal}'); } },
   { expect: 'motion preference', desc: 'remove the reduced-motion media query', mutate: (c) => { c.html = c.html.replace('@media (prefers-reduced-motion: reduce){', '@media (prefers-reduced-motion: no-preference){'); } },
+  { expect: 'dark mode', desc: 'remove the screen-only system dark block', mutate: (c) => { c.html = c.html.replace(/@media screen and \(prefers-color-scheme: dark\)\{[\s\S]*?\n\}\n@media screen\{/, '@media screen{'); } },
   { expect: 'dashboard wiring', desc: 'remove the atlante test command from AGENTS.md', mutate: (c) => { c.files.set('AGENTS.md', c.files.get('AGENTS.md').split('node agente/verifica-atlante.mjs').join('node agente/verifica-nulla.mjs')); } },
   { expect: 'targets and gates', desc: 'change the 45–50% screening target text', mutate: (c) => { c.html = c.html.split('45–50%: obiettivo in 12–24 mesi').join('40–45%: obiettivo in 12–24 mesi'); } }
 ];

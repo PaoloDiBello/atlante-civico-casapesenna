@@ -11,7 +11,7 @@
 - True 390 px needs CDP device metrics, not `chrome --window-size` (L5).
 - `overflow-x:auto` with a hidden scrollbar silently clips nav links; assert each link's rect lies inside the nav box (L27).
 - Scroll-reveal must be progressive; headless tests must scroll with a dwell (L26).
-- Print CSS must target the class the markup actually uses (L4).
+- Print CSS must target the class the markup actually uses (L4). Dark-mode CSS stays inside `@media screen`, so print is always light; test the dark palette, the toggle and dark-to-print in headless Chrome.
 - A green browser suite is not a visual check: inspect seeded desktop/mobile screenshots and a real print PDF, then lock the fix in tests (L31).
 - Italian keyword tests need word boundaries: «metà» contains «età» (L22).
 

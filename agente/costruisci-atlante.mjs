@@ -689,6 +689,28 @@ export function buildAtlante() {
   // -------------------------------------------------------------------------
   // 9. Styles and script.
   // -------------------------------------------------------------------------
+  const darkRules = `
+html[data-theme="dark"]{color-scheme:dark;--paper:#121816;--paper2:#18201d;--card:#1c2522;--ink:#e9e3d6;--muted:#a6b0a9;--line:#2f3a36;--line2:#47534e;--blue:#3f7a8c;--blue-soft:#9fc0c4;--warm:#c9663f;--warm-soft:#e9b39a;--green:#6fa880;--gold:#c2933a;--shadow:0 1px 0 rgba(0,0,0,.35)}
+html[data-theme="dark"] a{color:var(--blue-soft)}
+html[data-theme="dark"] .skip{color:#121816}
+html[data-theme="dark"] .topbar{background:rgba(18,24,22,.94);border-bottom-color:var(--line)}
+html[data-theme="dark"] .nav a:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .src{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] code{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .hero{background:#0c1211;color:#f4eee1}
+html[data-theme="dark"] .hero .src{color:#f4eee1}
+html[data-theme="dark"] .ttrack,html[data-theme="dark"] .btrack,html[data-theme="dark"] .gtrack{background:rgba(255,255,255,.09)}
+html[data-theme="dark"] .missing>div,html[data-theme="dark"] .tile{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .fbtn:hover{background:rgba(255,255,255,.08)}
+html[data-theme="dark"] .fbtn[aria-pressed="true"]:hover{background:var(--ink)}
+html[data-theme="dark"] .snum,html[data-theme="dark"] .delta.down,html[data-theme="dark"] .qbig,html[data-theme="dark"] .gnum,html[data-theme="dark"] .dot{color:#e89670}
+html[data-theme="dark"] .delta.up{color:var(--blue-soft)}
+html[data-theme="dark"] .claim.wrong{border-top-color:#c25a3b}
+html[data-theme="dark"] .sw.tick.stop,html[data-theme="dark"] .gtick.stop{background:#d0654a}
+html[data-theme="dark"] .sw.band,html[data-theme="dark"] .gband{background:rgba(111,168,128,.22)}
+html[data-theme="dark"] .foot{background:#0c1211;border-top:1px solid var(--line)}
+html[data-theme="dark"] .foot .sechead h2,html[data-theme="dark"] .fval,html[data-theme="dark"] .srclist>summary,html[data-theme="dark"] .srcfam h3,html[data-theme="dark"] .method h3{color:#f4eee1}
+`;
   const css = `
 :root{--paper:#f4eee1;--paper2:#ebe3d2;--card:#fbf7ee;--ink:#18201f;--muted:#59615d;--line:#cfc4ae;--line2:#b9ad95;--blue:#1d4e5f;--blue-soft:#9fc0c4;--warm:#c4552d;--warm-soft:#e9b39a;--green:#3f6b4f;--gold:#b98a2e;--shadow:0 1px 0 rgba(24,32,31,.06)}
 *{box-sizing:border-box}
@@ -930,6 +952,11 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .js .reveal .bfill,.js .reveal .tfill,.js .reveal .gfill,.js .reveal .ffill{transition:none;transform:none}
   .tfill,.bfill{transition:none}
 }
+@media screen and (prefers-color-scheme: dark){
+${darkRules.replaceAll('html[data-theme="dark"]', 'html:not([data-theme="light"])')}
+}
+@media screen{
+${darkRules}}
 
 @media (max-width:900px){
   .hero-stats{grid-template-columns:1fr 1fr}
@@ -946,7 +973,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
   .brand{font-size:.95rem;flex:1 1 auto}
   .nav{order:3;flex:1 0 100%;margin:0 -4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .nav a{font-size:.72rem;padding:6px 8px}
-  .pbtn{display:none}
+  #btn-print{display:none}
   .sec{padding:52px 0}
   .sechead{gap:14px;margin-bottom:24px}
   .snum{font-size:1.7rem;min-width:40px}
@@ -1101,6 +1128,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
     window.addEventListener('hashchange', openSrcHash);
     openSrcHash();
   }
+  var rootEl = document.documentElement;
+  var themeBtn = document.getElementById('btn-theme');
+  var darkMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  var themeIsDark = function(){
+    var attr = rootEl.getAttribute('data-theme');
+    if (attr === 'dark') { return true; }
+    if (attr === 'light') { return false; }
+    return !!(darkMq && darkMq.matches);
+  };
+  var syncThemeBtn = function(){
+    if (!themeBtn) { return; }
+    themeBtn.textContent = themeIsDark() ? 'Tema chiaro' : 'Tema scuro';
+  };
+  if (themeBtn) {
+    themeBtn.addEventListener('click', function(){
+      rootEl.setAttribute('data-theme', themeIsDark() ? 'light' : 'dark');
+      syncThemeBtn();
+    });
+    syncThemeBtn();
+    if (darkMq && darkMq.addEventListener) { darkMq.addEventListener('change', syncThemeBtn); }
+  }
   var pbtn = document.getElementById('btn-print');
   if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }
 })();
@@ -1130,6 +1178,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
       <a href="#domande">07 Domande</a>
       <a href="#fonti">08 Fonti</a>
     </nav>
+    <button type="button" class="pbtn" id="btn-theme">Tema scuro</button>
     <button type="button" class="pbtn" id="btn-print">Stampa / PDF</button>
   </div>
 </header>
