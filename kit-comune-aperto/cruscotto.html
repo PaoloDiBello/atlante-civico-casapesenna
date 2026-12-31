@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna — Comune aperto: registro richieste a 30 giorni, contratti, test delle lettere, cruscotto dei 21 numeri, registro dei bug B01–B12 e gate di fallimento. File unico, nessun tracciamento.">
+<title>Casapesenna — Comune aperto / Open books</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7;
+    --warn:#7a2a12; --red-soft:#fbe6e0; --amber:#7a5200; --amber-soft:#fdf1d6;
+    --grey-soft:#ece9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1120px; margin:0 auto; padding:18px 14px 60px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:10px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.22rem; margin:30px 0 8px; color:var(--accent); border-top:1px solid var(--line); padding-top:16px}
+  h3{font-size:1.02rem; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .nowrap{white-space:nowrap}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px}
+  .btn{
+    display:inline-block; font:inherit; font-size:.88rem; font-weight:600; line-height:1.2;
+    padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card);
+    color:var(--ink); cursor:pointer; text-decoration:none;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.danger{color:var(--warn); border-color:var(--warn)}
+  .btn.small{padding:4px 8px; font-size:.8rem; font-weight:500}
+  nav.toc{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; font-size:.9rem}
+  nav.toc a{color:var(--accent)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin:12px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .card .k{font-size:.74rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); line-height:1.25}
+  .card .v{font-size:1.35rem; font-weight:700; margin-top:2px; color:var(--ink); overflow-wrap:anywhere}
+  .card .v.small{font-size:1.02rem}
+  .card .s{font-size:.8rem; color:var(--muted); margin-top:2px}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .card.ok .v{color:var(--accent)}
+  .card.alert .v{color:var(--warn)}
+  .box{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px}
+  .field{display:flex; flex-direction:column; gap:3px; font-size:.82rem; color:var(--muted); min-width:0}
+  .field input,.field select{color:var(--ink)}
+  .tablewrap{overflow-x:auto; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0}
+  table{border-collapse:collapse; width:100%; font-size:.88rem}
+  caption{text-align:left; padding:8px 10px; font-size:.82rem; color:var(--muted)}
+  th,td{border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top}
+  th{background:var(--accent-soft); font-size:.74rem; text-transform:uppercase; letter-spacing:.02em; color:var(--ink); white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right}
+  input,select{
+    font:inherit; font-size:.86rem; line-height:1.25; padding:5px 6px; border:1px solid var(--line);
+    border-radius:5px; background:#fff; color:var(--ink); width:100%; min-width:0;
+  }
+  input[type=date]{min-width:132px}
+  input[type=checkbox]{width:auto; min-width:0}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn); background:var(--red-soft)}
+  input:focus,select:focus,button:focus,a:focus{outline:2px solid var(--accent); outline-offset:1px}
+  .pill{display:inline-block; padding:1px 8px; border-radius:999px; font-size:.78rem; font-weight:600; white-space:nowrap}
+  .pill.ok{background:var(--accent-soft); color:var(--accent)}
+  .pill.warn{background:var(--amber-soft); color:var(--amber)}
+  .pill.bad{background:var(--red-soft); color:var(--warn)}
+  .pill.muted{background:var(--grey-soft); color:var(--muted)}
+  tr.row-warn td{background:var(--amber-soft)}
+  tr.row-bad td{background:var(--red-soft)}
+  .verdict{border-left:4px solid var(--line); padding:8px 12px; background:var(--grey-soft); border-radius:0 6px 6px 0; margin:10px 0 6px; font-size:.92rem}
+  .verdict strong{display:block}
+  .verdict.ok{border-color:var(--accent); background:var(--accent-soft)}
+  .verdict.warn{border-color:var(--amber); background:var(--amber-soft)}
+  .verdict.bad{border-color:var(--warn); background:var(--red-soft)}
+  .gate{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+  .gate ul{list-style:none; padding:0; margin:8px 0}
+  .gate li{padding:5px 0; border-bottom:1px dashed var(--line); display:flex; gap:8px; align-items:flex-start; font-size:.88rem}
+  .gate li:last-child{border-bottom:0}
+  .gate li input[type=checkbox]{margin-top:4px; flex:0 0 auto}
+  .gate .then{font-size:.86rem; margin:8px 0 0}
+  .gate .then strong{color:var(--warn)}
+  .plain{list-style:none; padding:0; margin:6px 0}
+  .plain li{padding:4px 0; border-bottom:1px dashed var(--line); display:flex; gap:8px; align-items:flex-start; font-size:.9rem}
+  .plain li:last-child{border-bottom:0}
+  .plain input[type=checkbox]{margin-top:4px; flex:0 0 auto}
+  .footer{margin-top:34px; border-top:1px solid var(--line); padding-top:12px; font-size:.82rem; color:var(--muted)}
+  .footer code,.small code{font-size:.95em}
+  .hidden{display:none}
+  .bulletin-sheet{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:18px 20px; margin:12px 0; overflow-wrap:anywhere}
+  .bulletin-head{border-bottom:2px solid var(--accent); padding-bottom:6px; margin-bottom:8px}
+  .bulletin-kicker{font-size:.8rem; font-weight:600; color:var(--accent); margin:0 0 2px; text-transform:uppercase; letter-spacing:.02em}
+  .bulletin-title{font-size:1.35rem; line-height:1.2; margin:0 0 2px; color:var(--ink)}
+  .bulletin-meta{font-size:.82rem; color:var(--muted); margin:0}
+  .bulletin-empty{background:var(--amber-soft); border-left:4px solid var(--amber); padding:6px 10px; margin:8px 0; font-size:.9rem}
+  .bulletin-block{margin:10px 0 0}
+  .bulletin-block h4{font-size:.86rem; margin:0 0 3px; color:var(--accent); text-transform:uppercase; letter-spacing:.02em}
+  .bulletin-block p{margin:2px 0; font-size:.9rem}
+  .bulletin-block p.bulletin-missing{font-size:.84rem; color:var(--muted)}
+  .bulletin-tablewrap{overflow-x:auto; border:1px solid var(--line); border-radius:6px; margin:4px 0}
+  .bulletin-table{font-size:.82rem}
+  .bulletin-table th,.bulletin-table td{padding:3px 6px}
+  .bulletin-questions{margin:2px 0 0; padding-left:20px; font-size:.86rem}
+  .bulletin-questions li{margin:1px 0}
+  .bulletin-foot{border-top:1px solid var(--line); margin-top:10px; padding-top:6px; font-size:.8rem; color:var(--muted)}
+  .bulletin-foot p{margin:0}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:14px 10px 50px}
+    h1{font-size:1.3rem}
+    .cards{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}
+    .bulletin-sheet{padding:12px 10px}
+  }
+  @media print{
+    @page{size:A4; margin:12mm}
+    body{background:#fff; font-size:10.5pt}
+    .wrap{max-width:none; padding:0}
+    .noprint, nav.toc, .toolbar, .del, .addrow{display:none !important}
+    .tablewrap{overflow:visible; border-color:#888}
+    table{font-size:7.5pt; table-layout:auto}
+    th,td{min-width:0 !important; padding:3px 4px}
+    th{background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    input,select{border:0; padding:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:7.5pt; min-width:0 !important}
+    input[type=date]{min-width:0}
+    input[type=date]::-webkit-calendar-picker-indicator{display:none}
+    .cards{grid-template-columns:repeat(3,1fr)}
+    .card,.box,.gate,.verdict{break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    h2{break-after:avoid}
+    a{color:inherit; text-decoration:none}
+    .gate li{padding:2px 0}
+    .bulletin-sheet{border:0; border-radius:0; padding:0; margin:0; background:#fff; font-size:8.4pt; line-height:1.25}
+    .bulletin-head{padding-bottom:3pt; margin-bottom:4pt}
+    .bulletin-kicker{font-size:7pt; margin:0}
+    .bulletin-title{font-size:14pt; margin:0}
+    .bulletin-meta{font-size:7.2pt}
+    .bulletin-empty{font-size:8pt; padding:3pt 6pt; margin:4pt 0}
+    .bulletin-block{margin:5pt 0 0}
+    .bulletin-block h4{font-size:8.2pt; margin:0 0 1.5pt}
+    .bulletin-block p{font-size:8.2pt; margin:1pt 0}
+    .bulletin-block p.bulletin-missing{font-size:7.2pt}
+    .bulletin-tablewrap{overflow:visible; border-color:#888; border-radius:0; margin:2pt 0}
+    .bulletin-table{font-size:7pt; table-layout:fixed}
+    .bulletin-table th,.bulletin-table td{padding:1pt 3pt}
+    .bulletin-table th:first-child,.bulletin-table td:first-child{width:46%}
+    .bulletin-questions{margin:1pt 0 0; padding-left:11pt; font-size:7.8pt}
+    .bulletin-questions li{margin:0}
+    .bulletin-foot{margin-top:5pt; padding-top:3pt; font-size:6.8pt}
+    body.print-bulletin .wrap > *{display:none !important}
+    body.print-bulletin .wrap > #bollettino{display:block !important}
+    body.print-bulletin #bollettino .noprint{display:none !important}
+    body.print-bulletin #bollettino{padding:0; margin:0; border:0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Casapesenna — Comune aperto <span class="en">/ Open books</span></h1>
+  <p class="sub">Registro richieste a 30 giorni · contratti · test delle lettere · cruscotto dei 21 numeri · registro dei bug B01–B12 · gate di fallimento. File unico, nessun tracciamento: i dati restano in questo browser.</p>
+  <div class="toolbar noprint">
+    <button type="button" class="btn primary" id="btn-print">Stampa / PDF</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-ics">Scarica scadenze (.ics)</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON</label>
+    <input type="file" id="file-import" accept="application/json,.json" class="sr-only">
+    <button type="button" class="btn danger" id="btn-clear">Azzera tutto</button>
+  </div>
+  <p class="small muted noprint" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="small" id="warn" role="alert" aria-live="assertive" style="color:var(--warn); margin:4px 0 0"></p>
+  <nav class="toc" aria-label="Sezioni">
+    <a href="#sintesi">1. Sintesi</a>
+    <a href="#richieste">2. Richieste</a>
+    <a href="#contratti">3. Contratti</a>
+    <a href="#lettere">4. Test lettere</a>
+    <a href="#cruscotto">5. Cruscotto</a>
+    <a href="#bug">6. Bug</a>
+    <a href="#traguardi">7. Traguardi</a>
+    <a href="#bollettino">8. Bollettino</a>
+  </nav>
+</header>
+
+<!-- ===================================================================== -->
+<section id="sintesi">
+  <h2>1. Sintesi — la pagina da portare in riunione</h2>
+  <div class="cards">
+    <div class="card"><div class="k">Richieste scritte</div><div class="v" id="k-req-total">0</div><div class="s" id="k-req-sub">nessuna inserita</div></div>
+    <div class="card" id="c-req-overdue"><div class="k">In ritardo (oltre 30 gg)</div><div class="v" id="k-req-overdue">0</div><div class="s" id="k-req-median">mediana risposte: —</div></div>
+    <div class="card"><div class="k">Contratti attivi</div><div class="v" id="k-con-active">0</div><div class="s" id="k-con-sub">in scadenza 90 gg: 0</div></div>
+    <div class="card"><div class="k">Test lettere — differenza</div><div class="v" id="k-letter-diff">—</div><div class="s" id="k-letter-verdict">dati non inseriti</div></div>
+    <div class="card"><div class="k">Cruscotto: dati pubblicati</div><div class="v" id="k-score-pub">0 / 21</div><div class="s" id="k-score-sub">raggiunti: 0</div></div>
+    <div class="card"><div class="k">Bug chiusi (di 12)</div><div class="v" id="k-bug-closed">0 / 12</div><div class="s" id="k-bug-sub">in corso: 0 · bloccati: 0</div></div>
+  </div>
+
+  <div class="grid2">
+    <div class="box">
+      <h3>Diagnosi: il Comune è il vincolo?</h3>
+      <p class="small muted">Inserisci i due numeri che possono ribaltare la diagnosi. Soglie: riscossione ≥85% <em>e</em> pagamenti &lt;60 giorni → il Comune non è il vincolo; riscossione &lt;70% <em>o</em> pagamenti &gt;90 giorni → il Comune resta il primo vincolo.</p>
+      <div class="grid2">
+        <label class="field">Riscossione TARI + IMU 2025 (% dell'accruito)
+          <input id="diag-collection" inputmode="decimal" placeholder="es. 72" autocomplete="off">
+        </label>
+        <label class="field">Ritardo medio di pagamento (giorni)
+          <input id="diag-delay" inputmode="decimal" placeholder="es. 126" autocomplete="off">
+        </label>
+        <label class="field">Scadenza del contratto rifiuti
+          <input type="date" id="diag-waste-end">
+        </label>
+      </div>
+      <div class="verdict" id="diag-verdict" role="status" aria-live="polite"></div>
+      <p class="small muted" id="diag-waste-text" style="margin:0"></p>
+    </div>
+
+    <div class="box">
+      <h3>Traguardi: i gate di fallimento</h3>
+      <p class="small muted">Segna una condizione solo quando è vera alla data del gate. Le condizioni complete sono nella sezione 7.</p>
+      <div id="gate-summary"></div>
+      <p class="small muted" style="margin:8px 0 0">Regola: non cambiare piano perché i primi 6 mesi sono lenti. Cambia prima solo se il partner è un muro (2 «no» su 5 e nessun movimento dopo 6 mesi), il contraente crolla, i soldi vengono cancellati o la persona che guida il progetto se ne va.</p>
+    </div>
+  </div>
+  <p class="small muted">Fonti e soglie: <code>the-solution.md</code> §6 e §9, <code>debug-primi-principi.md</code> §4 e §7, <code>sistema-e-bug.md</code> B01–B12. Ogni numero inserito qui è un dato del gruppo civico, non un dato ufficiale: indica sempre fonte e data.</p>
+</section>
+
+<!-- ===================================================================== -->
+<section id="richieste">
+  <h2>2. Registro delle richieste scritte — risposta entro 30 giorni</h2>
+  <p class="small muted">Una riga per ogni richiesta scritta (PEC, email, protocollo). La scadenza è 30 giorni dalla data di ricevuta. «Giorni» = giorni alla risposta, oppure giorni trascorsi se la risposta non c'è ancora. Non scrivere nomi di terzi: usa il ruolo o le iniziali.</p>
+  <div class="cards">
+    <div class="card"><div class="k">Richieste</div><div class="v" id="req-total">0</div></div>
+    <div class="card"><div class="k">Aperte</div><div class="v" id="req-open">0</div></div>
+    <div class="card alert" id="c-req-overdue2"><div class="k">In ritardo</div><div class="v" id="req-overdue">0</div></div>
+    <div class="card"><div class="k">Risposte entro 30 gg</div><div class="v" id="req-within">—</div><div class="s" id="req-within-sub">nessuna risposta</div></div>
+    <div class="card"><div class="k">Mediana giorni di risposta</div><div class="v" id="req-median">—</div></div>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl-requests">
+      <caption>Registro richieste — scadenza automatica a 30 giorni dalla data di ricevuta</caption>
+      <thead><tr>
+        <th>N.</th><th>Data ricevuta</th><th>Canale</th><th>Oggetto</th><th>Ufficio / responsabile</th>
+        <th>Scadenza (30 gg)</th><th>Stato</th><th>Data risposta</th><th>Giorni</th><th>Note</th><th class="noprint"></th>
+      </tr></thead>
+      <tbody id="tbody-requests"></tbody>
+    </table>
+  </div>
+  <p class="noprint" style="margin:8px 0"><button type="button" class="btn" id="btn-add-request">+ Aggiungi richiesta</button></p>
+  <p class="small muted" id="req-empty">Nessuna richiesta inserita. Aggiungi la prima riga quando invii o ricevi una richiesta scritta.</p>
+</section>
+
+<!-- ===================================================================== -->
+<section id="contratti">
+  <h2>3. Registro dei contratti</h2>
+  <p class="small muted">Oggetto, valore, inizio, scadenza, penali, responsabile. Serve a sapere in anticipo quando un servizio scade (rifiuti, tesoreria, manutenzioni) e chi risponde. Una riga per contratto o convenzione.</p>
+  <div class="cards">
+    <div class="card"><div class="k">Contratti</div><div class="v" id="con-total">0</div></div>
+    <div class="card"><div class="k">Attivi</div><div class="v" id="con-active">0</div></div>
+    <div class="card alert" id="c-con-expiring"><div class="k">In scadenza ≤90 gg</div><div class="v" id="con-expiring">0</div></div>
+    <div class="card"><div class="k">Scaduti</div><div class="v" id="con-expired">0</div></div>
+    <div class="card"><div class="k">Valore attivo</div><div class="v small" id="con-value">0 €</div></div>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl-contracts">
+      <caption>Registro contratti — evidenziati in giallo quelli in scadenza entro 90 giorni, in rosso quelli scaduti</caption>
+      <thead><tr>
+        <th>Oggetto</th><th>Fornitore / controparte</th><th>Inizio</th><th>Scadenza</th><th>Stato</th><th>Valore (€)</th>
+        <th>Penali previste</th><th>Ufficio / responsabile</th><th>Pubblicato il</th><th>Note</th><th class="noprint"></th>
+      </tr></thead>
+      <tbody id="tbody-contracts"></tbody>
+    </table>
+  </div>
+  <p class="noprint" style="margin:8px 0"><button type="button" class="btn" id="btn-add-contract">+ Aggiungi contratto</button></p>
+  <p class="small muted" id="con-empty">Nessun contratto inserito. Comincia da rifiuti, tesoreria e manutenzioni: sono quelli che fermano i servizi quando scadono.</p>
+</section>
+
+<!-- ===================================================================== -->
+<section id="lettere">
+  <h2>4. Test delle lettere di sollecito — trattati vs controllo</h2>
+  <p class="small muted">Il test più forte e più economico dello studio: 500 lettere e 500 famiglie simili senza lettera (gruppo di controllo), lettura dopo 8 settimane. Inserisci i due gruppi; il cruscotto calcola la differenza in punti e l'intervallo di confidenza al 95% (approssimato, Wald).</p>
+  <div class="box">
+    <label class="field" style="max-width:460px">Nome del test
+      <input id="lt-name" placeholder="Lettera di sollecito TARI/IMU 2027" autocomplete="off">
+    </label>
+    <label class="field" style="max-width:240px">Data invio lettere (facoltativa)
+      <input type="date" id="lt-sent-date">
+    </label>
+    <p class="small muted" style="margin:0 0 8px">Se inserisci la data di invio, «Scarica scadenze (.ics)» aggiunge in calendario la lettura dopo 8 settimane (data invio + 56 giorni). La data resta solo in questo browser.</p>
+    <div class="grid2" style="margin-top:10px">
+      <fieldset style="border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0; min-width:0">
+        <legend class="small" style="font-weight:600; padding:0 4px">Gruppo trattato (con lettera)</legend>
+        <div class="grid2">
+          <label class="field">N. famiglie
+            <input id="lt-treated-n" inputmode="numeric" placeholder="es. 500" autocomplete="off">
+          </label>
+          <label class="field">Pagati dopo 8 settimane
+            <input id="lt-treated-paid" inputmode="numeric" placeholder="es. 210" autocomplete="off">
+          </label>
+        </div>
+      </fieldset>
+      <fieldset style="border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0; min-width:0">
+        <legend class="small" style="font-weight:600; padding:0 4px">Gruppo di controllo (senza lettera)</legend>
+        <div class="grid2">
+          <label class="field">N. famiglie
+            <input id="lt-control-n" inputmode="numeric" placeholder="es. 500" autocomplete="off">
+          </label>
+          <label class="field">Pagati dopo 8 settimane
+            <input id="lt-control-paid" inputmode="numeric" placeholder="es. 175" autocomplete="off">
+          </label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="verdict" id="lt-verdict" role="status" aria-live="polite"></div>
+    <p class="small muted" style="margin:0">Atteso dagli studi sulle lettere di sollecito: circa +3–7 punti (<code>casi-proven.md</code> A1). Un risultato nullo o negativo è un risultato: si pubblica lo stesso. L'intervallo di confidenza è approssimato e serve a non scambiare il rumore per un effetto.</p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="cruscotto">
+  <h2>5. Cruscotto — i 21 numeri da pubblicare</h2>
+  <p class="small muted">Baseline e fonti sono quelli dello studio (<code>the-solution.md</code> §6). Compila «Valore attuale», «Data» e «Stato» quando il dato arriva. Se un numero manca, lascialo vuoto: lo stato «Dato mancante» è già un'informazione.</p>
+  <div class="cards">
+    <div class="card"><div class="k">Dati pubblicati</div><div class="v" id="score-pub">0 / 21</div><div class="s">valore + data inseriti</div></div>
+    <div class="card ok"><div class="k">Raggiunti</div><div class="v" id="score-reached">0</div></div>
+    <div class="card"><div class="k">In ritardo</div><div class="v" id="score-late">0</div></div>
+    <div class="card"><div class="k">Dato mancante</div><div class="v" id="score-missing">21</div></div>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl-scoreboard">
+      <caption>Cruscotto dei 21 numeri — baseline dallo studio, valore attuale e data a cura del gruppo civico</caption>
+      <thead><tr>
+        <th>N.</th><th>Indicatore</th><th>Baseline (studio)</th><th>Obiettivo</th><th>Valore attuale</th><th>Data</th><th>Stato</th>
+      </tr></thead>
+      <tbody id="tbody-scoreboard"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="bug">
+  <h2>6. Registro dei bug — B01–B12</h2>
+  <p class="small muted">I 12 bug del Comune da <code>sistema-e-bug.md</code>. Per ognuno: stato, prossima azione, scadenza, prova (numero o link) e data di chiusura. «Chiuso» solo quando il test «Chiuso quando» è vero e pubblicato.</p>
+  <div class="cards">
+    <div class="card ok"><div class="k">Chiusi</div><div class="v" id="bug-closed">0 / 12</div></div>
+    <div class="card"><div class="k">In corso</div><div class="v" id="bug-progress">0</div></div>
+    <div class="card alert"><div class="k">Bloccati</div><div class="v" id="bug-blocked">0</div></div>
+    <div class="card alert" id="c-bug-overdue"><div class="k">Scaduti (non chiusi)</div><div class="v" id="bug-overdue">0</div></div>
+  </div>
+  <div class="tablewrap">
+    <table id="tbl-bugs">
+      <caption>Registro dei bug — un bug è chiuso solo quando il test di chiusura è vero e pubblicato</caption>
+      <thead><tr>
+        <th>ID</th><th>Bug e test di chiusura</th><th>Gravità</th><th>Responsabile</th><th>Stato</th><th>Prossima azione</th><th>Scadenza</th><th>Prova</th><th>Chiuso il</th>
+      </tr></thead>
+      <tbody id="tbody-bugs"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="traguardi">
+  <h2>7. Traguardi e fallimenti — quando cambiare piano</h2>
+  <p class="small muted">Da <code>the-solution.md</code> §9. Segna le condizioni che sono vere alla data del gate. Se ne segni anche una sola, il gate è scattato: fai quello che dice la riga «Allora».</p>
+  <div class="grid2" id="gates"></div>
+  <div class="box" style="margin-top:12px">
+    <h3>Cambia piano prima del gate se…</h3>
+    <ul class="plain" id="change-early"></ul>
+    <p class="small muted" style="margin:6px 0 0">Non cambiare piano perché un progetto è lento nei primi 6 mesi: tutti questi progetti sono lenti all'inizio.</p>
+  </div>
+</section>
+
+<!-- ===================================================================== -->
+<section id="bollettino">
+  <div class="noprint">
+    <h2>8. Bollettino pubblico — la pagina per i cittadini</h2>
+    <p class="small muted">Il bollettino si genera dai dati già inseriti: una pagina A4, datata, con i conteggi del mese. Non riporta oggetti, uffici, note, fornitori né nomi: solo numeri aggregati e gli indicatori pubblicati. «Stampa solo bollettino» isola questa pagina; «Stampa / PDF» in alto stampa tutto il cruscotto.</p>
+    <div class="box" style="margin:10px 0">
+      <label class="field" style="max-width:460px">Nome del gruppo (facoltativo; vuoto = «gruppo civico»)
+        <input id="group-name" type="text" maxlength="80" placeholder="gruppo civico" aria-label="Nome del gruppo" autocomplete="off">
+      </label>
+      <div class="toolbar" style="margin:10px 0 0">
+        <button type="button" class="btn primary" id="btn-print-bulletin">Stampa solo bollettino (A4)</button>
+      </div>
+      <p class="small muted" style="margin:6px 0 0">Anteprima aggiornata subito. Il nome del gruppo resta salvato solo in questo browser, come il resto dei dati.</p>
+    </div>
+  </div>
+  <article class="bulletin-sheet" id="bulletin-sheet" aria-label="Bollettino pubblico"></article>
+</section>
+
+<footer class="footer">
+  <p><strong>Privacy e limiti.</strong> Questo file non invia dati a nessun server e non usa cookie. Tutto resta nel <code>localStorage</code> di questo browser: fai un backup JSON prima di cambiare computer o cancellare i dati del browser. Non inserire dati personali di terzi (nomi di cittadini, dipendenti, fornitori persone fisiche): usa ruoli, iniziali o numeri di protocollo.</p>
+  <p>Baseline e soglie: <code>the-solution.md</code> §6 e §9; <code>debug-primi-principi.md</code> §4, §6, §7; <code>sistema-e-bug.md</code>; <code>casi-proven.md</code>. I numeri inseriti sono del gruppo civico e vanno sempre accompagnati da fonte e data. Questo cruscotto non sostituisce i documenti ufficiali.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'casapesenna-comune-aperto-v1';
+  var VERSION = 1;
+
+  var CHANNELS = ['PEC', 'Email', 'Protocollo', 'Modulo', 'Altro'];
+  var REQ_STATUS = ['Aperta', 'Risposta data', 'Chiusa'];
+  var CON_PENALTIES = ['Sì', 'No', 'Non so'];
+  var SCORE_STATUS = ['Dato mancante', 'Pubblicato', 'In linea', 'Raggiunto', 'In ritardo'];
+  var BUG_STATUS = ['Aperto', 'In corso', 'Chiuso', 'Bloccato'];
+
+  // Baseline from the-solution.md section 6 (21 numbers). Do not edit numbers here
+  // without updating the study first: this page is a mirror, not a source.
+  var SCOREBOARD = [
+    { id: 'S01', name: 'Raccolta differenziata', freq: 'Mensile', base: '58,77% (2025) [S12]', target: '65% al mese 24; 75% al mese 48' },
+    { id: 'S02', name: 'Rifiuti per abitante', freq: 'Mensile', base: '571 kg (2025) [S12]', target: 'Ridurre; pubblicare ogni mese' },
+    { id: 'S03', name: 'Ritiri saltati', freq: 'Mensile', base: 'non pubblicato', target: 'Pubblicare ogni mese' },
+    { id: 'S04', name: 'Costo rifiuti per abitante', freq: 'Annuale', base: 'non pubblicato; missione 09: €4,3m nel 2025 incl. investimenti', target: 'Pubblicare il costo del servizio' },
+    { id: 'S05', name: 'Screening mammella / colon-retto', freq: 'Annuale', base: '30,21% / 27,93% (ASL Caserta, 2024) [S49]', target: '45–50% in 12–24 mesi; gate 24 mesi: sotto 35% → ferma; gate 60 mesi: sotto 50%' },
+    { id: 'S06', name: 'Pozzi testati, risultati pubblicati', freq: 'Quando fatto', base: 'nessuno trovato', target: 'Tabella pubblicata entro 90 giorni' },
+    { id: 'S07', name: 'Stato ex-FS Albanova', freq: 'Ogni 6 mesi', base: '«documenti richiesti» (feb 2026) [S95]', target: 'Risposta scritta e bonifica' },
+    { id: 'S08', name: 'Beni confiscati in uso', freq: 'Annuale', base: '31 totali (2023) [S91]; 11 elencati da Agrorinasce (2026) [S87]', target: '31 righe con stato e lavoratori' },
+    { id: 'S09', name: 'Lavoratori sui beni di Casapesenna (e dove vivono)', freq: 'Ogni 6 mesi', base: '3 in un campione di 5 beni (2022) [S88]; oggi sconosciuto', target: 'Pubblicare ogni 6 mesi' },
+    { id: 'S10', name: 'Progetti PNRR finiti', freq: 'Ogni 6 mesi', base: '10 progetti per €1.110.256,77; 5 segnati completati [S83]', target: 'Pubblicare lo stato ogni 6 mesi' },
+    { id: 'S11', name: 'Alunni', freq: 'Annuale', base: 'circa 606 nei due plessi principali [S111]', target: 'Pubblicare ogni anno' },
+    { id: 'S12', name: 'Alunni iscritti alle superiori e ancora presenti in 2ª', freq: 'Annuale', base: 'non pubblicato', target: 'Pubblicare ogni anno' },
+    { id: 'S13', name: 'Abbandono scolastico comunale', freq: 'Annuale', base: 'non pubblicato', target: 'Pubblicare ogni anno' },
+    { id: 'S14', name: 'Reddito medio', freq: 'Annuale', base: '€16.182 (2024) [S7]', target: 'Ridurre il divario con la provincia (€20.525)' },
+    { id: 'S15', name: 'Tasso di occupazione 15+', freq: 'Annuale', base: '36,0% (2023); provincia stessa serie 40,9%, Campania 40,0% [S8, K1]', target: '42–45%' },
+    { id: 'S16', name: 'Bilancio: entrate correnti, spese correnti, tributi propri, debito', freq: 'Annuale', base: '2025: entrate €5,8m, spese €4,7m, tributi propri €3,3m (28%), debito €6,4m', target: 'Pubblicare ogni anno' },
+    { id: 'S17', name: 'Riscossione TARI e IMU, per tributo', freq: 'Annuale', base: 'non pubblicato; proxy di cassa 48% (2025, inferito)', target: 'Pubblicare entro 60 giorni' },
+    { id: 'S18', name: 'Tempo medio di pagamento ai fornitori', freq: 'Annuale', base: '126 giorni (2025; legge 30)', target: '≤60 giorni' },
+    { id: 'S19', name: 'Fiducia nel Comune', freq: 'Ogni 2 anni', base: 'nessuna indagine', target: 'Indagine ogni 2 anni' },
+    { id: 'S20', name: 'Test lettere di sollecito: pagati dopo 8 settimane, trattati vs controllo', freq: 'Una volta (2027)', base: 'non testato', target: 'Risultato dopo 8 settimane' },
+    { id: 'S21', name: 'Registro bug: bug chiusi nei tempi (di 12)', freq: 'Mensile', base: '0 di 12', target: 'Pubblicare ogni mese' }
+  ];
+
+  // The 12 bugs from sistema-e-bug.md, Part 2.
+  var BUGS = [
+    { id: 'B01', title: 'Acqua non testata (o risultati non pubblicati)', severity: 'Rischi vite', owner: 'Sindaco + ufficio ambiente', fixedWhen: 'Tabella (data, sostanza, valore, limite, fonte) sul sito del Comune entro 90 giorni' },
+    { id: 'B02', title: 'Screening troppo basso', severity: 'Rischi vite', owner: 'ASL Caserta + ufficio sociale (ambito)', fixedWhen: 'Copertura comunale 45–50% in 12–24 mesi, pubblicata' },
+    { id: 'B03', title: 'I bravi studenti se ne vanno; abbandono non misurato', severity: 'Uccide lentamente', owner: 'Dirigente scolastico + ufficio sociale', fixedWhen: 'Iscrizioni e permanenza in 1ª superiore pubblicate ogni ottobre (oggi NON TROVATO)' },
+    { id: 'B04', title: 'I soldi se ne vanno ogni mattina alle 7 sul bus', severity: 'Uccide lentamente', owner: 'Sindaco + Agrorinasce', fixedWhen: 'Pagina annuale «lavoro locale»: lavoratori residenti, quota di imprese locali nei contratti' },
+    { id: 'B05', title: 'I beni sono vuoti', severity: 'Uccide lentamente', owner: 'Agrorinasce + ufficio beni confiscati', fixedWhen: '31 righe con stato e numero di lavoratori, aggiornate ogni 6 mesi' },
+    { id: 'B06', title: 'L\'impresa onesta non regge la concorrenza', severity: 'Uccide lentamente', owner: 'Sindaco / Prefetto', fixedWhen: 'Offerte per gara e % vincitori locali pubblicate ogni mese (serve baseline)' },
+    { id: 'B07', title: 'Staff insufficiente e pagamenti a 126 giorni', severity: 'Costa soldi', owner: 'Segretario comunale', fixedWhen: 'Pagamento mediano ≤60 giorni e piano del personale pubblicato; conteggio fatture mensile' },
+    { id: 'B08', title: 'Il Comune non sa quanto incassa', severity: 'Costa soldi', owner: 'Ufficio tributi + ragioniere', fixedWhen: 'Tasso di riscossione per tributo pubblicato entro 60 giorni; risultato del test lettere dopo 8 settimane' },
+    { id: 'B09', title: 'Mai ritendere; nessuno sa la scadenza del contratto', severity: 'Costa soldi', owner: 'Ufficio ambiente + EDA', fixedWhen: 'Registro pubblicato; data della prossima gara fissata e visibile nell\'ordine del giorno EDA' },
+    { id: 'B10', title: 'Differenziata ferma al 58,77%', severity: 'Costa soldi', owner: 'Ufficio ambiente + EDA + contraente', fixedWhen: '65% per 2 mesi consecutivi e ritiri saltati pubblicati ogni mese' },
+    { id: 'B11', title: 'I dati non vengono mai pubblicati', severity: 'Uccide la fiducia', owner: 'Segretario comunale + un impiegato', fixedWhen: 'Pagina aggiornata con una data ogni mese per 3 mesi' },
+    { id: 'B12', title: 'Nessuno risponde, nessuno è responsabile', severity: 'Uccide la fiducia', owner: 'Segretario comunale', fixedWhen: 'Tempo mediano di risposta ≤30 giorni, pubblicato ogni mese per 6 mesi' }
+  ];
+
+  // Failure gates from the-solution.md section 9.
+  var GATES = [
+    {
+      id: 'g12', months: 12, title: '12 mesi — trasparenza',
+      then: 'Cambia controparte e strada: Agrorinasce, scuola, Regione o associazioni. Pubblica il cruscotto da solo con i dati pubblici. Non partire ancora con la formazione del progetto 4.',
+      items: [
+        'Nessun dato mensile sui rifiuti pubblicato',
+        'Nessuna lettera protocollata inviata su acqua o ex-FS',
+        'Nessun dato sullo screening chiesto all\'ASL',
+        'Costo rifiuti per abitante, scadenza del contratto e tasso di riscossione TARI/IMU ancora non pubblicati',
+        'La lista dei 31 beni non condivisa'
+      ]
+    },
+    {
+      id: 'g24', months: 24, title: '24 mesi — servizi',
+      then: 'Ferma o riprogetta quel progetto. Sposta soldi e persone su quelli che si muovono. Tieni i due che funzionano.',
+      items: [
+        'Differenziata sotto il 63%',
+        'Screening sotto il 35%',
+        'Nessun pozzo testato e nessuna risposta scritta da ASL/ARPAC/Commissario',
+        'Nessun nuovo bene attivo a Casapesenna',
+        'Nessun giovane formato e assunto'
+      ]
+    },
+    {
+      id: 'g60', months: 60, title: '60 mesi — esito',
+      then: 'Dillo pubblicamente: il piano è fallito su questi punti. Tieni ciò che funziona, ferma il resto, passa i dati a chi viene dopo.',
+      items: [
+        'Differenziata sotto il 65%',
+        'Screening sotto il 50%',
+        'Tre o più beni elencati ancora inattivi',
+        'Nessun dato pubblicato sull\'abbandono scolastico',
+        'Reddito o occupazione fermi (reddito €16.182, 2024 [S7]; occupazione 36,0%, 2023 [S8])'
+      ]
+    }
+  ];
+
+  var CHANGE_EARLY = [
+    'Il partner è un muro: 2 «no» su 5 domande e nessun movimento dopo 6 mesi',
+    'Il contraente crolla di nuovo',
+    'La fonte di finanziamento viene cancellata',
+    'Il progetto dipende da una persona che se n\'è andata'
+  ];
+
+  var MONTHS_IT = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+
+  // Fixed "open questions" for the public bulletin. Every fact is a pointer
+  // to the study; do not add numbers here without the study first.
+  var PUBLIC_GAPS = [
+    'Riscossione TARI e IMU, per tributo: non pubblicata; proxy di cassa 48% (2025, inferito), non il tasso vero (cruscotto, numero 17).',
+    'Scadenza del contratto rifiuti e costo per abitante: non pubblicati (cruscotto, numero 4; bug B09).',
+    'Tempi di pagamento ai fornitori: 126 giorni di media (2025; legge 30); mancano il dettaglio per progetto e il conteggio mensile delle fatture (cruscotto, numero 18; bug B07).',
+    'Screening mammella e colon-retto: 30,21% / 27,93% (ASL Caserta, 2024) [S49]; obiettivo 45–50% in 12–24 mesi.',
+    'Pozzi testati e risultati pubblicati: nessun dato trovato (cruscotto, numero 6).'
+  ];
+
+  var BULLETIN_LIMITS = 'Fonti: the-solution.md §6 (21 numeri) e §9 (traguardi); sistema-e-bug.md (B01–B12); debug-primi-principi.md §4 e §7; where-the-gaps-are.md. Dati inseriti dal gruppo civico, non ufficiali. Solo conteggi: nessun nome, ufficio, nota o fornitore. Un numero mancante non è zero.';
+
+  // ------------------------------------------------------------------
+  // Pure helpers (exported for Node tests)
+  // ------------------------------------------------------------------
+  function str(v) { return v == null ? '' : String(v); }
+
+  function parseNum(v) {
+    if (typeof v === 'number') { return isFinite(v) ? v : null; }
+    if (v == null) { return null; }
+    var s = String(v).trim().replace(/\s/g, '');
+    if (!s) { return null; }
+    if (s.indexOf(',') >= 0 && s.indexOf('.') >= 0) {
+      if (s.lastIndexOf(',') > s.lastIndexOf('.')) { s = s.replace(/\./g, '').replace(',', '.'); }
+      else { s = s.replace(/,/g, ''); }
+    } else if (s.indexOf(',') >= 0) {
+      s = s.replace(',', '.');
+    } else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
+      // Italian thousands without decimals: 1.000 -> 1000, 1.234.567 -> 1234567.
+      // A leading zero (0.125) stays a decimal.
+      s = s.replace(/\./g, '');
+    }
+    if (!/^-?\d+(\.\d+)?$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function isValidDate(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return false; }
+    var p = iso.split('-').map(Number);
+    var d = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+    return d.getUTCFullYear() === p[0] && d.getUTCMonth() === p[1] - 1 && d.getUTCDate() === p[2];
+  }
+
+  function dateToUTC(iso) {
+    var p = iso.split('-').map(Number);
+    return Date.UTC(p[0], p[1] - 1, p[2]);
+  }
+
+  function addDays(iso, n) {
+    if (!isValidDate(iso)) { return ''; }
+    return new Date(dateToUTC(iso) + n * 86400000).toISOString().slice(0, 10);
+  }
+
+  function daysBetween(a, b) {
+    if (!isValidDate(a) || !isValidDate(b)) { return null; }
+    return Math.round((dateToUTC(b) - dateToUTC(a)) / 86400000);
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1);
+    var day = String(d.getDate());
+    if (m.length < 2) { m = '0' + m; }
+    if (day.length < 2) { day = '0' + day; }
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function median(arr) {
+    if (!arr.length) { return null; }
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    var m = Math.floor(s.length / 2);
+    return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
+  }
+
+  function replyStats(requests, today) {
+    var list = Array.isArray(requests) ? requests : [];
+    var out = { total: 0, valid: 0, invalid: 0, open: 0, overdue: 0, dueSoon: 0, replied: 0, within30: 0, withinPct: null, medianDays: null, missingReplyDate: 0 };
+    var days = [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i] || {};
+      out.total++;
+      var rec = str(r.received).trim();
+      var rep = str(r.replyDate).trim();
+      var st = str(r.status);
+      if (!isValidDate(rec)) { out.invalid++; continue; }
+      if (rep !== '') {
+        if (!isValidDate(rep) || daysBetween(rec, rep) < 0) { out.invalid++; continue; }
+        out.valid++;
+        var d = daysBetween(rec, rep);
+        out.replied++;
+        days.push(d);
+        if (d <= 30) { out.within30++; }
+      } else {
+        out.valid++;
+        out.open++;
+        if (st === 'Risposta data' || st === 'Chiusa') { out.missingReplyDate++; }
+        if (isValidDate(today)) {
+          var elapsed = daysBetween(rec, today);
+          if (elapsed > 30) { out.overdue++; }
+          else if (elapsed >= 23) { out.dueSoon++; }
+        }
+      }
+    }
+    out.medianDays = median(days);
+    out.withinPct = out.replied ? Math.round(out.within30 / out.replied * 1000) / 10 : null;
+    return out;
+  }
+
+  function contractStats(contracts, today) {
+    var list = Array.isArray(contracts) ? contracts : [];
+    var out = { total: list.length, active: 0, expiring90: 0, expired: 0, upcoming: 0, invalid: 0, activeValue: 0, soon: [] };
+    for (var i = 0; i < list.length; i++) {
+      var c = list[i] || {};
+      var start = str(c.start).trim();
+      var end = str(c.end).trim();
+      var hasStart = isValidDate(start);
+      var hasEnd = isValidDate(end);
+      if ((start !== '' && !hasStart) || (end !== '' && !hasEnd)) { out.invalid++; continue; }
+      if (!hasStart && !hasEnd) { out.invalid++; continue; } // empty row: needs at least one date to count
+      if (hasEnd && isValidDate(today) && daysBetween(today, end) < 0) { out.expired++; continue; }
+      if (hasStart && isValidDate(today) && daysBetween(start, today) < 0) { out.upcoming++; continue; }
+      out.active++;
+      var v = parseNum(c.value);
+      if (v != null && v > 0) { out.activeValue += v; }
+      if (hasEnd && isValidDate(today)) {
+        var left = daysBetween(today, end);
+        if (left <= 90) { out.expiring90++; out.soon.push({ index: i, days: left }); }
+      }
+    }
+    return out;
+  }
+
+  function letterTestStats(t) {
+    t = t || {};
+    var raw = [t.treatedN, t.treatedPaid, t.controlN, t.controlPaid];
+    var any = raw.some(function (x) { return x != null && String(x).trim() !== ''; });
+    var out = { valid: false, code: 'missing', rateT: null, rateC: null, diffPp: null, ciLow: null, ciHigh: null, z: null, message: 'Inserisci i due gruppi (trattati e controllo) con i pagati dopo 8 settimane.' };
+    if (!any) { return out; }
+    var nT = parseNum(t.treatedN), pT = parseNum(t.treatedPaid), nC = parseNum(t.controlN), pC = parseNum(t.controlPaid);
+    if (nT == null || pT == null || nC == null || pC == null) {
+      out.code = 'incomplete';
+      out.message = 'Compila tutti e quattro i numeri: N e pagati per trattati e controllo.';
+      return out;
+    }
+    if (nT <= 0 || nC <= 0 || pT < 0 || pC < 0 || pT > nT || pC > nC ||
+        Math.floor(nT) !== nT || Math.floor(nC) !== nC || Math.floor(pT) !== pT || Math.floor(pC) !== pC) {
+      out.code = 'invalid';
+      out.message = 'Valori non validi: N interi positivi, pagati tra 0 e N.';
+      return out;
+    }
+    var rT = pT / nT, rC = pC / nC, diff = rT - rC;
+    var se = Math.sqrt(rT * (1 - rT) / nT + rC * (1 - rC) / nC);
+    var z = se > 0 ? diff / se : 0;
+    var lo = diff - 1.96 * se, hi = diff + 1.96 * se;
+    out.valid = true;
+    out.rateT = rT * 100; out.rateC = rC * 100; out.diffPp = diff * 100;
+    out.ciLow = lo * 100; out.ciHigh = hi * 100; out.z = z;
+    if (nT < 30 || nC < 30) {
+      out.code = 'small';
+      out.message = 'Campione troppo piccolo (meno di 30 per gruppo): il risultato non decide nulla.';
+    } else if (lo > 0) {
+      out.code = 'signal';
+      out.message = 'Segnale positivo: la differenza resta sopra zero anche nel limite inferiore dell\'IC 95%.';
+    } else if (hi < 0) {
+      out.code = 'negative';
+      out.message = 'Segnale negativo: la lettera sembra ridurre i pagamenti. Ricontrolla i dati prima di crederci.';
+    } else {
+      out.code = 'inconclusive';
+      out.message = 'Non concluso: l\'intervallo di confidenza al 95% include lo zero. Servono più lettere o più settimane.';
+    }
+    return out;
+  }
+
+  function diagnosis(collectionRaw, delayRaw) {
+    var c = parseNum(collectionRaw), d = parseNum(delayRaw);
+    var out = { code: 'missing', collection: c, delay: d, title: '', text: '' };
+    if (c == null && d == null) {
+      out.title = 'Dati mancanti';
+      out.text = 'Chiedi al Comune: tasso di riscossione TARI+IMU 2025 e ritardo medio di pagamento. Senza questi due numeri la diagnosi resta un\'ipotesi.';
+      return out;
+    }
+    if (c != null && (c < 0 || c > 100)) {
+      out.code = 'invalid'; out.title = 'Valore non valido';
+      out.text = 'Il tasso di riscossione deve essere tra 0 e 100.';
+      return out;
+    }
+    if (d != null && d < 0) {
+      out.code = 'invalid'; out.title = 'Valore non valido';
+      out.text = 'Il ritardo di pagamento non può essere negativo.';
+      return out;
+    }
+    if (c != null && c >= 85 && d != null && d < 60) {
+      out.code = 'flip'; out.title = 'Diagnosi da rivedere';
+      out.text = 'Riscossione ≥85% e pagamenti <60 giorni: il Comune non è il vincolo. Sposta prima lavoro, beni e scuola.';
+      return out;
+    }
+    if ((c != null && c < 70) || (d != null && d > 90)) {
+      out.code = 'hold'; out.title = 'Diagnosi confermata';
+      out.text = 'Riscossione <70% o pagamenti >90 giorni: il Comune resta il primo vincolo. Parti da cruscotto, registro richieste, contratti e test lettere.';
+      return out;
+    }
+    out.code = 'grey'; out.title = 'Zona grigia';
+    out.text = 'I numeri non bastano a decidere: chiedi la riscossione per tributo (TARI e IMU separati) e il ritardo per progetto. Nel frattempo parti dalle mosse a costo zero.';
+    return out;
+  }
+
+  function wasteContractStatus(endIso, today) {
+    if (!endIso || String(endIso).trim() === '') {
+      return { code: 'missing', days: null, text: 'Scadenza del contratto rifiuti non inserita: chiedila all\'Ente d\'Ambito (EDA) e al Comune.' };
+    }
+    if (!isValidDate(endIso)) { return { code: 'invalid', days: null, text: 'Data di scadenza non valida.' }; }
+    if (!isValidDate(today)) { return { code: 'unknown', days: null, text: '' }; }
+    var left = daysBetween(today, endIso);
+    if (left < 0) {
+      return { code: 'expired', days: left, text: 'Contratto scaduto da ' + Math.abs(left) + ' giorni: chiedi subito come è coperto il servizio e quando è la nuova gara.' };
+    }
+    if (left === 0) { return { code: 'soon', days: 0, text: 'Il contratto scade oggi.' }; }
+    if (left <= 180) {
+      return { code: 'soon', days: left, text: 'Il contratto scade tra ' + left + ' giorni: la nuova gara va messa subito nell\'ordine del giorno dell\'EDA.' };
+    }
+    return { code: 'ok', days: left, text: 'Mancano ' + left + ' giorni alla scadenza del contratto rifiuti.' };
+  }
+
+  function scoreboardStats(score) {
+    var out = { total: SCOREBOARD.length, published: 0, reached: 0, onTrack: 0, late: 0, missing: 0 };
+    for (var i = 0; i < SCOREBOARD.length; i++) {
+      var e = (score && score[SCOREBOARD[i].id]) || {};
+      var val = str(e.value).trim();
+      var st = str(e.status) || 'Dato mancante';
+      if (val !== '' && isValidDate(str(e.date).trim())) { out.published++; }
+      if (st === 'Raggiunto') { out.reached++; }
+      else if (st === 'In linea') { out.onTrack++; }
+      else if (st === 'In ritardo') { out.late++; }
+      else if (st === 'Dato mancante') { out.missing++; }
+    }
+    return out;
+  }
+
+  function bugStats(bugs, today) {
+    var out = { total: BUGS.length, closed: 0, inProgress: 0, blocked: 0, open: 0, overdue: 0 };
+    for (var i = 0; i < BUGS.length; i++) {
+      var e = (bugs && bugs[BUGS[i].id]) || {};
+      var st = str(e.status) || 'Aperto';
+      if (st === 'Chiuso') { out.closed++; }
+      else if (st === 'In corso') { out.inProgress++; }
+      else if (st === 'Bloccato') { out.blocked++; }
+      else { out.open++; }
+      var due = str(e.due).trim();
+      if (st !== 'Chiuso' && isValidDate(due) && isValidDate(today) && daysBetween(today, due) < 0) { out.overdue++; }
+    }
+    return out;
+  }
+
+  function gateStats(gatesState) {
+    return GATES.map(function (g) {
+      var checked = 0;
+      var marks = (gatesState && gatesState[g.id]) || {};
+      for (var i = 0; i < g.items.length; i++) { if (marks[i]) { checked++; } }
+      return { id: g.id, months: g.months, title: g.title, checked: checked, total: g.items.length, triggered: checked > 0 };
+    });
+  }
+
+  function itDate(iso) {
+    if (!isValidDate(iso)) { return ''; }
+    var p = iso.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+
+  function monthYearIt(iso) {
+    if (!isValidDate(iso)) { return ''; }
+    var p = iso.split('-');
+    return MONTHS_IT[Number(p[1]) - 1] + ' ' + p[0];
+  }
+
+  // Public bulletin: aggregates only, never register free text.
+  // The only user-entered strings that can appear are the group name and
+  // scoreboard values (which are meant to be published), plus the fixed
+  // study pointers in PUBLIC_GAPS.
+  function bulletinData(state, today) {
+    var s = normalizeState(state);
+    today = today || todayISO();
+    var rs = replyStats(s.requests, today);
+    var cs = contractStats(s.contracts, today);
+    var lts = letterTestStats(s.letterTest);
+    var bs = bugStats(s.bugs, today);
+    var ss = scoreboardStats(s.scoreboard);
+
+    var publishedItems = [];
+    var missingItems = [];
+    var scoreTouched = false;
+    for (var i = 0; i < SCOREBOARD.length; i++) {
+      var item = SCOREBOARD[i];
+      var e = (s.scoreboard && s.scoreboard[item.id]) || {};
+      var value = str(e.value).trim();
+      var date = str(e.date).trim();
+      var status = str(e.status).trim() || 'Dato mancante';
+      if (value !== '' || date !== '' || (str(e.status).trim() !== '' && str(e.status).trim() !== 'Dato mancante')) {
+        scoreTouched = true;
+      }
+      if (value !== '' && isValidDate(date)) {
+        publishedItems.push({ id: item.id, name: item.name, value: value, date: date, dateIt: itDate(date), status: status });
+      } else {
+        missingItems.push({ id: item.id, name: item.name });
+      }
+    }
+
+    var ltAny = ['treatedN', 'treatedPaid', 'controlN', 'controlPaid'].some(function (k) {
+      return str(s.letterTest && s.letterTest[k]).trim() !== '';
+    });
+
+    var bugTouched = false;
+    for (var j = 0; j < BUGS.length; j++) {
+      var be = s.bugs && s.bugs[BUGS[j].id];
+      if (be && typeof be === 'object') {
+        if (['status', 'next', 'due', 'proof', 'closed'].some(function (k) { return str(be[k]).trim() !== ''; })) {
+          bugTouched = true;
+        }
+      }
+    }
+
+    var group = str(s.groupName).trim().replace(/\s+/g, ' ') || 'gruppo civico';
+    var monthYear = monthYearIt(today);
+    var isEmpty = rs.total === 0 && cs.total === 0 && publishedItems.length === 0 && !ltAny && !bugTouched && !scoreTouched;
+
+    return {
+      group: group,
+      monthYear: monthYear,
+      generatedAt: itDate(today),
+      title: 'Bollettino — ' + group + (monthYear ? ' — ' + monthYear : ''),
+      disclaimer: 'Versione dei cittadini — dati del gruppo civico, non ufficiali.',
+      isEmpty: isEmpty,
+      scoreboard: {
+        total: ss.total,
+        published: publishedItems.length,
+        reached: ss.reached,
+        onTrack: ss.onTrack,
+        late: ss.late,
+        unpublished: missingItems.length,
+        publishedItems: publishedItems,
+        missingItems: missingItems
+      },
+      requests: {
+        total: rs.total,
+        valid: rs.valid,
+        invalid: rs.invalid,
+        open: rs.open,
+        overdue: rs.overdue,
+        replied: rs.replied,
+        within30: rs.within30,
+        withinPct: rs.withinPct,
+        medianDays: rs.medianDays
+      },
+      contracts: {
+        total: cs.total,
+        active: cs.active,
+        expiring90: cs.expiring90,
+        expired: cs.expired,
+        upcoming: cs.upcoming,
+        invalid: cs.invalid,
+        activeValue: cs.activeValue
+      },
+      letterTest: {
+        any: ltAny,
+        done: !!lts.valid,
+        valid: !!lts.valid,
+        code: lts.code,
+        message: lts.message,
+        rateT: lts.valid ? lts.rateT : null,
+        rateC: lts.valid ? lts.rateC : null,
+        diffPp: lts.valid ? lts.diffPp : null,
+        ciLow: lts.valid ? lts.ciLow : null,
+        ciHigh: lts.valid ? lts.ciHigh : null
+      },
+      bugs: {
+        total: bs.total,
+        closed: bs.closed,
+        inProgress: bs.inProgress,
+        blocked: bs.blocked,
+        open: bs.open,
+        overdue: bs.overdue
+      },
+      openQuestions: PUBLIC_GAPS.slice(),
+      limits: BULLETIN_LIMITS
+    };
+  }
+
+  function csvCell(v) {
+    var s = v == null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) { return arr.map(csvCell).join(','); }
+
+  function csvAll(state, today) {
+    state = state || defaultState();
+    today = today || todayISO();
+    var lines = [];
+    lines.push(csvRow(['Casapesenna — Comune aperto (export)']));
+    lines.push(csvRow(['Generato il', today]));
+    lines.push('');
+
+    lines.push(csvRow(['RICHIESTE (registro a 30 giorni)']));
+    lines.push(csvRow(['N.', 'Data ricevuta', 'Canale', 'Oggetto', 'Ufficio / responsabile', 'Scadenza (30 gg)', 'Stato', 'Data risposta', 'Giorni', 'Note']));
+    (state.requests || []).forEach(function (r, i) {
+      r = r || {};
+      var rec = str(r.received).trim(), rep = str(r.replyDate).trim();
+      var due = isValidDate(rec) ? addDays(rec, 30) : '';
+      var days = '';
+      if (isValidDate(rec) && isValidDate(rep)) {
+        var d = daysBetween(rec, rep);
+        if (d != null && d >= 0) { days = d; }
+      }
+      lines.push(csvRow([i + 1, rec, r.channel || '', r.subject || '', r.office || '', due, r.status || '', rep, days, r.note || '']));
+    });
+    lines.push('');
+
+    lines.push(csvRow(['CONTRATTI']));
+    lines.push(csvRow(['Oggetto', 'Fornitore / controparte', 'Inizio', 'Scadenza', 'Valore (euro)', 'Penali previste', 'Ufficio / responsabile', 'Pubblicato il', 'Note']));
+    (state.contracts || []).forEach(function (c) {
+      c = c || {};
+      lines.push(csvRow([c.object || '', c.supplier || '', c.start || '', c.end || '', c.value || '', c.penalties || '', c.office || '', c.published || '', c.note || '']));
+    });
+    lines.push('');
+
+    var lt = state.letterTest || {};
+    var lts = letterTestStats(lt);
+    lines.push(csvRow(['TEST LETTERE (trattati vs controllo, 8 settimane)']));
+    lines.push(csvRow(['Nome del test', lt.name || '']));
+    lines.push(csvRow(['Data invio lettere', lt.sentDate || '', 'Lettura dopo 8 settimane', isValidDate(str(lt.sentDate).trim()) ? addDays(str(lt.sentDate).trim(), 56) : '']));
+    lines.push(csvRow(['Gruppo', 'N.', 'Pagati dopo 8 settimane', 'Tasso %']));
+    lines.push(csvRow(['Trattati', lt.treatedN || '', lt.treatedPaid || '', lts.valid ? lts.rateT.toFixed(2) : '']));
+    lines.push(csvRow(['Controllo', lt.controlN || '', lt.controlPaid || '', lts.valid ? lts.rateC.toFixed(2) : '']));
+    lines.push(csvRow(['Differenza (punti)', lts.valid ? lts.diffPp.toFixed(2) : '', 'IC 95% basso', lts.valid ? lts.ciLow.toFixed(2) : '', 'IC 95% alto', lts.valid ? lts.ciHigh.toFixed(2) : '', 'Verdetto', lts.message]));
+    lines.push('');
+
+    lines.push(csvRow(['CRUSCOTTO (21 numeri)']));
+    lines.push(csvRow(['N.', 'Indicatore', 'Frequenza', 'Baseline (studio)', 'Obiettivo', 'Valore attuale', 'Data', 'Stato']));
+    SCOREBOARD.forEach(function (item, i) {
+      var e = (state.scoreboard && state.scoreboard[item.id]) || {};
+      lines.push(csvRow([i + 1, item.name, item.freq, item.base, item.target, e.value || '', e.date || '', e.status || 'Dato mancante']));
+    });
+    lines.push('');
+
+    lines.push(csvRow(['BUG (B01–B12)']));
+    lines.push(csvRow(['ID', 'Titolo', 'Gravità', 'Responsabile', 'Chiuso quando', 'Stato', 'Prossima azione', 'Scadenza', 'Prova', 'Chiuso il']));
+    BUGS.forEach(function (b) {
+      var e = (state.bugs && state.bugs[b.id]) || {};
+      lines.push(csvRow([b.id, b.title, b.severity, b.owner, b.fixedWhen, e.status || 'Aperto', e.next || '', e.due || '', e.proof || '', e.closed || '']));
+    });
+    lines.push('');
+
+    var gs = gateStats(state.gates);
+    lines.push(csvRow(['TRAGUARDI (gate di fallimento)']));
+    lines.push(csvRow(['Gate', 'Condizioni vere', 'Condizioni totali', 'Scattato']));
+    gs.forEach(function (g) { lines.push(csvRow([g.title, g.checked, g.total, g.triggered ? 'Sì' : 'No'])); });
+    lines.push('');
+
+    var dg = state.diagnosis || {};
+    var d = diagnosis(dg.collection, dg.delay);
+    var w = wasteContractStatus(dg.wasteEnd, today);
+    lines.push(csvRow(['DIAGNOSI']));
+    lines.push(csvRow(['Riscossione TARI+IMU 2025 (%)', dg.collection || '']));
+    lines.push(csvRow(['Ritardo medio di pagamento (giorni)', dg.delay || '']));
+    lines.push(csvRow(['Scadenza contratto rifiuti', dg.wasteEnd || '', w.text]));
+    lines.push(csvRow(['Verdetto', d.title, d.text]));
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  function icsEscape(v) {
+    return str(v).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r\n|\r|\n/g, '\\n');
+  }
+
+  function utf8ByteLength(ch) {
+    var c = ch.codePointAt(0);
+    if (c < 0x80) { return 1; }
+    if (c < 0x800) { return 2; }
+    if (c < 0x10000) { return 3; }
+    return 4;
+  }
+
+  function foldICSLine(line) {
+    var out = [];
+    var cur = '';
+    var bytes = 0;
+    for (var i = 0; i < line.length;) {
+      var ch = String.fromCodePoint(line.codePointAt(i));
+      i += ch.length;
+      var b = utf8ByteLength(ch);
+      if (bytes + b > 75) {
+        out.push(cur);
+        cur = ' ' + ch;
+        bytes = 1 + b;
+      } else {
+        cur += ch;
+        bytes += b;
+      }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+  }
+
+  function addMonthsFirst(iso, k) {
+    var p = iso.split('-').map(Number);
+    var y = p[0];
+    var m = p[1] - 1 + k;
+    y += Math.floor(m / 12);
+    m = ((m % 12) + 12) % 12;
+    return y + '-' + pad2(m + 1) + '-01';
+  }
+
+  // Deadline calendar (.ics, RFC 5545 basics). Pure: depends only on state and today.
+  // Privacy: only generic labels and fixed study bug titles; never request/contract/bug notes,
+  // subjects, offices, suppliers, letter-test names, group name or scoreboard values.
+  function buildICS(state, today) {
+    var s = normalizeState(state);
+    if (!isValidDate(today)) { today = todayISO(); }
+    var stamp = today.replace(/-/g, '') + 'T000000Z';
+    var events = [];
+
+    (s.requests || []).forEach(function (r, i) {
+      var received = str(r.received).trim();
+      var reply = str(r.replyDate).trim();
+      var st = str(r.status);
+      if (!isValidDate(received)) { return; }
+      if (reply !== '' || st === 'Risposta data' || st === 'Chiusa') { return; }
+      var due = addDays(received, 30);
+      events.push({
+        uid: 'richiesta-' + (i + 1) + '-' + due.replace(/-/g, '') + '@casapesenna-comune-aperto',
+        date: due,
+        summary: 'Richiesta n. ' + (i + 1) + ' — scadenza 30 giorni',
+        description: 'Registro richieste a 30 giorni: la richiesta n. ' + (i + 1) + ' compie 30 giorni dalla data di ricevuta. Apri il cruscotto per i dettagli.'
+      });
+    });
+
+    (s.contracts || []).forEach(function (c, i) {
+      var start = str(c.start).trim();
+      var end = str(c.end).trim();
+      if (start !== '' && !isValidDate(start)) { return; }
+      if (!isValidDate(end)) { return; }
+      var left = daysBetween(today, end);
+      if (left == null || left < 0 || left > 90) { return; }
+      if (isValidDate(start) && daysBetween(start, today) < 0) { return; }
+      events.push({
+        uid: 'contratto-' + (i + 1) + '-' + end.replace(/-/g, '') + '@casapesenna-comune-aperto',
+        date: end,
+        summary: 'Contratto n. ' + (i + 1) + ' — scadenza',
+        description: 'Registro contratti: il contratto n. ' + (i + 1) + ' scade oggi. Apri il cruscotto per i dettagli.'
+      });
+    });
+
+    BUGS.forEach(function (b) {
+      var e = (s.bugs && s.bugs[b.id]) || {};
+      var st = str(e.status) || 'Aperto';
+      if (st === 'Chiuso') { return; }
+      var due = str(e.due).trim();
+      if (!isValidDate(due)) { return; }
+      events.push({
+        uid: 'bug-' + b.id + '-' + due.replace(/-/g, '') + '@casapesenna-comune-aperto',
+        date: due,
+        summary: 'Bug ' + b.id + ' — scadenza',
+        description: 'Registro bug: scadenza per ' + b.id + ' — ' + b.title + '. Apri il cruscotto per la prossima azione.'
+      });
+    });
+
+    var sent = str(s.letterTest && s.letterTest.sentDate).trim();
+    if (isValidDate(sent)) {
+      var read = addDays(sent, 56);
+      events.push({
+        uid: 'test-lettere-' + read.replace(/-/g, '') + '@casapesenna-comune-aperto',
+        date: read,
+        summary: 'Test lettere — lettura dopo 8 settimane',
+        description: 'Lettura del test delle lettere: confronta i pagati dopo 8 settimane tra gruppo trattato e gruppo di controllo. Apri il cruscotto, sezione 4.'
+      });
+    }
+
+    var first = today.slice(8, 10) === '01' ? today : addMonthsFirst(today, 1);
+    for (var k = 0; k < 12; k++) {
+      var mdate = addMonthsFirst(first, k);
+      events.push({
+        uid: 'cruscotto-' + mdate.slice(0, 7) + '@casapesenna-comune-aperto',
+        date: mdate,
+        summary: 'Cruscotto — aggiornamento mensile',
+        description: 'Aggiorna il cruscotto dei 21 numeri e il registro bug con i dati del mese. Apri il cruscotto.'
+      });
+    }
+
+    events.sort(function (a, b) {
+      if (a.date < b.date) { return -1; }
+      if (a.date > b.date) { return 1; }
+      return a.uid < b.uid ? -1 : (a.uid > b.uid ? 1 : 0);
+    });
+
+    var lines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Casapesenna//Comune aperto//IT',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'X-WR-CALNAME:Casapesenna — Comune aperto (scadenze)',
+      'X-WR-CALDESC:Scadenze del cruscotto: richieste aperte, contratti in scadenza, bug non chiusi, aggiornamento mensile e test lettere. Nessun dato personale.'
+    ];
+    events.forEach(function (ev) {
+      lines.push('BEGIN:VEVENT');
+      lines.push('UID:' + ev.uid);
+      lines.push('DTSTAMP:' + stamp);
+      lines.push('DTSTART;VALUE=DATE:' + ev.date.replace(/-/g, ''));
+      lines.push('DTEND;VALUE=DATE:' + addDays(ev.date, 1).replace(/-/g, ''));
+      lines.push('SUMMARY:' + icsEscape(ev.summary));
+      lines.push('DESCRIPTION:' + icsEscape(ev.description));
+      lines.push('TRANSP:TRANSPARENT');
+      lines.push('END:VEVENT');
+    });
+    lines.push('END:VCALENDAR');
+    return lines.map(foldICSLine).join('\r\n') + '\r\n';
+  }
+
+  function defaultState() {
+    return {
+      version: VERSION,
+      groupName: '',
+      requests: [],
+      contracts: [],
+      letterTest: { name: '', treatedN: '', treatedPaid: '', controlN: '', controlPaid: '', sentDate: '' },
+      scoreboard: {},
+      bugs: {},
+      gates: {},
+      diagnosis: { collection: '', delay: '', wasteEnd: '' },
+      updatedAt: ''
+    };
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object') { return s; }
+    if (Array.isArray(raw.requests)) {
+      s.requests = raw.requests.filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
+        return { received: str(x.received), channel: str(x.channel), subject: str(x.subject), office: str(x.office), status: str(x.status), replyDate: str(x.replyDate), note: str(x.note) };
+      });
+    }
+    if (Array.isArray(raw.contracts)) {
+      s.contracts = raw.contracts.filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
+        return { object: str(x.object), supplier: str(x.supplier), start: str(x.start), end: str(x.end), value: str(x.value), penalties: str(x.penalties), office: str(x.office), published: str(x.published), note: str(x.note) };
+      });
+    }
+    if (raw.letterTest && typeof raw.letterTest === 'object') {
+      ['name', 'treatedN', 'treatedPaid', 'controlN', 'controlPaid', 'sentDate'].forEach(function (k) { s.letterTest[k] = str(raw.letterTest[k]); });
+    }
+    if (raw.scoreboard && typeof raw.scoreboard === 'object') {
+      SCOREBOARD.forEach(function (item) {
+        var e = raw.scoreboard[item.id];
+        if (e && typeof e === 'object') {
+          s.scoreboard[item.id] = { value: str(e.value), date: str(e.date), status: str(e.status) };
+        }
+      });
+    }
+    if (raw.bugs && typeof raw.bugs === 'object') {
+      BUGS.forEach(function (b) {
+        var e = raw.bugs[b.id];
+        if (e && typeof e === 'object') {
+          s.bugs[b.id] = { status: str(e.status), next: str(e.next), due: str(e.due), proof: str(e.proof), closed: str(e.closed) };
+        }
+      });
+    }
+    if (raw.gates && typeof raw.gates === 'object') {
+      GATES.forEach(function (g) {
+        var e = raw.gates[g.id];
+        if (e && typeof e === 'object') {
+          s.gates[g.id] = {};
+          for (var i = 0; i < g.items.length; i++) { s.gates[g.id][i] = !!e[i]; }
+        }
+      });
+      if (raw.gates.early && typeof raw.gates.early === 'object') {
+        s.gates.early = {};
+        for (var k = 0; k < CHANGE_EARLY.length; k++) { s.gates.early[k] = !!raw.gates.early[k]; }
+      }
+    }
+    if (raw.diagnosis && typeof raw.diagnosis === 'object') {
+      ['collection', 'delay', 'wasteEnd'].forEach(function (k) { s.diagnosis[k] = str(raw.diagnosis[k]); });
+    }
+    s.groupName = str(raw.groupName);
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    CHANNELS: CHANNELS,
+    REQ_STATUS: REQ_STATUS,
+    CON_PENALTIES: CON_PENALTIES,
+    SCORE_STATUS: SCORE_STATUS,
+    BUG_STATUS: BUG_STATUS,
+    SCOREBOARD: SCOREBOARD,
+    BUGS: BUGS,
+    GATES: GATES,
+    CHANGE_EARLY: CHANGE_EARLY,
+    PUBLIC_GAPS: PUBLIC_GAPS,
+    parseNum: parseNum,
+    isValidDate: isValidDate,
+    addDays: addDays,
+    daysBetween: daysBetween,
+    todayISO: todayISO,
+    median: median,
+    replyStats: replyStats,
+    contractStats: contractStats,
+    letterTestStats: letterTestStats,
+    diagnosis: diagnosis,
+    wasteContractStatus: wasteContractStatus,
+    scoreboardStats: scoreboardStats,
+    bugStats: bugStats,
+    gateStats: gateStats,
+    itDate: itDate,
+    monthYearIt: monthYearIt,
+    bulletinData: bulletinData,
+    csvCell: csvCell,
+    csvAll: csvAll,
+    icsEscape: icsEscape,
+    foldICSLine: foldICSLine,
+    buildICS: buildICS,
+    defaultState: defaultState,
+    normalizeState: normalizeState
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaComuneAperto = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var today = todayISO();
+  var saveTimer = null;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function fmtNum(x) {
+    if (x == null || !isFinite(x)) { return '—'; }
+    return String(Math.round(x * 100) / 100).replace('.', ',');
+  }
+  function fmtPct(x) { return x == null ? '—' : fmtNum(x) + '%'; }
+  function fmtPct2(x) { return x == null ? '—' : (Math.round(x * 100) / 100).toFixed(2).replace('.', ',') + '%'; }
+  function fmtPp(x) { if (x == null) { return '—'; } return (x > 0 ? '+' : '') + fmtNum(x) + ' pt'; }
+  function fmtEuro(x) {
+    if (x == null || !isFinite(x)) { return '—'; }
+    return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+  }
+  function fmtDate(iso) {
+    if (!isValidDate(iso)) { return ''; }
+    var p = iso.split('-');
+    return p[2] + '/' + p[1] + '/' + p[0];
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+  function setStatus(text) { $('status').textContent = text; }
+  function saveNow() {
+    state.updatedAt = new Date().toISOString();
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } catch (e) {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+  function scheduleSave() {
+    // The state is a few kilobytes: save at once so a closed tab never loses an edit.
+    clearTimeout(saveTimer);
+    saveNow();
+  }
+  function refresh() {
+    updateAll();
+    scheduleSave();
+  }
+
+  function options(list, current) {
+    var cur = current || '';
+    var html = '';
+    var found = false;
+    for (var i = 0; i < list.length; i++) {
+      var sel = list[i] === cur ? ' selected' : '';
+      if (list[i] === cur) { found = true; }
+      html += '<option value="' + esc(list[i]) + '"' + sel + '>' + esc(list[i]) + '</option>';
+    }
+    if (cur && !found) { html = '<option value="' + esc(cur) + '" selected>' + esc(cur) + '</option>' + html; }
+    return html;
+  }
+
+  // ---------------- requests ----------------
+  function requestComputed(r, todayIso) {
+    var rec = str(r.received), rep = str(r.replyDate);
+    var out = { daysHtml: '—', rowClass: '' };
+    if (isValidDate(rec) && isValidDate(rep) && daysBetween(rec, rep) >= 0) {
+      var d = daysBetween(rec, rep);
+      out.daysHtml = '<span class="pill ' + (d <= 30 ? 'ok' : 'bad') + '">' + d + ' gg</span>';
+      return out;
+    }
+    if (isValidDate(rec) && rep === '' && isValidDate(todayIso)) {
+      var e = daysBetween(rec, todayIso);
+      if (e != null) {
+        out.daysHtml = '<span class="pill ' + (e > 30 ? 'bad' : (e >= 23 ? 'warn' : 'muted')) + '">' + e + ' gg</span>';
+        if (e > 30) { out.rowClass = 'row-bad'; }
+      }
+    }
+    return out;
+  }
+
+  function requestRowHtml(r, i) {
+    r = r || {};
+    var rec = str(r.received), rep = str(r.replyDate);
+    var recOk = rec === '' || isValidDate(rec);
+    var repOk = rep === '' || (isValidDate(rep) && (!isValidDate(rec) || daysBetween(rec, rep) >= 0));
+    var due = isValidDate(rec) ? addDays(rec, 30) : '';
+    var comp = requestComputed(r, today);
+    return '<tr data-reqrow="' + i + '"' + (comp.rowClass ? ' class="' + comp.rowClass + '"' : '') + '>' +
+      '<td class="nowrap">' + (i + 1) + '</td>' +
+      '<td><input type="date" data-row="' + i + '" data-field="received" value="' + esc(rec) + '" aria-label="Data ricevuta riga ' + (i + 1) + '"' + (recOk ? '' : ' aria-invalid="true"') + '></td>' +
+      '<td><select data-row="' + i + '" data-field="channel" style="min-width:92px" aria-label="Canale riga ' + (i + 1) + '">' + options(CHANNELS, r.channel || 'PEC') + '</select></td>' +
+      '<td style="min-width:220px"><input type="text" data-row="' + i + '" data-field="subject" value="' + esc(r.subject) + '" aria-label="Oggetto riga ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td style="min-width:150px"><input type="text" data-row="' + i + '" data-field="office" value="' + esc(r.office) + '" aria-label="Ufficio o responsabile riga ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td class="nowrap" data-cell="due">' + (due ? fmtDate(due) : '—') + '</td>' +
+      '<td><select data-row="' + i + '" data-field="status" style="min-width:140px" aria-label="Stato riga ' + (i + 1) + '">' + options(REQ_STATUS, r.status || 'Aperta') + '</select></td>' +
+      '<td><input type="date" data-row="' + i + '" data-field="replyDate" value="' + esc(rep) + '" aria-label="Data risposta riga ' + (i + 1) + '"' + (repOk ? '' : ' aria-invalid="true"') + '></td>' +
+      '<td class="nowrap" data-cell="days">' + comp.daysHtml + '</td>' +
+      '<td style="min-width:160px"><input type="text" data-row="' + i + '" data-field="note" value="' + esc(r.note) + '" aria-label="Note riga ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td class="noprint"><button type="button" class="btn small danger del" data-del-request="' + i + '" aria-label="Elimina richiesta ' + (i + 1) + '">×</button></td>' +
+      '</tr>';
+  }
+
+  function updateRequestRow(i) {
+    var tr = document.querySelector('#tbody-requests tr[data-reqrow="' + i + '"]');
+    if (!tr) { return; }
+    var r = state.requests[i] || {};
+    var comp = requestComputed(r, today);
+    var dueCell = tr.querySelector('[data-cell="due"]');
+    var daysCell = tr.querySelector('[data-cell="days"]');
+    if (dueCell) { dueCell.textContent = isValidDate(r.received) ? fmtDate(addDays(r.received, 30)) : '—'; }
+    if (daysCell) { daysCell.innerHTML = comp.daysHtml; }
+    tr.className = comp.rowClass;
+    var recEl = tr.querySelector('[data-field="received"]');
+    var repEl = tr.querySelector('[data-field="replyDate"]');
+    if (recEl) {
+      if (r.received && !isValidDate(r.received)) { recEl.setAttribute('aria-invalid', 'true'); }
+      else { recEl.removeAttribute('aria-invalid'); }
+    }
+    if (repEl) {
+      var bad = r.replyDate && (!isValidDate(r.replyDate) || (isValidDate(r.received) && daysBetween(r.received, r.replyDate) < 0));
+      if (bad) { repEl.setAttribute('aria-invalid', 'true'); } else { repEl.removeAttribute('aria-invalid'); }
+    }
+  }
+
+  function renderRequests() {
+    var html = '';
+    state.requests.forEach(function (r, i) { html += requestRowHtml(r, i); });
+    $('tbody-requests').innerHTML = html;
+  }
+
+  // ---------------- contracts ----------------
+  function contractComputed(c, todayIso) {
+    var end = str(c.end);
+    var out = { endHtml: '—', rowClass: '' };
+    if (isValidDate(end)) {
+      if (isValidDate(todayIso)) {
+        var left = daysBetween(todayIso, end);
+        if (left < 0) {
+          out.endHtml = fmtDate(end) + ' <span class="pill bad">scaduto</span>';
+          out.rowClass = 'row-bad';
+        } else if (left <= 90) {
+          out.endHtml = fmtDate(end) + ' <span class="pill warn">tra ' + left + ' gg</span>';
+          out.rowClass = 'row-warn';
+        } else {
+          out.endHtml = fmtDate(end) + ' <span class="pill muted">tra ' + left + ' gg</span>';
+        }
+      } else {
+        out.endHtml = fmtDate(end);
+      }
+    }
+    return out;
+  }
+
+  function contractRowHtml(c, i) {
+    c = c || {};
+    var comp = contractComputed(c, today);
+    var start = str(c.start), end = str(c.end);
+    var startOk = start === '' || isValidDate(start);
+    var endOk = end === '' || isValidDate(end);
+    return '<tr data-conrow="' + i + '"' + (comp.rowClass ? ' class="' + comp.rowClass + '"' : '') + '>' +
+      '<td style="min-width:200px"><input type="text" data-crow="' + i + '" data-field="object" value="' + esc(c.object) + '" aria-label="Oggetto contratto ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td style="min-width:160px"><input type="text" data-crow="' + i + '" data-field="supplier" value="' + esc(c.supplier) + '" aria-label="Fornitore o controparte ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td><input type="date" data-crow="' + i + '" data-field="start" value="' + esc(start) + '" aria-label="Inizio contratto ' + (i + 1) + '"' + (startOk ? '' : ' aria-invalid="true"') + '></td>' +
+      '<td><input type="date" data-crow="' + i + '" data-field="end" value="' + esc(end) + '" aria-label="Scadenza contratto ' + (i + 1) + '"' + (endOk ? '' : ' aria-invalid="true"') + '></td>' +
+      '<td class="nowrap" data-cell="con-end">' + comp.endHtml + '</td>' +
+      '<td style="min-width:110px"><input type="text" inputmode="decimal" data-crow="' + i + '" data-field="value" value="' + esc(c.value) + '" aria-label="Valore in euro contratto ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td><select data-crow="' + i + '" data-field="penalties" style="min-width:112px" aria-label="Penali previste contratto ' + (i + 1) + '">' + options(CON_PENALTIES, c.penalties || 'Non so') + '</select></td>' +
+      '<td style="min-width:150px"><input type="text" data-crow="' + i + '" data-field="office" value="' + esc(c.office) + '" aria-label="Ufficio o responsabile contratto ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td><input type="date" data-crow="' + i + '" data-field="published" value="' + esc(c.published) + '" aria-label="Pubblicato il contratto ' + (i + 1) + '"></td>' +
+      '<td style="min-width:150px"><input type="text" data-crow="' + i + '" data-field="note" value="' + esc(c.note) + '" aria-label="Note contratto ' + (i + 1) + '" autocomplete="off"></td>' +
+      '<td class="noprint"><button type="button" class="btn small danger del" data-del-contract="' + i + '" aria-label="Elimina contratto ' + (i + 1) + '">×</button></td>' +
+      '</tr>';
+  }
+
+  function updateContractRow(i) {
+    var tr = document.querySelector('#tbody-contracts tr[data-conrow="' + i + '"]');
+    if (!tr) { return; }
+    var c = state.contracts[i] || {};
+    var comp = contractComputed(c, today);
+    var endCell = tr.querySelector('[data-cell="con-end"]');
+    if (endCell) { endCell.innerHTML = comp.endHtml; }
+    tr.className = comp.rowClass;
+    var startEl = tr.querySelector('[data-field="start"]');
+    var endEl = tr.querySelector('[data-field="end"]');
+    if (startEl) {
+      if (c.start && !isValidDate(c.start)) { startEl.setAttribute('aria-invalid', 'true'); } else { startEl.removeAttribute('aria-invalid'); }
+    }
+    if (endEl) {
+      if (c.end && !isValidDate(c.end)) { endEl.setAttribute('aria-invalid', 'true'); } else { endEl.removeAttribute('aria-invalid'); }
+    }
+  }
+
+  function renderContracts() {
+    var html = '';
+    state.contracts.forEach(function (c, i) { html += contractRowHtml(c, i); });
+    $('tbody-contracts').innerHTML = html;
+  }
+
+  // ---------------- scoreboard ----------------
+  function scoreboardRowHtml(item, i) {
+    var e = (state.scoreboard && state.scoreboard[item.id]) || {};
+    var st = e.status || 'Dato mancante';
+    return '<tr data-scorerow="' + item.id + '">' +
+      '<td class="nowrap">' + (i + 1) + '</td>' +
+      '<td style="min-width:200px"><strong>' + esc(item.name) + '</strong><br><span class="small muted">' + esc(item.freq) + '</span></td>' +
+      '<td style="min-width:170px">' + esc(item.base) + '</td>' +
+      '<td style="min-width:150px">' + esc(item.target) + '</td>' +
+      '<td style="min-width:120px"><input type="text" data-ind="' + item.id + '" data-field="value" value="' + esc(e.value) + '" aria-label="Valore attuale: ' + esc(item.name) + '" autocomplete="off"></td>' +
+      '<td><input type="date" data-ind="' + item.id + '" data-field="date" value="' + esc(e.date) + '" aria-label="Data: ' + esc(item.name) + '"></td>' +
+      '<td><select data-ind="' + item.id + '" data-field="status" style="min-width:140px" aria-label="Stato: ' + esc(item.name) + '">' + options(SCORE_STATUS, st) + '</select></td>' +
+      '</tr>';
+  }
+
+  function renderScoreboard() {
+    var html = '';
+    SCOREBOARD.forEach(function (item, i) { html += scoreboardRowHtml(item, i); });
+    $('tbody-scoreboard').innerHTML = html;
+  }
+
+  // ---------------- bugs ----------------
+  function bugRowHtml(b) {
+    var e = (state.bugs && state.bugs[b.id]) || {};
+    var st = e.status || 'Aperto';
+    return '<tr data-bugrow="' + b.id + '">' +
+      '<td class="nowrap"><strong>' + b.id + '</strong></td>' +
+      '<td style="min-width:230px"><strong>' + esc(b.title) + '</strong><br><span class="small muted">Chiuso quando: ' + esc(b.fixedWhen) + '</span></td>' +
+      '<td class="nowrap">' + esc(b.severity) + '</td>' +
+      '<td style="min-width:140px">' + esc(b.owner) + '</td>' +
+      '<td><select data-bug="' + b.id + '" data-field="status" style="min-width:118px" aria-label="Stato ' + b.id + '">' + options(BUG_STATUS, st) + '</select></td>' +
+      '<td style="min-width:170px"><input type="text" data-bug="' + b.id + '" data-field="next" value="' + esc(e.next) + '" aria-label="Prossima azione ' + b.id + '" autocomplete="off"></td>' +
+      '<td><input type="date" data-bug="' + b.id + '" data-field="due" value="' + esc(e.due) + '" aria-label="Scadenza ' + b.id + '"></td>' +
+      '<td style="min-width:120px"><input type="text" data-bug="' + b.id + '" data-field="proof" value="' + esc(e.proof) + '" aria-label="Prova ' + b.id + '" autocomplete="off"></td>' +
+      '<td><input type="date" data-bug="' + b.id + '" data-field="closed" value="' + esc(e.closed) + '" aria-label="Chiuso il ' + b.id + '"></td>' +
+      '</tr>';
+  }
+
+  function updateBugRow(id) {
+    var tr = document.querySelector('#tbody-bugs tr[data-bugrow="' + id + '"]');
+    if (!tr) { return; }
+    var e = (state.bugs && state.bugs[id]) || {};
+    var st = e.status || 'Aperto';
+    var overdue = st !== 'Chiuso' && isValidDate(e.due) && isValidDate(today) && daysBetween(today, e.due) < 0;
+    tr.className = overdue ? 'row-bad' : '';
+  }
+
+  function renderBugs() {
+    var html = '';
+    BUGS.forEach(function (b) { html += bugRowHtml(b); });
+    $('tbody-bugs').innerHTML = html;
+    BUGS.forEach(function (b) { updateBugRow(b.id); });
+  }
+
+  // ---------------- gates ----------------
+  function renderGates() {
+    var html = '';
+    GATES.forEach(function (g) {
+      var marks = (state.gates && state.gates[g.id]) || {};
+      html += '<div class="gate" data-gatecard="' + g.id + '">' +
+        '<h3>' + esc(g.title) + '</h3><ul>';
+      g.items.forEach(function (text, i) {
+        html += '<li><input type="checkbox" data-gate="' + g.id + '" data-cond="' + i + '" id="gate-' + g.id + '-' + i + '"' + (marks[i] ? ' checked' : '') + '>' +
+          '<label for="gate-' + g.id + '-' + i + '">' + esc(text) + '</label></li>';
+      });
+      html += '</ul><p class="then"><strong>Allora:</strong> ' + esc(g.then) + '</p>' +
+        '<div class="verdict" id="gate-verdict-' + g.id + '" role="status" aria-live="polite"></div></div>';
+    });
+    $('gates').innerHTML = html;
+    var early = (state.gates && state.gates.early) || {};
+    var ce = '';
+    CHANGE_EARLY.forEach(function (text, i) {
+      ce += '<li><input type="checkbox" data-early="' + i + '" id="early-' + i + '"' + (early[i] ? ' checked' : '') + '>' +
+        '<label for="early-' + i + '">' + esc(text) + '</label></li>';
+    });
+    $('change-early').innerHTML = ce;
+  }
+
+  function gateSummaryHtml(gs) {
+    return gs.map(function (g) {
+      return '<p style="margin:4px 0"><span class="pill ' + (g.triggered ? 'bad' : 'ok') + '">' + g.months + ' mesi</span> ' +
+        (g.triggered ? '<strong>' + g.checked + ' di ' + g.total + ' condizioni vere: gate scattato</strong>' : 'nessuna condizione segnata') + '</p>';
+    }).join('');
+  }
+
+  // ---------------- public bulletin ----------------
+  function renderBulletin() {
+    var b = bulletinData(state, today);
+    var h = '';
+    h += '<header class="bulletin-head">' +
+      '<p class="bulletin-kicker">Casapesenna · ' + esc(b.disclaimer) + '</p>' +
+      '<h3 class="bulletin-title">' + esc(b.title) + '</h3>' +
+      '<p class="bulletin-meta">Generato il ' + esc(b.generatedAt) + ' · Solo conteggi: nessun nome, ufficio, nota o fornitore</p>' +
+      '</header>';
+
+    if (b.isEmpty) {
+      h += '<p class="bulletin-empty"><strong>Nessun dato inserito finora.</strong> Il cruscotto del gruppo civico è vuoto: questo bollettino pubblica solo ciò che è stato inserito. Sotto restano i 21 indicatori e le domande aperte.</p>';
+    }
+
+    var sb = b.scoreboard;
+    h += '<section class="bulletin-block"><h4>Cruscotto — ' + sb.published + ' di ' + sb.total + ' numeri pubblicati</h4>' +
+      '<p>Raggiunti: <strong>' + sb.reached + '</strong> · In linea: <strong>' + sb.onTrack + '</strong> · In ritardo: <strong>' + sb.late + '</strong> · Da pubblicare (senza valore e data): <strong>' + sb.unpublished + '</strong></p>';
+    if (sb.publishedItems.length) {
+      h += '<div class="bulletin-tablewrap"><table class="bulletin-table"><thead><tr><th>Indicatore</th><th>Valore</th><th>Data</th><th>Stato</th></tr></thead><tbody>';
+      sb.publishedItems.forEach(function (it) {
+        h += '<tr><td>' + esc(it.id + ' — ' + it.name) + '</td><td>' + esc(it.value) + '</td><td class="nowrap">' + esc(it.dateIt) + '</td><td>' + esc(it.status) + '</td></tr>';
+      });
+      h += '</tbody></table></div>';
+    } else {
+      h += '<p>Nessun numero pubblicato (valore e data) finora.</p>';
+    }
+    if (sb.missingItems.length) {
+      h += '<p class="bulletin-missing"><strong>Da pubblicare (' + sb.missingItems.length + '):</strong> ' +
+        esc(sb.missingItems.map(function (x) { return x.name; }).join(' · ')) + '</p>';
+    }
+    h += '</section>';
+
+    var rs = b.requests;
+    h += '<section class="bulletin-block"><h4>Richieste scritte — risposta entro 30 giorni</h4>';
+    if (rs.total === 0) {
+      h += '<p>Nessuna richiesta inserita finora.</p>';
+    } else {
+      h += '<p>Richieste: <strong>' + rs.total + '</strong> · Aperte: <strong>' + rs.open + '</strong> · In ritardo (oltre 30 giorni): <strong>' + rs.overdue + '</strong> · Entro 30 giorni: ' +
+        (rs.withinPct == null ? '— (nessuna risposta)' : fmtNum(rs.withinPct) + '% (' + rs.within30 + ' su ' + rs.replied + ' risposte)') +
+        ' · Mediana: ' + (rs.medianDays == null ? '—' : fmtNum(rs.medianDays) + ' giorni') + '</p>';
+      if (rs.invalid > 0) {
+        h += '<p class="bulletin-missing">' + rs.invalid + ' righe con date non valide escluse dai conteggi.</p>';
+      }
+    }
+    h += '</section>';
+
+    var cs = b.contracts;
+    h += '<section class="bulletin-block"><h4>Contratti</h4>';
+    if (cs.total === 0) {
+      h += '<p>Nessun contratto inserito finora.</p>';
+    } else {
+      h += '<p>Attivi: <strong>' + cs.active + '</strong> · In scadenza entro 90 giorni: <strong>' + cs.expiring90 + '</strong> · Scaduti: <strong>' + cs.expired + '</strong></p>';
+      if (cs.invalid > 0) {
+        h += '<p class="bulletin-missing">' + cs.invalid + ' righe con date non valide escluse dai conteggi.</p>';
+      }
+    }
+    h += '</section>';
+
+    var lt = b.letterTest;
+    h += '<section class="bulletin-block"><h4>Test delle lettere di sollecito — trattati vs controllo</h4>';
+    if (!lt.done) {
+      var why = (lt.code === 'incomplete' || lt.code === 'invalid') ? ' (' + lt.message + ')' : '';
+      h += '<p><strong>Non ancora eseguito</strong>' + esc(why) + '.</p>';
+    } else {
+      h += '<p>Trattati: <strong>' + fmtPct2(lt.rateT) + '</strong> · Controllo: <strong>' + fmtPct2(lt.rateC) + '</strong> · Differenza: <strong>' + fmtPp(lt.diffPp) + '</strong> · IC 95%: ' + fmtPp(lt.ciLow) + ' … ' + fmtPp(lt.ciHigh) + '</p>' +
+        '<p><strong>Verdetto:</strong> ' + esc(lt.message) + '</p>';
+    }
+    h += '</section>';
+
+    var bs = b.bugs;
+    h += '<section class="bulletin-block"><h4>Bug del Comune — B01–B12</h4>' +
+      '<p>Chiusi: <strong>' + bs.closed + ' di ' + bs.total + '</strong> · In corso: <strong>' + bs.inProgress + '</strong> · Bloccati: <strong>' + bs.blocked + '</strong> · Aperti: ' + bs.open + ' · Scaduti non chiusi: ' + bs.overdue + '</p>' +
+      '</section>';
+
+    h += '<section class="bulletin-block"><h4>Le domande aperte — numeri pubblici che mancano</h4><ol class="bulletin-questions">';
+    b.openQuestions.forEach(function (q) { h += '<li>' + esc(q) + '</li>'; });
+    h += '</ol></section>';
+
+    h += '<footer class="bulletin-foot"><p><strong>Fonti e limiti.</strong> ' + esc(b.limits) + '</p></footer>';
+    $('bulletin-sheet').innerHTML = h;
+  }
+
+  // ---------------- live updates ----------------
+  function updateLetterTest() {
+    var s = letterTestStats(state.letterTest);
+    var el = $('lt-verdict');
+    var cls = 'verdict';
+    if (s.code === 'signal') { cls += ' ok'; }
+    else if (s.code === 'negative' || s.code === 'invalid') { cls += ' bad'; }
+    else if (s.code === 'inconclusive' || s.code === 'small') { cls += ' warn'; }
+    el.className = cls;
+    var html = '<strong>' + esc(s.message) + '</strong>';
+    if (s.valid) {
+      html += 'Trattati: ' + fmtPct2(s.rateT) + ' · Controllo: ' + fmtPct2(s.rateC) + ' · Differenza: ' + fmtPp(s.diffPp) +
+        ' · IC 95%: ' + fmtPp(s.ciLow) + ' … ' + fmtPp(s.ciHigh) + ' · z = ' + fmtNum(s.z);
+    }
+    el.innerHTML = html;
+    ['lt-treated-n', 'lt-treated-paid', 'lt-control-n', 'lt-control-paid'].forEach(function (id) {
+      var elIn = $(id);
+      var v = elIn.value.trim();
+      var bad = v !== '' && parseNum(v) == null;
+      if (s.code === 'invalid') { bad = true; }
+      if (bad) { elIn.setAttribute('aria-invalid', 'true'); }
+      else { elIn.removeAttribute('aria-invalid'); }
+    });
+    $('k-letter-diff').textContent = s.valid ? fmtPp(s.diffPp) : '—';
+    var label = 'dati non inseriti';
+    if (s.code === 'incomplete') { label = 'dati incompleti'; }
+    else if (s.code === 'invalid') { label = 'valori non validi'; }
+    else if (s.code === 'small') { label = 'campione piccolo'; }
+    else if (s.code === 'signal') { label = 'segnale positivo'; }
+    else if (s.code === 'negative') { label = 'segnale negativo'; }
+    else if (s.code === 'inconclusive') { label = 'non concluso'; }
+    $('k-letter-verdict').textContent = label;
+  }
+
+  function updateDiagnosis() {
+    var d = diagnosis(state.diagnosis.collection, state.diagnosis.delay);
+    var el = $('diag-verdict');
+    var cls = 'verdict';
+    if (d.code === 'flip') { cls += ' warn'; }
+    else if (d.code === 'hold' || d.code === 'invalid') { cls += ' bad'; }
+    el.className = cls;
+    el.innerHTML = '<strong>' + esc(d.title) + '</strong>' + esc(d.text);
+    var w = wasteContractStatus(state.diagnosis.wasteEnd, today);
+    var wt = $('diag-waste-text');
+    wt.textContent = w.text;
+    wt.style.color = (w.code === 'expired' || w.code === 'soon') ? 'var(--warn)' : '';
+    var c = $('diag-collection'), dl = $('diag-delay');
+    var cv = c.value.trim(), dv = dl.value.trim();
+    var cNum = parseNum(cv), dNum = parseNum(dv);
+    if (cv !== '' && (cNum == null || cNum < 0 || cNum > 100)) { c.setAttribute('aria-invalid', 'true'); } else { c.removeAttribute('aria-invalid'); }
+    if (dv !== '' && (dNum == null || dNum < 0)) { dl.setAttribute('aria-invalid', 'true'); } else { dl.removeAttribute('aria-invalid'); }
+  }
+
+  function updateWarnings(rs, cs, lts) {
+    var msgs = [];
+    if (rs.invalid) { msgs.push('Richieste: ' + rs.invalid + ' riga/e con date mancanti o non valide (escluse dai conteggi).'); }
+    if (rs.missingReplyDate) { msgs.push('Richieste: ' + rs.missingReplyDate + ' riga/e segnate come risposte o chiuse ma senza data di risposta.'); }
+    if (cs.invalid) { msgs.push('Contratti: ' + cs.invalid + ' riga/e con date non valide (escluse dai conteggi).'); }
+    if (lts.code === 'invalid' || lts.code === 'incomplete') { msgs.push('Test lettere: ' + lts.message); }
+    var d = diagnosis(state.diagnosis.collection, state.diagnosis.delay);
+    if (d.code === 'invalid') { msgs.push('Diagnosi: ' + d.text); }
+    $('warn').textContent = msgs.join(' ');
+  }
+
+  function updateAll() {
+    var rs = replyStats(state.requests, today);
+    var cs = contractStats(state.contracts, today);
+    var lts = letterTestStats(state.letterTest);
+    var ss = scoreboardStats(state.scoreboard);
+    var bs = bugStats(state.bugs, today);
+    var gs = gateStats(state.gates);
+
+    // Sintesi
+    $('k-req-total').textContent = String(rs.total);
+    $('k-req-sub').textContent = rs.total ? (rs.open + ' aperte · ' + rs.replied + ' risposte') : 'nessuna inserita';
+    $('k-req-overdue').textContent = String(rs.overdue);
+    $('k-req-median').textContent = 'mediana risposte: ' + (rs.medianDays == null ? '—' : fmtNum(rs.medianDays) + ' gg');
+    $('c-req-overdue').className = 'card' + (rs.overdue > 0 ? ' alert' : '');
+    $('k-con-active').textContent = String(cs.active);
+    $('k-con-sub').textContent = 'in scadenza 90 gg: ' + cs.expiring90;
+    $('k-score-pub').textContent = ss.published + ' / ' + ss.total;
+    $('k-score-sub').textContent = 'raggiunti: ' + ss.reached;
+    $('k-bug-closed').textContent = bs.closed + ' / ' + bs.total;
+    $('k-bug-sub').textContent = 'in corso: ' + bs.inProgress + ' · bloccati: ' + bs.blocked;
+
+    // Richieste
+    $('req-total').textContent = String(rs.total);
+    $('req-open').textContent = String(rs.open);
+    $('req-overdue').textContent = String(rs.overdue);
+    $('c-req-overdue2').className = 'card' + (rs.overdue > 0 ? ' alert' : '');
+    $('req-within').textContent = rs.withinPct == null ? '—' : fmtNum(rs.withinPct) + '%';
+    $('req-within-sub').textContent = rs.replied ? (rs.within30 + ' su ' + rs.replied + ' risposte') : 'nessuna risposta';
+    $('req-median').textContent = rs.medianDays == null ? '—' : fmtNum(rs.medianDays) + ' gg';
+    $('req-empty').classList.toggle('hidden', state.requests.length > 0);
+
+    // Contratti
+    $('con-total').textContent = String(cs.total);
+    $('con-active').textContent = String(cs.active);
+    $('con-expiring').textContent = String(cs.expiring90);
+    $('c-con-expiring').className = 'card' + (cs.expiring90 > 0 ? ' alert' : '');
+    $('con-expired').textContent = String(cs.expired);
+    $('con-value').textContent = fmtEuro(cs.activeValue);
+    $('con-empty').classList.toggle('hidden', state.contracts.length > 0);
+
+    // Cruscotto
+    $('score-pub').textContent = ss.published + ' / ' + ss.total;
+    $('score-reached').textContent = String(ss.reached);
+    $('score-late').textContent = String(ss.late);
+    $('score-missing').textContent = String(ss.missing);
+
+    // Bug
+    $('bug-closed').textContent = bs.closed + ' / ' + bs.total;
+    $('bug-progress').textContent = String(bs.inProgress);
+    $('bug-blocked').textContent = String(bs.blocked);
+    $('bug-overdue').textContent = String(bs.overdue);
+    $('c-bug-overdue').className = 'card' + (bs.overdue > 0 ? ' alert' : '');
+
+    // Gate
+    $('gate-summary').innerHTML = gateSummaryHtml(gs);
+    gs.forEach(function (g) {
+      var el = $('gate-verdict-' + g.id);
+      if (!el) { return; }
+      el.className = 'verdict ' + (g.triggered ? 'bad' : 'ok');
+      el.innerHTML = g.triggered
+        ? '<strong>Gate scattato: ' + g.checked + ' di ' + g.total + ' condizioni vere.</strong>' + esc(g.then)
+        : 'Nessuna condizione segnata (' + g.checked + ' di ' + g.total + '): il gate non è scattato.';
+    });
+
+    updateLetterTest();
+    updateDiagnosis();
+    updateWarnings(rs, cs, lts);
+    renderBulletin();
+  }
+
+  function renderAll() {
+    renderRequests();
+    renderContracts();
+    renderScoreboard();
+    renderBugs();
+    renderGates();
+    $('lt-name').value = state.letterTest.name || '';
+    $('lt-treated-n').value = state.letterTest.treatedN || '';
+    $('lt-treated-paid').value = state.letterTest.treatedPaid || '';
+    $('lt-control-n').value = state.letterTest.controlN || '';
+    $('lt-control-paid').value = state.letterTest.controlPaid || '';
+    $('lt-sent-date').value = state.letterTest.sentDate || '';
+    $('diag-collection').value = state.diagnosis.collection || '';
+    $('diag-delay').value = state.diagnosis.delay || '';
+    $('diag-waste-end').value = state.diagnosis.wasteEnd || '';
+    $('group-name').value = state.groupName || '';
+    updateAll();
+  }
+
+  // ---------------- events ----------------
+  function onRequestEdit(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var row = t.getAttribute('data-row');
+    var field = t.getAttribute('data-field');
+    if (row == null || field == null) { return; }
+    var i = Number(row);
+    if (!state.requests[i]) { return; }
+    state.requests[i][field] = t.value;
+    updateRequestRow(i);
+    refresh();
+  }
+  $('tbody-requests').addEventListener('input', onRequestEdit);
+  $('tbody-requests').addEventListener('change', onRequestEdit);
+  $('tbody-requests').addEventListener('click', function (ev) {
+    var t = ev.target;
+    var del = t && t.getAttribute ? t.getAttribute('data-del-request') : null;
+    if (del == null) { return; }
+    state.requests.splice(Number(del), 1);
+    renderRequests();
+    refresh();
+  });
+  $('btn-add-request').addEventListener('click', function () {
+    state.requests.push({ received: '', channel: 'PEC', subject: '', office: '', status: 'Aperta', replyDate: '', note: '' });
+    renderRequests();
+    refresh();
+    var first = document.querySelector('#tbody-requests tr[data-reqrow="' + (state.requests.length - 1) + '"] [data-field="received"]');
+    if (first) { first.focus(); }
+  });
+
+  function onContractEdit(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var row = t.getAttribute('data-crow');
+    var field = t.getAttribute('data-field');
+    if (row == null || field == null) { return; }
+    var i = Number(row);
+    if (!state.contracts[i]) { return; }
+    state.contracts[i][field] = t.value;
+    updateContractRow(i);
+    refresh();
+  }
+  $('tbody-contracts').addEventListener('input', onContractEdit);
+  $('tbody-contracts').addEventListener('change', onContractEdit);
+  $('tbody-contracts').addEventListener('click', function (ev) {
+    var t = ev.target;
+    var del = t && t.getAttribute ? t.getAttribute('data-del-contract') : null;
+    if (del == null) { return; }
+    state.contracts.splice(Number(del), 1);
+    renderContracts();
+    refresh();
+  });
+  $('btn-add-contract').addEventListener('click', function () {
+    state.contracts.push({ object: '', supplier: '', start: '', end: '', value: '', penalties: 'Non so', office: '', published: '', note: '' });
+    renderContracts();
+    refresh();
+    var first = document.querySelector('#tbody-contracts tr[data-conrow="' + (state.contracts.length - 1) + '"] [data-field="object"]');
+    if (first) { first.focus(); }
+  });
+
+  function onScoreEdit(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var id = t.getAttribute('data-ind');
+    var field = t.getAttribute('data-field');
+    if (!id || !field) { return; }
+    if (!state.scoreboard[id]) { state.scoreboard[id] = { value: '', date: '', status: 'Dato mancante' }; }
+    state.scoreboard[id][field] = t.value;
+    refresh();
+  }
+  $('tbody-scoreboard').addEventListener('input', onScoreEdit);
+  $('tbody-scoreboard').addEventListener('change', onScoreEdit);
+
+  function onBugEdit(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var id = t.getAttribute('data-bug');
+    var field = t.getAttribute('data-field');
+    if (!id || !field) { return; }
+    if (!state.bugs[id]) { state.bugs[id] = { status: 'Aperto', next: '', due: '', proof: '', closed: '' }; }
+    state.bugs[id][field] = t.value;
+    updateBugRow(id);
+    refresh();
+  }
+  $('tbody-bugs').addEventListener('input', onBugEdit);
+  $('tbody-bugs').addEventListener('change', onBugEdit);
+
+  $('gates').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var g = t.getAttribute('data-gate');
+    var c = t.getAttribute('data-cond');
+    if (!g || c == null) { return; }
+    if (!state.gates[g]) { state.gates[g] = {}; }
+    state.gates[g][Number(c)] = !!t.checked;
+    refresh();
+  });
+  $('change-early').addEventListener('change', function (ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) { return; }
+    var i = t.getAttribute('data-early');
+    if (i == null) { return; }
+    if (!state.gates.early) { state.gates.early = {}; }
+    state.gates.early[Number(i)] = !!t.checked;
+    refresh();
+  });
+
+  var LT_FIELDS = { 'lt-name': 'name', 'lt-treated-n': 'treatedN', 'lt-treated-paid': 'treatedPaid', 'lt-control-n': 'controlN', 'lt-control-paid': 'controlPaid', 'lt-sent-date': 'sentDate' };
+  Object.keys(LT_FIELDS).forEach(function (id) {
+    $(id).addEventListener('input', function () {
+      state.letterTest[LT_FIELDS[id]] = $(id).value;
+      refresh();
+    });
+  });
+
+  var DG_FIELDS = { 'diag-collection': 'collection', 'diag-delay': 'delay', 'diag-waste-end': 'wasteEnd' };
+  Object.keys(DG_FIELDS).forEach(function (id) {
+    var handler = function () {
+      state.diagnosis[DG_FIELDS[id]] = $(id).value;
+      refresh();
+    };
+    $(id).addEventListener('input', handler);
+    $(id).addEventListener('change', handler);
+  });
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  $('group-name').addEventListener('input', function () {
+    state.groupName = $('group-name').value;
+    refresh();
+  });
+
+  $('btn-print').addEventListener('click', function () { window.print(); });
+
+  $('btn-print-bulletin').addEventListener('click', function () {
+    document.body.classList.add('print-bulletin');
+    try { window.print(); } finally { document.body.classList.remove('print-bulletin'); }
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    var filename = 'casapesenna-comune-aperto-' + today + '.csv';
+    download(filename, '\ufeff' + csvAll(state, today), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-ics').addEventListener('click', function () {
+    var filename = 'casapesenna-comune-aperto-scadenze-' + today + '.ics';
+    download(filename, buildICS(state, today), 'text/calendar;charset=utf-8');
+    setStatus('Calendario .ics scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    var filename = 'casapesenna-comune-aperto-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { throw new Error('not an object'); }
+        var keys = ['groupName', 'requests', 'contracts', 'letterTest', 'scoreboard', 'bugs', 'gates', 'diagnosis'];
+        var known = keys.some(function (k) { return Object.prototype.hasOwnProperty.call(raw, k); });
+        if (!known) { throw new Error('unknown format'); }
+        state = normalizeState(raw);
+        renderAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzera tutti i dati salvati in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    try { window.localStorage.removeItem(STORAGE_KEY); } catch (e) { /* ignore */ }
+    state = defaultState();
+    renderAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  // ---------------- init ----------------
+  renderAll();
+  var hasData = state.requests.length > 0 || state.contracts.length > 0 || !!state.updatedAt;
+  setStatus(hasData ? 'Dati caricati da questo browser' : 'Pronto / Ready');
+})();
+</script>
+</div>
+</body>
+</html>

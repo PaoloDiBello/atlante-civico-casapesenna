@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: dati pubblici della raccolta differenziata, obiettivi e tabella mensile. Pagina senza tracciamento.">
+<title>Casapesenna — Dati rifiuti / Waste data</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7; --warn:#7a2a12;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:900px; margin:0 auto; padding:18px 14px 40px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:16px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:26px 0 8px; color:var(--accent)}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:14px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 12px 10px}
+  .card .k{font-size:.8rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted)}
+  .card .v{font-size:1.45rem; font-weight:700; margin-top:2px; color:var(--ink)}
+  .card .v.small{font-size:1.1rem}
+  .card .s{font-size:.82rem; color:var(--muted); margin-top:2px}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .bar{background:#e3e0d6; border-radius:6px; height:14px; overflow:hidden; margin:8px 0 4px}
+  .bar > span{display:block; height:100%; background:var(--accent)}
+  .note{font-size:.9rem; color:var(--muted)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.9rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .btnrow{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0}
+  button{
+    font:inherit; font-size:.95rem; padding:9px 14px; border-radius:8px;
+    border:1px solid var(--accent); background:var(--card); color:var(--accent);
+    cursor:pointer; min-height:44px;
+  }
+  button.primary{background:var(--accent); color:#fff}
+  button:focus-visible, input:focus-visible, a:focus-visible{outline:3px solid #1a4fd6; outline-offset:2px}
+  .controls{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; margin:10px 0}
+  .field{display:flex; flex-direction:column; gap:4px; min-width:140px}
+  .field.cost{min-width:230px}
+  .field label{font-size:.85rem; color:var(--muted)}
+  .field input{
+    font:inherit; font-size:1rem; padding:6px 8px; border:1px solid var(--line);
+    border-radius:6px; background:#fff; min-height:40px; width:100%;
+  }
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse; width:100%; background:var(--card); font-size:.92rem}
+  caption{text-align:left; font-size:.92rem; color:var(--muted); padding:4px 0 8px}
+  th,td{border:1px solid var(--line); padding:6px 6px; text-align:left; vertical-align:middle}
+  thead th{background:#ece9df; font-size:.82rem; line-height:1.2}
+  td.month{white-space:nowrap; font-weight:600}
+  td input{width:100%; min-width:64px; font:inherit; font-size:.95rem; padding:5px 6px; border:1px solid var(--line); border-radius:5px; background:#fff; min-height:38px}
+  td input[type="text"]{min-width:130px}
+  td input[type="number"]{text-align:right}
+  input[aria-invalid="true"]{border-color:var(--warn); background:#fff1ec}
+  tfoot td{font-weight:600}
+  .sources li{margin:6px 0}
+  .sources code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10.5pt}
+    .wrap{max-width:none; padding:0}
+    .no-print{display:none !important}
+    h1{font-size:1.3rem}
+    h2{font-size:1.05rem; margin:12px 0 4px}
+    .cards{gap:6px; margin:8px 0}
+    .card{padding:7px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.1rem}
+    .card .v.small{font-size:1rem}
+    .bar{border:1px solid #888}
+    table{font-size:9pt}
+    th,td{padding:3px 4px; border-color:#888}
+    td input{border:none; padding:0; min-height:0; appearance:none; -webkit-appearance:none; background:transparent}
+    .tablewrap{overflow:visible}
+    .sources{font-size:8.5pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Dati rifiuti <span class="en">/ Waste data</span></h1>
+    <p class="sub">Raccolta differenziata: numeri pubblici, obiettivi e tabella mensile. Ogni numero ha la sua fonte.
+      <span class="en">Separate collection: public numbers, targets and a monthly table. Every number has its source.</span></p>
+  </header>
+
+  <main>
+
+    <section aria-labelledby="h-numeri">
+      <h2 id="h-numeri">I numeri <span class="en">/ The numbers</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Differenziata 2025 <span class="en">/ separate</span></div>
+          <div class="v" id="v-share">58,77%</div>
+          <div class="s">Regione Campania, 2025 [S12]</div>
+        </div>
+        <div class="card">
+          <div class="k">Obiettivo mese 24 <span class="en">/ target</span></div>
+          <div class="v">65%</div>
+          <div class="s">2,75 milioni di kg separati · traiettoria: the-solution.md §3</div>
+        </div>
+        <div class="card">
+          <div class="k">Obiettivo mese 48 <span class="en">/ target</span></div>
+          <div class="v">75%</div>
+          <div class="s">San Cipriano d'Aversa 2025: 75,03% [S14]</div>
+        </div>
+        <div class="card">
+          <div class="k">Rifiuti per abitante <span class="en">/ per resident</span></div>
+          <div class="v">571 kg</div>
+          <div class="s">per anno, 2025 [S12]</div>
+        </div>
+        <div class="card">
+          <div class="k">Rifiuti non separati <span class="en">/ mixed</span></div>
+          <div class="v" id="v-mixed">1.747.040 kg</div>
+          <div class="s">per anno, 2025 · al 75%: 1.059.412 kg</div>
+        </div>
+        <div class="card">
+          <div class="k">Costo del servizio <span class="en">/ cost per resident</span></div>
+          <div class="v small" id="v-cost">non pubblicato</div>
+          <div class="s" id="cost-note">€ per abitante per anno · dato del Comune non ancora pubblicato</div>
+        </div>
+        <div class="card">
+          <div class="k">Risparmio stimato con tariffa puntuale <span class="en">/ PAYT estimate</span></div>
+          <div class="v" id="v-money">965.510 €</div>
+          <div class="s">per anno · 130 € × 7.427 abitanti · stima esterna [D52], non un dato locale e non legata al solo 75%</div>
+        </div>
+      </div>
+      <div class="bar" id="bar" role="progressbar" aria-label="Raccolta differenziata" aria-valuemin="0" aria-valuemax="100" aria-valuenow="58.77" aria-valuetext="58,77%"><span id="bar-fill" style="width:58.77%"></span></div>
+      <p class="note" id="bar-text">Distanza dall'obiettivo del 65% (mese 24): 6,23 punti. Dal 75% (mese 48): 16,23 punti. Dati: 2025 [S12].</p>
+    </section>
+
+    <section aria-labelledby="h-tabella">
+      <h2 id="h-tabella">Tabella mensile <span class="en">/ Monthly table</span></h2>
+      <p class="note no-print">Scegli l'anno e scrivi i numeri: restano salvati solo in questo browser (nessun invio, nessun tracciamento). Lascia vuoto ciò che non hai.
+        <span class="en">Choose the year and type the numbers: they stay in this browser only. Leave empty what you do not have.</span></p>
+
+      <div class="controls no-print">
+        <div class="field">
+          <label for="year">Anno <span class="en">/ Year</span></label>
+          <input type="number" id="year" min="2025" max="2100" step="1" inputmode="numeric" value="2026">
+        </div>
+        <div class="field cost">
+          <label for="cost">Costo del servizio (€ per abitante per anno) <span class="en">/ cost per resident</span></label>
+          <input type="number" id="cost" min="0" max="10000" step="0.01" inputmode="decimal" placeholder="non pubblicato">
+        </div>
+      </div>
+
+      <div class="tablewrap">
+        <table id="tabella">
+          <caption id="table-caption">Tabella mensile · Monthly table — 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mese <span class="en">/ Month</span></th>
+              <th scope="col">Differenziata %</th>
+              <th scope="col">kg per abitante <span class="en">/ resident</span></th>
+              <th scope="col">Ritiri saltati <span class="en">/ missed</span></th>
+              <th scope="col">Segnalazioni <span class="en">/ reports</span></th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td>Totale / media</td>
+              <td id="foot-share">—</td>
+              <td id="foot-kg">—</td>
+              <td id="foot-missed">—</td>
+              <td id="foot-reports">—</td>
+              <td>—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="note">Media semplice dei mesi compilati; ritiri saltati e segnalazioni sono totali dell'anno. Non scrivere nomi, indirizzi o dati personali nelle note. <span class="en">Simple average of filled months; missed pickups and reports are yearly totals. Do not write names, addresses or personal data in the notes.</span></p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> la tabella modificabile non funziona. Valori di partenza 2025: 58,77%; 571 kg per abitante; 4.237.650 kg totali, di cui 1.747.040 kg non separati. <span class="en">JavaScript is off: the editable table does not work. Baseline 2025: 58.77%; 571 kg per resident; 4,237,650 kg total, of which 1,747,040 kg mixed.</span></p>
+      </noscript>
+
+      <p class="warn" id="warn" role="alert"></p>
+      <p class="status no-print" id="status" role="status" aria-live="polite"></p>
+      <div class="btnrow no-print">
+        <button type="button" class="primary" id="btn-print">Stampa / Print</button>
+        <button type="button" id="btn-csv">Scarica CSV / Download CSV</button>
+        <button type="button" id="btn-clear">Azzera l'anno / Clear year</button>
+      </div>
+      <p class="note" id="last">Nessun mese inserito. Riferimento regionale 2025: 58,77% e 571 kg per abitante.</p>
+    </section>
+
+    <section aria-labelledby="h-fonte" class="sources">
+      <h2 id="h-fonte">Fonte dei dati <span class="en">/ Data sources</span></h2>
+      <ul>
+        <li><strong>[S12]</strong> Regione Campania / ORGR, Burc (decreto 2 novembre 2026), dati ATO Caserta 2025: 7.427 abitanti; 4.237.650 kg totali; 571 kg per abitante per anno; raccolta differenziata 58,77%; tasso di riciclo 45,83%. In <code>casapesenna-study.md</code>, sezione 8.</li>
+        <li><strong>[S14]</strong> Legambiente Campania, Comuni Ricicloni 2026: San Cipriano d'Aversa 75,03% (2025) con il porta a porta. In <code>casapesenna-study.md</code>, sezione 8.</li>
+        <li><strong>[S1]</strong> Popolazione: 7.427 abitanti (ISTAT, stima al 1° gennaio 2026). In <code>casapesenna-study.md</code>, sezione 8.</li>
+        <li><strong>Costo del servizio</strong> e spesa annua: <em>non pubblicati</em> alla data del 26 dicembre 2026. Chiedere al Comune il piano finanziario TARI e la relativa riga di bilancio. Il campo nella tabella serve a pubblicare il dato quando arriva.</li>
+        <li><strong>[D52]</strong> Studio sull'Emilia-Romagna: circa 130 € per abitante per anno di risparmio stimato con l'introduzione della tariffazione puntuale. È una stima di un'altra regione, non un dato di Casapesenna, e non è il risparmio garantito dal raggiungimento del 75%. In <code>deeper-4.md</code>.</li>
+        <li><strong>[D19]</strong> Gara unica dell'Ente d'Ambito Caserta (EDA) dichiarata deserta il 9 dicembre 2026. In <code>deeper-4.md</code>.</li>
+        <li><strong>Calcoli:</strong> totale 4.237.650 kg; non separati 1.747.040 kg; separati 2.490.610 kg = 4.237.650 − 1.747.040 (2.490.610 ÷ 4.237.650 = 58,7734% → 58,77%). Al 65% (mese 24): 2.754.473 kg separati e 1.483.177 kg non separati. Al 75% (mese 48): 3.178.238 kg separati e 1.059.412 kg non separati (arrotondamenti a 1 kg; separati + non separati = totale). Risparmio potenziale con tariffa puntuale: 130 € × 7.427 = 965.510 € l'anno [D52].</li>
+        <li><strong>Tempistica:</strong> 65% o più al mese 24; 72–75% al mese 48; sotto il 63% al mese 24 il progetto va fermato o ridisegnato (<code>the-solution.md</code> §3 e §9).</li>
+        <li><strong>Questa pagina:</strong> file unico, nessuna libreria, nessun server, nessun tracciamento. I dati che scrivi restano in questo browser (localStorage), separati per anno, ed esportabili in CSV. <span class="en">Single file, no libraries, no server, no tracking. Data stays in this browser, one record per year, and can be exported as CSV.</span></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit "Differenziata 75" · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento dei dati pubblici: 26 dicembre 2026.<br>
+    <span class="en">Grassroots data page. Public data last updated: 26 December 2026. Not an official town page.</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // Single source of truth for the public 2025 baseline and the targets.
+  var POP = 7427;
+  var TOTAL_KG = 4237650;            // [S12] Regione Campania/ORGR 2025
+  var BASELINE_MIXED_KG = 1747040;   // working baseline: total - separate
+  var BASELINE_SEPARATE_KG = TOTAL_KG - BASELINE_MIXED_KG; // 2,490,610 kg = 58.7734% -> 58.77%
+  var BASELINE_SHARE = 58.77;        // [S12], rounded
+  var SAVING_PER_RESIDENT = 130;     // [D52] PAYT estimate, not a local quote
+  var TARGET_65 = 65;
+  var TARGET_75 = 75;
+  var TARGET_MONTH_65 = 24;          // the-solution.md section 3 and 9
+  var TARGET_MONTH_75 = 48;
+  var MIN_YEAR = 2025;
+  var MAX_YEAR = 2100;
+  var STORAGE_PREFIX = 'casapesenna-dati-rifiuti-v2-';
+  var STORAGE_YEAR_KEY = 'casapesenna-dati-rifiuti-v2-last-year';
+  var LEGACY_KEY = 'casapesenna-dati-rifiuti-v1';
+  var MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+    'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+
+  var RULES = {
+    share:   { min: 0, max: 100,   integer: false, label: 'Differenziata %' },
+    kg:      { min: 0, max: 2000,  integer: false, label: 'kg per abitante' },
+    missed:  { min: 0, max: 9999,  integer: true,  label: 'Ritiri saltati' },
+    reports: { min: 0, max: 9999,  integer: true,  label: 'Segnalazioni' },
+    cost:    { min: 0, max: 10000, integer: false, label: 'Costo del servizio' }
+  };
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function fmt2(n) {
+    return Number(n).toFixed(2).replace('.', ',');
+  }
+
+  function fmtMoney(n) {
+    var parts = Number(n).toFixed(2).split('.');
+    return fmtInt(Number(parts[0])) + ',' + parts[1];
+  }
+
+  // Accepts dot or comma decimals, strips thousands separators, rejects junk.
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function fieldError(field, raw) {
+    var rule = RULES[field];
+    if (!rule) { return null; }
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return rule.label + ': numero non valido'; }
+    if (n < rule.min || n > rule.max) {
+      return rule.label + ': fuori intervallo (' + String(rule.min).replace('.', ',') + '–' + String(rule.max).replace('.', ',') + ')';
+    }
+    if (rule.integer && Math.floor(n) !== n) { return rule.label + ': serve un numero intero'; }
+    return null;
+  }
+
+  function avg(arr) {
+    if (!arr.length) { return null; }
+    var t = 0;
+    for (var j = 0; j < arr.length; j++) { t += arr[j]; }
+    return t / arr.length;
+  }
+
+  function defaultRows() {
+    var rows = [];
+    for (var i = 0; i < 12; i++) {
+      rows.push({ month: MONTHS[i], share: '', kg: '', missed: '', reports: '', note: '' });
+    }
+    return rows;
+  }
+
+  // Invalid values are excluded from averages and totals; they are reported in errors.
+  function summarize(rows) {
+    var shares = [];
+    var kgs = [];
+    var missed = 0;
+    var reports = 0;
+    var missedAny = false;
+    var reportsAny = false;
+    var last = null;
+    var errors = [];
+    var fields = ['share', 'kg', 'missed', 'reports'];
+    var list = Array.isArray(rows) ? rows : [];
+
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i] || {};
+      var ok = {};
+      for (var f = 0; f < fields.length; f++) {
+        var field = fields[f];
+        var err = fieldError(field, row[field]);
+        if (err) {
+          errors.push({ row: i, field: field, message: err });
+          ok[field] = false;
+        } else {
+          ok[field] = true;
+        }
+      }
+      var s = ok.share ? num(row.share) : null;
+      var k = ok.kg ? num(row.kg) : null;
+      var m = ok.missed ? num(row.missed) : null;
+      var r = ok.reports ? num(row.reports) : null;
+      if (s !== null) { shares.push(s); last = { month: row.month || MONTHS[i], share: s, index: i }; }
+      if (k !== null) { kgs.push(k); }
+      if (m !== null) { missed += m; missedAny = true; }
+      if (r !== null) { reports += r; reportsAny = true; }
+    }
+
+    return {
+      avgShare: avg(shares),
+      avgKg: avg(kgs),
+      missed: missedAny ? missed : null,
+      reports: reportsAny ? reports : null,
+      last: last,
+      errors: errors
+    };
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/[",\r\n]/.test(s)) { return '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  // Text cells that start with a spreadsheet formula character are prefixed with an apostrophe.
+  function csvText(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    return csvCell(s);
+  }
+
+  function csvForYear(year, rows, cost) {
+    var lines = ['Anno,Mese,Differenziata %,kg per abitante,Ritiri saltati,Segnalazioni,Note'];
+    var list = Array.isArray(rows) ? rows : [];
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i] || {};
+      lines.push([year, row.month || MONTHS[i], row.share, row.kg, row.missed, row.reports].map(csvCell).join(',') +
+        ',' + csvText(row.note));
+    }
+    lines.push('');
+    lines.push('Anno,Costo del servizio (euro per abitante per anno)');
+    lines.push([year, cost === '' || cost === null || typeof cost === 'undefined' ? '' : cost].map(csvCell).join(','));
+    return '\ufeff' + lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    POP: POP,
+    TOTAL_KG: TOTAL_KG,
+    BASELINE_MIXED_KG: BASELINE_MIXED_KG,
+    BASELINE_SEPARATE_KG: BASELINE_SEPARATE_KG,
+    BASELINE_SHARE: BASELINE_SHARE,
+    TARGET_65: TARGET_65,
+    TARGET_75: TARGET_75,
+    TARGET_MONTH_65: TARGET_MONTH_65,
+    TARGET_MONTH_75: TARGET_MONTH_75,
+    // Old name kept for compatibility; this is the PAYT estimate [D52], not a saving from 75% alone.
+    savingAt75: function () { return SAVING_PER_RESIDENT * POP; },
+    savingWithPayt: function () { return SAVING_PER_RESIDENT * POP; },
+    kgSeparateAt: function (share) { return Math.round(TOTAL_KG * share / 100); },
+    kgMixedAt: function (share) { return TOTAL_KG - Kit.kgSeparateAt(share); },
+    pointsToGo: function (share, target) {
+      return Math.max(0, Math.round((target - share) * 100) / 100);
+    },
+    num: num,
+    fieldError: fieldError,
+    summarize: summarize,
+    defaultRows: defaultRows,
+    csvForYear: csvForYear,
+    fmtInt: fmtInt,
+    fmt2: fmt2,
+    fmtMoney: fmtMoney
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaKit = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var tbody = $('tbody');
+  var statusEl = $('status');
+  var warnEl = $('warn');
+  var currentYear = MIN_YEAR;
+  var rows = defaultRows();
+  var costValue = '';
+  var saveTimer = null;
+  var dirty = false;
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+  function readJson(key) {
+    try { return JSON.parse(window.localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+  }
+  function yearKey(year) { return STORAGE_PREFIX + year; }
+
+  function setStatus(text) {
+    statusEl.textContent = text;
+  }
+
+  function validYear(raw) {
+    var y = num(raw);
+    return (y !== null && Math.floor(y) === y && y >= MIN_YEAR && y <= MAX_YEAR) ? y : null;
+  }
+
+  function normalizeRows(input) {
+    var out = defaultRows();
+    if (!Array.isArray(input)) { return out; }
+    for (var i = 0; i < 12; i++) {
+      var r = input[i];
+      if (r && typeof r === 'object') {
+        var fields = ['share', 'kg', 'missed', 'reports', 'note'];
+        for (var f = 0; f < fields.length; f++) {
+          var field = fields[f];
+          var raw = r[field];
+          if (field === 'note') {
+            out[i][field] = (raw === null || typeof raw === 'undefined') ? '' : String(raw);
+          } else {
+            // Number inputs only display dot decimals; canonicalise stored values (e.g. legacy "59,5" -> "59.5").
+            var n = num(raw);
+            out[i][field] = n === null ? '' : String(n);
+          }
+        }
+      }
+    }
+    return out;
+  }
+
+  function loadYear(year) {
+    var stored = readJson(yearKey(year));
+    if (stored && !Array.isArray(stored) && Array.isArray(stored.rows)) {
+      rows = normalizeRows(stored.rows);
+      costValue = (stored.cost === null || typeof stored.cost === 'undefined') ? '' : String(stored.cost);
+      return;
+    }
+    if (Array.isArray(stored)) {
+      rows = normalizeRows(stored);
+      costValue = '';
+      return;
+    }
+    if (year === 2026) {
+      var legacy = readJson(LEGACY_KEY);
+      if (Array.isArray(legacy)) {
+        rows = normalizeRows(legacy);
+        costValue = '';
+        return;
+      }
+    }
+    rows = defaultRows();
+    costValue = '';
+  }
+
+  function saveRows() {
+    var ok = lsSet(yearKey(currentYear), JSON.stringify({ rows: rows, cost: costValue }));
+    lsSet(STORAGE_YEAR_KEY, String(currentYear));
+    if (ok) { dirty = false; }
+    setStatus(ok ? 'Salvato in questo browser / Saved in this browser'
+                 : 'Salvataggio non disponibile in questo browser / Saving not available in this browser');
+    return ok;
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return true; }
+    if (silent) {
+      var ok = lsSet(yearKey(currentYear), JSON.stringify({ rows: rows, cost: costValue }));
+      lsSet(STORAGE_YEAR_KEY, String(currentYear));
+      if (ok) { dirty = false; }
+      return ok;
+    }
+    return saveRows();
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; saveRows(); }, 250);
+  }
+
+  function buildTable() {
+    tbody.innerHTML = '';
+    rows.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+
+      var tdMonth = document.createElement('td');
+      tdMonth.className = 'month';
+      tdMonth.textContent = row.month;
+      tr.appendChild(tdMonth);
+
+      var y = currentYear;
+      tr.appendChild(makeInput(i, 'share', row.share, 'Differenziata percentuale, ' + row.month + ' ' + y, 'number', '0', '100', '0.01'));
+      tr.appendChild(makeInput(i, 'kg', row.kg, 'Chilogrammi per abitante, ' + row.month + ' ' + y, 'number', '0', '2000', '1'));
+      tr.appendChild(makeInput(i, 'missed', row.missed, 'Ritiri saltati, ' + row.month + ' ' + y, 'number', '0', '9999', '1'));
+      tr.appendChild(makeInput(i, 'reports', row.reports, 'Segnalazioni, ' + row.month + ' ' + y, 'number', '0', '9999', '1'));
+      tr.appendChild(makeInput(i, 'note', row.note, 'Note, ' + row.month + ' ' + y, 'text'));
+
+      tbody.appendChild(tr);
+    });
+    $('table-caption').textContent = 'Tabella mensile · Monthly table — ' + currentYear;
+  }
+
+  function makeInput(i, field, value, label, type, min, max, step) {
+    var td = document.createElement('td');
+    var input = document.createElement('input');
+    input.type = type;
+    input.value = value === null || typeof value === 'undefined' ? '' : value;
+    input.setAttribute('aria-label', label);
+    input.setAttribute('data-row', String(i));
+    input.setAttribute('data-field', field);
+    if (type === 'number') {
+      input.min = min;
+      input.max = max;
+      input.step = step;
+      input.inputMode = (field === 'missed' || field === 'reports') ? 'numeric' : 'decimal';
+    }
+    input.addEventListener('input', function () {
+      rows[i][field] = input.value;
+      updateSummary();
+      scheduleSave();
+    });
+    td.appendChild(input);
+    return td;
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  function updateSummary() {
+    var sum = summarize(rows);
+    var warnParts = [];
+
+    var inputs = tbody.querySelectorAll('input');
+    for (var j = 0; j < inputs.length; j++) {
+      var el = inputs[j];
+      var field = el.getAttribute('data-field');
+      if (field === 'note') { continue; }
+      var rowIndex = Number(el.getAttribute('data-row'));
+      var err = fieldError(field, rows[rowIndex][field]);
+      markInvalid(el, !!err, err);
+    }
+    for (var e = 0; e < sum.errors.length; e++) {
+      warnParts.push(MONTHS[sum.errors[e].row] + ' — ' + sum.errors[e].message);
+    }
+
+    var costErr = fieldError('cost', costValue);
+    markInvalid($('cost'), !!costErr, costErr);
+    if (costErr) { warnParts.push(costErr); }
+    warnEl.textContent = warnParts.length ? ('Valori non validi, esclusi dai calcoli: ' + warnParts.join('; ') + '.') : '';
+
+    $('foot-share').textContent = sum.avgShare === null ? '—' : fmt2(sum.avgShare) + '%';
+    $('foot-kg').textContent = sum.avgKg === null ? '—' : fmtInt(sum.avgKg) + ' kg';
+    $('foot-missed').textContent = sum.missed === null ? '—' : fmtInt(sum.missed);
+    $('foot-reports').textContent = sum.reports === null ? '—' : fmtInt(sum.reports);
+
+    var costNum = num(costValue);
+    if (costNum !== null && !costErr) {
+      $('v-cost').textContent = fmtMoney(costNum) + ' €';
+      $('cost-note').textContent = '€ per abitante per anno · ' + currentYear + ' · dato inserito dall\'utente';
+    } else {
+      $('v-cost').textContent = 'non pubblicato';
+      $('cost-note').textContent = '€ per abitante per anno · dato del Comune non ancora pubblicato';
+    }
+
+    var last = sum.last;
+    var lastEl = $('last');
+    var t65;
+    var t75;
+    if (!last) {
+      t65 = Kit.pointsToGo(BASELINE_SHARE, TARGET_65);
+      t75 = Kit.pointsToGo(BASELINE_SHARE, TARGET_75);
+      lastEl.textContent = 'Nessun mese inserito per il ' + currentYear + '. Riferimento regionale 2025: ' + fmt2(BASELINE_SHARE) + '% e 571 kg per abitante.';
+    } else {
+      t65 = Kit.pointsToGo(last.share, TARGET_65);
+      t75 = Kit.pointsToGo(last.share, TARGET_75);
+      var txt = 'Ultimo dato inserito (' + currentYear + '): ' + last.month + ' — ' + fmt2(last.share) + '%. ';
+      if (t65 > 0) {
+        txt += 'Mancano ' + fmt2(t65) + ' punti al 65% (mese ' + TARGET_MONTH_65 + ') e ' + fmt2(t75) + ' punti al 75% (mese ' + TARGET_MONTH_75 + ').';
+      } else if (t75 > 0) {
+        txt += 'Obiettivo del 65% (mese ' + TARGET_MONTH_65 + ') raggiunto; mancano ' + fmt2(t75) + ' punti al 75% (mese ' + TARGET_MONTH_75 + ').';
+      } else {
+        txt += 'Obiettivi del 65% (mese ' + TARGET_MONTH_65 + ') e del 75% (mese ' + TARGET_MONTH_75 + ') raggiunti.';
+      }
+      lastEl.textContent = txt;
+    }
+
+    var cur = last ? last.share : BASELINE_SHARE;
+    var curLabel = last ? (last.month + ' ' + currentYear) : 'riferimento 2025';
+    var pct = Math.max(0, Math.min(100, cur));
+    $('bar-fill').style.width = pct + '%';
+    $('bar').setAttribute('aria-valuenow', String(cur));
+    $('bar').setAttribute('aria-valuetext', fmt2(cur) + '% (' + curLabel + ')');
+    var barText = 'Differenziata: ' + fmt2(cur) + '% (' + curLabel + '). Distanza dall\'obiettivo del 65% (mese ' + TARGET_MONTH_65 + '): ' +
+      fmt2(t65) + ' punti. Dal 75% (mese ' + TARGET_MONTH_75 + '): ' + fmt2(t75) + ' punti.';
+    if (!last) { barText += ' Dati: 2025 [S12].'; }
+    $('bar-text').textContent = barText;
+  }
+
+  function initStatic() {
+    $('v-share').textContent = fmt2(BASELINE_SHARE) + '%';
+    $('v-mixed').textContent = fmtInt(BASELINE_MIXED_KG) + ' kg';
+    $('v-money').textContent = fmtInt(Kit.savingWithPayt()) + ' €';
+  }
+
+  function downloadCsv() {
+    if (dirty) { flushSave(false); }
+    var blob = new Blob([Kit.csvForYear(currentYear, rows, costValue)], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = 'casapesenna-rifiuti-' + currentYear + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    setStatus('CSV scaricato / CSV downloaded');
+  }
+
+  $('btn-print').addEventListener('click', function () {
+    if (dirty) { flushSave(false); }
+    window.print();
+  });
+
+  $('btn-csv').addEventListener('click', downloadCsv);
+
+  $('btn-clear').addEventListener('click', function () {
+    var ok = window.confirm('Cancellare tutti i dati dell\'anno ' + currentYear + ' in questo browser? / Clear all data for ' + currentYear + ' in this browser?');
+    if (!ok) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    rows = defaultRows();
+    costValue = '';
+    dirty = false;
+    lsRemove(yearKey(currentYear));
+    if (currentYear === 2026) { lsRemove(LEGACY_KEY); }
+    $('cost').value = '';
+    buildTable();
+    updateSummary();
+    setStatus('Dati ' + currentYear + ' cancellati / Data cleared');
+  });
+
+  $('year').addEventListener('change', function () {
+    var y = validYear($('year').value);
+    if (y === null) {
+      $('year').value = String(currentYear);
+      setStatus('Anno non valido / Invalid year');
+      return;
+    }
+    if (y === currentYear) { return; }
+    flushSave(true);
+    currentYear = y;
+    loadYear(currentYear);
+    lsSet(STORAGE_YEAR_KEY, String(currentYear));
+    $('year').value = String(currentYear);
+    $('cost').value = costValue;
+    buildTable();
+    updateSummary();
+    setStatus('Anno ' + currentYear + ' caricato / Year loaded');
+  });
+
+  $('cost').addEventListener('input', function () {
+    costValue = $('cost').value;
+    updateSummary();
+    scheduleSave();
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  var nowYear = new Date().getFullYear();
+  var remembered = validYear(lsGet(STORAGE_YEAR_KEY));
+  currentYear = remembered !== null ? remembered : (nowYear >= MIN_YEAR && nowYear <= MAX_YEAR ? nowYear : 2026);
+  loadYear(currentYear);
+  $('year').value = String(currentYear);
+  $('cost').value = costValue;
+
+  initStatic();
+  buildTable();
+  updateSummary();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

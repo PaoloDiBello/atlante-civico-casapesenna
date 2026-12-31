@@ -1,0 +1,187 @@
+{
+  "schema": "domande-v1",
+  "generato_da": "agente/costruisci-dati.mjs",
+  "nota": "Domande aperte da where-the-gaps-are.md (tabella) con i codici fonte citati e le schede di richiesta collegate da kit-comune-aperto/richieste/README.md.",
+  "totale": 16,
+  "domande": [
+    {
+      "numero": 1,
+      "gap": "Official town budget (preventivo, consuntivo), debt, \"debiti fuori bilancio\"",
+      "perche": "The transparency portal is active and publishes acts, but budget files are not in a readable, open-data form. The only amounts found are third-party re-elaborations (S84)",
+      "chi": "Town hall (Ragioneria)",
+      "come_chiudere": "Open and photograph the budget documents on the portal (S86); request them in writing",
+      "fonti": [
+        "S84",
+        "S86"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 2,
+      "gap": "Tax collection rate (riscossione), TARI collection",
+      "perche": "Not published town by town",
+      "chi": "Town hall",
+      "come_chiudere": "Ask the treasurer; check the rendiconto and the annual collection report",
+      "fonti": [],
+      "schede_richiesta": [
+        "02-rifiuti-contratto-e-gara.md"
+      ]
+    },
+    {
+      "numero": 3,
+      "gap": "Staff plan (dotazione organica), filled and empty posts, top jobs",
+      "perche": "Town website gives only 25 staff contacts (S85)",
+      "chi": "Town hall (Personale)",
+      "come_chiudere": "Request the staff plan, the \"Piano dei fabbisogni\" and the secretary's contract",
+      "fonti": [
+        "S85"
+      ],
+      "schede_richiesta": [
+        "07-personale.md"
+      ]
+    },
+    {
+      "numero": 4,
+      "gap": "Any commissioner, dissesto or council crisis",
+      "perche": "No public record found in 2025–2026; probably none",
+      "chi": "Town hall, Prefecture",
+      "come_chiudere": "Check the Prefecture and the town's acts for 2025–2026",
+      "fonti": [],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 5,
+      "gap": "Regional, FSC, POR, POC money and unspent money",
+      "perche": "Only the town's own project list was found (PNRR and works; S83). Regional project lists are not filtered by town",
+      "chi": "Region of Campania",
+      "come_chiudere": "Ask the Region; check local notices; compare with the town's list",
+      "fonti": [
+        "S83"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 6,
+      "gap": "Building amnesty requests, building orders, demolition orders in the town",
+      "perche": "Only province totals are published (S78). One 2026 press item was not checked",
+      "chi": "Town hall (Urbanistica)",
+      "come_chiudere": "Request the numbers from the office",
+      "fonti": [
+        "S78"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 7,
+      "gap": "The 20 confiscated properties not in the Agrorinasce list (31 in 2023, 11 listed)",
+      "perche": "The public Agrorinasce list covers only assets it manages (S87, S91)",
+      "chi": "ANBSC, town hall, Agrorinasce",
+      "come_chiudere": "Check the ANBSC public database property by property",
+      "fonti": [
+        "S87",
+        "S91"
+      ],
+      "schede_richiesta": [
+        "05-beni-confiscati.md"
+      ]
+    },
+    {
+      "numero": 8,
+      "gap": "Whether jobs from confiscated assets went to residents",
+      "perche": "The 2022 evaluation counts jobs (ULA), not where workers live; no newer evaluation found",
+      "chi": "Agrorinasce, managing co-operatives",
+      "come_chiudere": "Ask Agrorinasce; ask the co-operatives; the 2025 sustainability report",
+      "fonti": [],
+      "schede_richiesta": [
+        "05-beni-confiscati.md"
+      ]
+    },
+    {
+      "numero": 9,
+      "gap": "Town-level deaths and cancer after 2011",
+      "perche": "The 2015 table stops at 2011 (S93); newer ISS reports say town analyses exist, but the Casapesenna table was not found",
+      "chi": "ISS, ASL Caserta, Registro Tumori di Caserta",
+      "come_chiudere": "Find the newest ISS annex; ask ASL Caserta and the cancer registry",
+      "fonti": [
+        "S93"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 10,
+      "gap": "Town-level air quality and local fires",
+      "perche": "No town air station data found; fire reports are at province level (S46)",
+      "chi": "ARPAC, Carabinieri forestali, Region",
+      "come_chiudere": "Request town data; check the regional monitoring network",
+      "fonti": [
+        "S46"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 11,
+      "gap": "Groundwater contamination and the ex-FS Albanova site: causes, owner, clean-up status",
+      "perche": "Commissioner report says documents were requested from Region and ARPAC (Feb 2026, S95); ASL checks not published; the town has said nothing public",
+      "chi": "Commissioner, Region, ARPAC, ASL Caserta",
+      "come_chiudere": "Follow the commissioner's reports; ask ASL for the check results",
+      "fonti": [
+        "S95"
+      ],
+      "schede_richiesta": [
+        "03-acqua-e-pozzi.md"
+      ]
+    },
+    {
+      "numero": 12,
+      "gap": "Firms by town, trend over 5–10 years, biggest employers",
+      "perche": "Chamber data are province-level (S109); town figures come from a private site (S108)",
+      "chi": "Camera di Commercio di Caserta (Registro Imprese)",
+      "come_chiudere": "Request an aggregate town extract at the Chamber",
+      "fonti": [
+        "S109",
+        "S108"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 13,
+      "gap": "Commuters to Aversa and Naples; Albanova station passenger numbers",
+      "perche": "Not published by Trenitalia/RFI or EAV",
+      "chi": "Trenitalia, RFI, Region (transport)",
+      "come_chiudere": "Ask the transport offices; a small survey at the station",
+      "fonti": [],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 14,
+      "gap": "Early school leaving; youth projects (Servizio civile, \"Giovani in Comune\"); online life of young people",
+      "perche": "School and district do not publish it; associations' projects are not listed in one place",
+      "chi": "School, town hall, parishes",
+      "come_chiudere": "Ask the school head and the youth office; interview young people",
+      "fonti": [],
+      "schede_richiesta": [
+        "06-scuola.md"
+      ]
+    },
+    {
+      "numero": 15,
+      "gap": "The €30,000 fire-control sum of 2013 per town",
+      "perche": "Only a press and blog list found (S102)",
+      "chi": "Region (Burc decrees)",
+      "come_chiudere": "Check the 2013–2014 Burc decrees",
+      "fonti": [
+        "S102"
+      ],
+      "schede_richiesta": []
+    },
+    {
+      "numero": 16,
+      "gap": "\"Fabbrica delle idee\", \"Aversa–Acerra\" area, \"Casapesenna–Aversa\" transport promises",
+      "perche": "No public record found; they may exist only in local archives or old press",
+      "chi": "Local archives, town hall",
+      "come_chiudere": "Search old local press and council acts",
+      "fonti": [],
+      "schede_richiesta": []
+    }
+  ]
+}

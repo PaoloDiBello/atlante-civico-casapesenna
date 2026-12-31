@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: copertura ASL dello screening mammella e colon-retto, attività del gruppo e traguardi. Solo conteggi aggregati, nessun dato personale o sanitario.">
+<title>Casapesenna — Screening / Cancer screening</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7;
+    --warn:#7a2a12; --red-soft:#fbe6e0; --amber:#7a5200; --amber-soft:#fdf1d6;
+    --grey-soft:#ece9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:18px 14px 50px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:10px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:28px 0 8px; color:var(--accent); border-top:1px solid var(--line); padding-top:14px}
+  h3{font-size:1rem; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px}
+  .btn{
+    display:inline-block; font:inherit; font-size:.88rem; font-weight:600; line-height:1.2;
+    padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card);
+    color:var(--ink); cursor:pointer; text-decoration:none; min-height:40px;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.danger{color:var(--warn); border-color:var(--warn)}
+  nav.toc{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; font-size:.9rem}
+  nav.toc a{color:var(--accent)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .card .k{font-size:.74rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); line-height:1.25}
+  .card .v{font-size:1.4rem; font-weight:700; margin-top:2px; color:var(--ink); overflow-wrap:anywhere}
+  .card .v.small{font-size:1.02rem}
+  .card .s{font-size:.8rem; color:var(--muted); margin-top:2px}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .card.ok{border-color:var(--accent)}
+  .card.ok .v{color:var(--accent)}
+  .card.alert{border-color:var(--warn); background:var(--red-soft)}
+  .card.alert .v{color:var(--warn)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.88rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .note{font-size:.9rem; color:var(--muted)}
+  .controls{display:flex; flex-wrap:wrap; gap:12px 18px; align-items:flex-end; margin:10px 0}
+  .field{display:flex; flex-direction:column; gap:4px; min-width:140px}
+  .field label{font-size:.85rem; color:var(--muted)}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0}
+  table{border-collapse:collapse; width:100%; font-size:.88rem}
+  caption{text-align:left; font-size:.84rem; color:var(--muted); padding:8px 10px}
+  th,td{border-bottom:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:middle}
+  thead th{background:var(--accent-soft); font-size:.76rem; line-height:1.2; color:var(--ink)}
+  tfoot th,tfoot td{font-weight:700; background:var(--grey-soft); border-bottom:0}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  tbody th,tfoot th{font-weight:600; white-space:nowrap}
+  td.num,th.num{text-align:right}
+  td.month,th.month,th.year{white-space:nowrap}
+  input,select{
+    font:inherit; font-size:.88rem; line-height:1.25; padding:5px 6px; border:1px solid var(--line);
+    border-radius:5px; background:#fff; color:var(--ink); width:100%; min-width:0; min-height:38px;
+  }
+  td input[type="number"]{text-align:right; min-width:76px}
+  td input[type="text"]{min-width:190px}
+  td input[type="date"]{min-width:136px}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn); background:var(--red-soft)}
+  input:focus,select:focus,button:focus,a:focus{outline:3px solid #1a4fd6; outline-offset:2px}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; margin:10px 0}
+  .gate{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+  .verdict{border-left:4px solid var(--line); padding:7px 10px; background:var(--grey-soft); border-radius:0 6px 6px 0; margin:8px 0 6px; font-size:.94rem; font-weight:600}
+  .verdict.ok{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .verdict.warn{border-color:var(--amber); background:var(--amber-soft); color:var(--amber)}
+  .verdict.bad{border-color:var(--warn); background:var(--red-soft); color:var(--warn)}
+  .sources li{margin:6px 0}
+  .sources code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:14px 10px 40px}
+    h1{font-size:1.3rem}
+  }
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10pt}
+    .wrap{max-width:none; padding:0}
+    .no-print, nav.toc, .toolbar{display:none !important}
+    h1{font-size:1.25rem}
+    h2{font-size:1.02rem; margin:11px 0 4px; padding-top:7px}
+    h3{font-size:.95rem}
+    .cards{gap:6px; margin:7px 0}
+    .card{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.08rem}
+    .card .v.small{font-size:.95rem}
+    .tablewrap{overflow:visible; border-color:#888; border-radius:0}
+    table{font-size:7.4pt; table-layout:auto}
+    caption{padding:4px 0; font-size:7.4pt}
+    th,td{padding:2px 3px; border-color:#888}
+    thead th{background:#eee !important; font-size:6.8pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    tfoot th,tfoot td{background:#eee !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    input,select{border:0; padding:0; min-height:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:7.4pt; width:auto; max-width:100%}
+    input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+    td input[type="number"]{min-width:0; text-align:right}
+    td input[type="text"]{min-width:0}
+    td input[type="date"]{min-width:0}
+    .gate,.verdict{break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .grid2{grid-template-columns:1fr 1fr; gap:6px}
+    .gate{padding:6px 8px; border-color:#888}
+    .verdict{padding:4px 6px; font-size:8.4pt; margin:4px 0}
+    .sources{font-size:8pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+    footer.bot{margin-top:12px; padding-top:6px; font-size:7.8pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Screening <span class="en">/ Cancer screening</span></h1>
+    <p class="sub">Mammella e colon-retto: copertura ASL, attività del gruppo, traguardi. Solo conteggi aggregati: nessun dato personale o sanitario.
+      <span class="en">Breast and bowel screening: ASL coverage, group activity, gates. Aggregate counts only: no personal or health data.</span></p>
+    <nav class="toc" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#copertura">Copertura ASL</a>
+      <a href="#attivita">Attività del gruppo</a>
+      <a href="#gate">Traguardi e gate</a>
+      <a href="#fonti">Fonti</a>
+    </nav>
+  </header>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn primary" id="btn-print">Stampa / Print</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON</label>
+    <input type="file" id="file-import" accept="application/json,.json" class="sr-only">
+    <button type="button" class="btn danger" id="btn-clear">Azzera tutti i dati</button>
+  </div>
+  <p class="warn no-print" id="warn" role="alert"></p>
+  <p class="status no-print" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="note no-print">Tutto resta in questo browser (<code>localStorage</code>): nessun server, nessun cookie, nessun tracciamento. Fai un Backup JSON prima di cambiare computer o cancellare i dati del browser. Non inserire nomi, telefoni, diagnosi o dati sanitari: il foglio accetta solo conteggi aggregati.</p>
+
+  <main>
+
+    <section aria-labelledby="h-sintesi" id="sintesi">
+      <h2 id="h-sintesi">1. Sintesi <span class="en">/ Summary</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Mammella — ultimo dato ufficiale</div>
+          <div class="v" id="v-breast">30,21%</div>
+          <div class="s" id="s-breast">ASL Caserta · 2024 · [S49]</div>
+          <div class="s" id="d-breast">sotto il 45% (mancano 14,79 punti)</div>
+        </div>
+        <div class="card hl">
+          <div class="k">Colon-retto — ultimo dato ufficiale</div>
+          <div class="v" id="v-bowel">27,93%</div>
+          <div class="s" id="s-bowel">ASL Caserta · 2024 · [S49]</div>
+          <div class="s" id="d-bowel">sotto il 45% (mancano 17,07 punti)</div>
+        </div>
+        <div class="card">
+          <div class="k">Obiettivo</div>
+          <div class="v">45–50%</div>
+          <div class="s">in 12–24 mesi · the-solution.md §3</div>
+        </div>
+        <div class="card" id="c-gate">
+          <div class="k">Stato dei gate</div>
+          <div class="v small" id="v-gate">non valutabile</div>
+          <div class="s" id="s-gate">dati 2028 e 2031 non pubblicati</div>
+        </div>
+      </div>
+      <p class="note">Baseline: ASL Caserta 2024 — mammella 30,21%, colon-retto 27,93% [S49]. Vuoto significa «non pubblicato», mai zero. I gate si valutano sul dato ufficiale dell'anno indicato (2028 per il mese 24, 2031 per il mese 60): vedi sezione 4.</p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> le tabelle modificabili e i gate non funzionano. Baseline: mammella 30,21% e colon-retto 27,93% (ASL Caserta, 2024 [S49]); obiettivo 45–50% in 12–24 mesi; gate: sotto il 35% nel 2028 → ferma o ridisegna; sotto il 50% nel 2031 → fallimento.</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="h-copertura" id="copertura">
+      <h2 id="h-copertura">2. Copertura ASL per anno <span class="en">/ ASL coverage by year</span></h2>
+      <p class="note no-print">Solo dati ufficiali ASL Caserta (o report che li riportano). L'anno 2024 è precompilato dallo studio [S49]; gli altri anni si compilano quando il dato ufficiale è pubblicato. Lascia vuoto ciò che non è pubblicato: vuoto = «non pubblicato», non zero. La data di pubblicazione è la data del report o del documento ufficiale.</p>
+      <div class="tablewrap">
+        <table id="tabella-copertura">
+          <caption>Copertura ASL Caserta · mammella e colon-retto · 2024–2031 (solo dati ufficiali)</caption>
+          <thead>
+            <tr>
+              <th scope="col">Anno <span class="en">/ Year</span></th>
+              <th scope="col" class="num">Mammella %</th>
+              <th scope="col" class="num">Colon-retto %</th>
+              <th scope="col">Data pubblicazione <span class="en">/ Published</span></th>
+              <th scope="col">Fonte / nota <span class="en">/ Source</span></th>
+            </tr>
+          </thead>
+          <tbody id="tbody-copertura"></tbody>
+        </table>
+      </div>
+      <p class="note">Valori ammessi: percentuali da 0 a 100 (anche con decimali, per esempio 30,21). Un valore non valido viene segnalato ed escluso da sintesi e gate. La copertura è dell'ASL Caserta, non del solo Comune di Casapesenna: scrivilo quando pubblichi il dato.</p>
+    </section>
+
+    <section aria-labelledby="h-attivita" id="attivita">
+      <h2 id="h-attivita">3. Attività del gruppo <span class="en">/ Group activity</span></h2>
+      <p class="note no-print">Conteggi mensili aggregati: promemoria telefonici, appuntamenti prenotati, passaggi o accompagnamenti offerti, persone accompagnate, esiti delle telefonate. Non scrivere nomi, numeri di telefono, diagnosi, referti o dati sanitari: questo foglio non li chiede e non li salva. Lascia vuoto ciò che non hai: vuoto = dato mancante, non zero.</p>
+      <div class="controls no-print">
+        <div class="field">
+          <label for="year">Anno <span class="en">/ Year</span></label>
+          <input type="number" id="year" min="2024" max="2100" step="1" inputmode="numeric" value="2026">
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table id="tabella-attivita">
+          <caption id="table-caption">Attività mensile · Monthly activity — 2026</caption>
+          <thead>
+            <tr>
+              <th scope="col">Mese <span class="en">/ Month</span></th>
+              <th scope="col" class="num">Promemoria telefonici</th>
+              <th scope="col" class="num">Appuntamenti prenotati</th>
+              <th scope="col" class="num">Passaggi/accompagnamenti offerti</th>
+              <th scope="col" class="num">Persone accompagnate</th>
+              <th scope="col" class="num">Esito: prenotata</th>
+              <th scope="col" class="num">Esito: fatta</th>
+              <th scope="col" class="num">Esito: rinviata</th>
+              <th scope="col" class="num">Esito: non risponde</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-attivita"></tbody>
+          <tfoot>
+            <tr>
+              <th scope="row">Totale / Total</th>
+              <td id="foot-calls">—</td>
+              <td id="foot-booked">—</td>
+              <td id="foot-rides">—</td>
+              <td id="foot-accompanied">—</td>
+              <td id="foot-outBooked">—</td>
+              <td id="foot-outDone">—</td>
+              <td id="foot-outPostponed">—</td>
+              <td id="foot-outNoAnswer">—</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p class="note">Valori ammessi: numeri interi da 0 a 99.999. Un valore non valido viene segnalato ed escluso dai totali. Gli esiti sono conteggi amministrativi del gruppo (per esempio dopo un promemoria), non referti e non consigli medici. Le persone accompagnate sono persone, non prestazioni: non contare due volte la stessa persona se non serve; indica solo quello che il gruppo può contare davvero.</p>
+    </section>
+
+    <section aria-labelledby="h-gate" id="gate">
+      <h2 id="h-gate">4. Traguardi e gate <span class="en">/ Targets and gates</span></h2>
+      <div class="grid2">
+        <article class="gate" id="gate-m24" aria-labelledby="gate-m24-title">
+          <h3 id="gate-m24-title">Gate mese 24 — 2028: sotto il 35% → ferma o ridisegna</h3>
+          <p class="verdict" id="gate-m24-status" role="status" aria-live="polite">Non ancora valutabile</p>
+          <p class="small" id="gate-m24-detail">Il dato ufficiale 2028 non è pubblicato. Il gate si valuta sul dato ASL Caserta dell'anno 2028.</p>
+        </article>
+        <article class="gate" id="gate-m60" aria-labelledby="gate-m60-title">
+          <h3 id="gate-m60-title">Gate mese 60 — 2031: sotto il 50% → fallimento</h3>
+          <p class="verdict" id="gate-m60-status" role="status" aria-live="polite">Non ancora valutabile</p>
+          <p class="small" id="gate-m60-detail">Il dato ufficiale 2031 non è pubblicato. Il gate si valuta sul dato ASL Caserta dell'anno 2031.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Obiettivo:</strong> 45–50% in 12–24 mesi (<code>the-solution.md</code> §3, progetto 2). <strong>Come si leggono i gate:</strong> il riferimento è dicembre 2026; il gate del mese 24 si misura sul dato ufficiale 2028 e quello del mese 60 sul dato ufficiale 2031. Sotto la soglia il gate scatta; uguale o sopra no. Se l'anno è passato e il dato ufficiale non è pubblicato, il gate resta «dato non pubblicato»: chiedilo ad ASL Caserta. Un gate scattato non si cancella con un dato di un altro anno.</p>
+    </section>
+
+    <section aria-labelledby="h-fonti" class="sources" id="fonti">
+      <h2 id="h-fonti">Fonti e limiti <span class="en">/ Sources and limits</span></h2>
+      <ul>
+        <li><strong>[S49]</strong> ISPRA, «Aspetti di salute pubblica», IX aggiornamento (31 gennaio 2026): copertura ASL Caserta 2024 — mammella 30,21%, colon-retto 27,93%. In <code>casapesenna-study.md</code>, sezione 8.</li>
+        <li><strong>Obiettivo e traguardi:</strong> <code>the-solution.md</code> §3 (progetto 2 «Il controllo che salva»: 45–50% in 12–24 mesi) e §9 (24 mesi sotto il 35% → ferma o ridisegna; 60 mesi sotto il 50% → fallimento). Riferimento del piano: dicembre 2026; anno del gate mese 24 = 2028, anno del gate mese 60 = 2031.</li>
+        <li><strong>Perché conta:</strong> <code>sistema-e-bug.md</code> B02 (screening troppo basso); <code>esperti-e-metodo.md</code> §2.6 (azione n. 3: protezione della salute). Evidenza su promemoria e appuntamenti prenotati: <code>the-solution.md</code> §3, progetto 2 [D61–D66].</li>
+        <li><strong>Contatti ASL:</strong> questa pagina non contiene numeri o indirizzi ASL. Cercali sul sito ufficiale dell'ASL Caserta prima di chiamare o scrivere; non usare numeri inventati o trovati in chat.</li>
+        <li><strong>Cosa non è:</strong> non è una pagina ufficiale dell'ASL o del Comune, non dà consigli medici, non prenota esami, non raccoglie referti o dati sanitari. Per un dubbio di salute rivolgersi al proprio medico di famiglia o all'ASL.</li>
+        <li><strong>Limite del dato:</strong> la copertura disponibile è quella dell'ASL Caserta (area vasta), non del solo Comune di Casapesenna; il dato 2024 è l'unico pubblicato nello studio. Se ASL pubblica un dato distrettuale o comunale, scrivilo nella fonte.</li>
+        <li><strong>Questa pagina:</strong> file unico, nessuna libreria, nessun server, nessun tracciamento. I dati restano in questo browser (<code>localStorage</code>) ed esportabili in CSV e JSON. Chi apre il file su un altro browser parte dai dati iniziali.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit «Screening» · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento dei dati pubblici: 26 dicembre 2026.<br>
+    <span class="en">Grassroots screening page. Public data last updated: 26 December 2026. Not an official ASL or town page.</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'casapesenna-screening-v1';
+  var VERSION = 1;
+  var START_YEAR = 2026;
+  var BASELINE_YEAR = 2024;
+  var BASELINE_BREAST = 30.21;
+  var BASELINE_BOWEL = 27.93;
+  var BASELINE_PUBLISHED = '2026-01-31';
+  var BASELINE_SOURCE = 'ISPRA, Aspetti di salute pubblica, IX agg. 31 gen 2026 [S49]';
+  var TARGET_MIN = 45;
+  var TARGET_MAX = 50;
+  var TARGET_MONTHS = '12–24';
+  var GATE24_YEAR = 2028;
+  var GATE60_YEAR = 2031;
+  var GATES = [
+    { id: 'm24', months: 24, year: GATE24_YEAR, threshold: 35, action: 'Ferma o ridisegna il progetto.' },
+    { id: 'm60', months: 60, year: GATE60_YEAR, threshold: 50, action: 'Il progetto è fallito su questo punto: dillo pubblicamente.' }
+  ];
+  var YEARS = [2024, 2025, 2026, 2027, 2028, 2029, 2030, 2031];
+  var ACTIVITY_MIN_YEAR = 2024;
+  var ACTIVITY_MAX_YEAR = 2100;
+  var TYPES = [
+    { id: 'breast', label: 'Mammella' },
+    { id: 'bowel', label: 'Colon-retto' }
+  ];
+  var MONTHS = ['Gennaio', 'Febbraio', 'Marzo', 'Aprile', 'Maggio', 'Giugno',
+    'Luglio', 'Agosto', 'Settembre', 'Ottobre', 'Novembre', 'Dicembre'];
+  var ACTIVITY_FIELDS = [
+    { id: 'calls', label: 'Promemoria telefonici' },
+    { id: 'booked', label: 'Appuntamenti prenotati' },
+    { id: 'rides', label: 'Passaggi/accompagnamenti offerti' },
+    { id: 'accompanied', label: 'Persone accompagnate' },
+    { id: 'outBooked', label: 'Esito: prenotata' },
+    { id: 'outDone', label: 'Esito: fatta' },
+    { id: 'outPostponed', label: 'Esito: rinviata' },
+    { id: 'outNoAnswer', label: 'Esito: non risponde' }
+  ];
+  var COUNT_MAX = 99999;
+
+  function str(v) {
+    return (v === null || typeof v === 'undefined') ? '' : String(v);
+  }
+
+  // Number inputs only display dot decimals: canonicalise stored numeric strings.
+  // Junk that is not a number becomes blank, exactly as a number input would show it.
+  function canonicalNumber(raw) {
+    var n = num(raw);
+    return n === null ? '' : String(n);
+  }
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function fmt2(n) {
+    return Number(n).toFixed(2).replace('.', ',');
+  }
+
+  // Accepts dot or comma decimals, strips thousands separators, rejects junk.
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function isValidDate(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return false; }
+    var y = Number(iso.slice(0, 4));
+    var m = Number(iso.slice(5, 7));
+    var d = Number(iso.slice(8, 10));
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) { return false; }
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function coverageFieldError(field, raw) {
+    if (field === 'breast' || field === 'bowel') {
+      var label = field === 'breast' ? 'Mammella %' : 'Colon-retto %';
+      if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+      var n = num(raw);
+      if (n === null) { return label + ': numero non valido'; }
+      if (n < 0 || n > 100) { return label + ': fuori intervallo (0–100)'; }
+      return null;
+    }
+    if (field === 'published') {
+      if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+      if (!isValidDate(String(raw))) { return 'Data pubblicazione: data non valida'; }
+      return null;
+    }
+    return null;
+  }
+
+  function activityFieldError(field, raw) {
+    var rule = null;
+    for (var i = 0; i < ACTIVITY_FIELDS.length; i++) {
+      if (ACTIVITY_FIELDS[i].id === field) { rule = ACTIVITY_FIELDS[i]; break; }
+    }
+    if (!rule) { return null; }
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return rule.label + ': numero non valido'; }
+    if (n < 0 || n > COUNT_MAX) { return rule.label + ': fuori intervallo (0–' + COUNT_MAX + ')'; }
+    if (Math.floor(n) !== n) { return rule.label + ': serve un numero intero'; }
+    return null;
+  }
+
+  function fieldError(kind, field, raw) {
+    if (kind === 'coverage') { return coverageFieldError(field, raw); }
+    if (kind === 'activity') { return activityFieldError(field, raw); }
+    return null;
+  }
+
+  function defaultCoverage() {
+    return YEARS.map(function (y) {
+      if (y === BASELINE_YEAR) {
+        return { year: y, breast: String(BASELINE_BREAST), bowel: String(BASELINE_BOWEL), published: BASELINE_PUBLISHED, source: BASELINE_SOURCE };
+      }
+      return { year: y, breast: '', bowel: '', published: '', source: '' };
+    });
+  }
+
+  function defaultMonths() {
+    return MONTHS.map(function (m) {
+      return { month: m, calls: '', booked: '', rides: '', accompanied: '', outBooked: '', outDone: '', outPostponed: '', outNoAnswer: '' };
+    });
+  }
+
+  function defaultState() {
+    return {
+      version: VERSION,
+      coverage: defaultCoverage(),
+      activity: {},
+      lastYear: '',
+      updatedAt: ''
+    };
+  }
+
+  function normalizeCoverage(input) {
+    if (!Array.isArray(input) || input.length === 0) { return defaultCoverage(); }
+    var byYear = {};
+    for (var i = 0; i < input.length; i++) {
+      var r = input[i];
+      if (!r || typeof r !== 'object') { continue; }
+      var y = num(r.year);
+      if (y !== null && Math.floor(y) === y && y >= 2024 && y <= 2031) {
+        byYear[String(y)] = {
+          breast: canonicalNumber(r.breast),
+          bowel: canonicalNumber(r.bowel),
+          published: str(r.published),
+          source: str(r.source)
+        };
+      }
+    }
+    return YEARS.map(function (y) {
+      var r = byYear[String(y)] || { breast: '', bowel: '', published: '', source: '' };
+      return { year: y, breast: r.breast, bowel: r.bowel, published: r.published, source: r.source };
+    });
+  }
+
+  function normalizeMonths(input) {
+    var out = defaultMonths();
+    if (!Array.isArray(input)) { return out; }
+    for (var i = 0; i < MONTHS.length && i < input.length; i++) {
+      var r = input[i];
+      if (!r || typeof r !== 'object') { continue; }
+      for (var f = 0; f < ACTIVITY_FIELDS.length; f++) {
+        var id = ACTIVITY_FIELDS[f].id;
+        out[i][id] = canonicalNumber(r[id]);
+      }
+    }
+    return out;
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return s; }
+    if (Array.isArray(raw.coverage)) { s.coverage = normalizeCoverage(raw.coverage); }
+    if (raw.activity && typeof raw.activity === 'object' && !Array.isArray(raw.activity)) {
+      Object.keys(raw.activity).forEach(function (k) {
+        var y = num(k);
+        if (y !== null && Math.floor(y) === y && y >= ACTIVITY_MIN_YEAR && y <= ACTIVITY_MAX_YEAR && Array.isArray(raw.activity[k])) {
+          s.activity[String(y)] = normalizeMonths(raw.activity[k]);
+        }
+      });
+    }
+    var ly = num(raw.lastYear);
+    if (ly !== null && Math.floor(ly) === ly && ly >= ACTIVITY_MIN_YEAR && ly <= ACTIVITY_MAX_YEAR) { s.lastYear = ly; }
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  function isValidBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return false; }
+    if (raw.version !== VERSION) { return false; }
+    if (!Array.isArray(raw.coverage)) { return false; }
+    if (!raw.activity || typeof raw.activity !== 'object' || Array.isArray(raw.activity)) { return false; }
+    return true;
+  }
+
+  function rowForYear(coverage, year) {
+    var list = Array.isArray(coverage) ? coverage : [];
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r && Number(r.year) === year) { return r; }
+    }
+    return null;
+  }
+
+  function coverageValueAt(coverage, year, type) {
+    var row = rowForYear(coverage, year);
+    if (!row) { return null; }
+    if (coverageFieldError(type, row[type])) { return null; }
+    return num(row[type]);
+  }
+
+  function coverageSummary(coverage) {
+    var latest = { breast: null, bowel: null };
+    var errors = [];
+    var list = Array.isArray(coverage) ? coverage : [];
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i];
+      if (!row || typeof row !== 'object') { continue; }
+      var y = num(row.year);
+      if (y === null || Math.floor(y) !== y || y < 2024 || y > 2031) { continue; }
+      var fields = ['breast', 'bowel', 'published'];
+      for (var f = 0; f < fields.length; f++) {
+        var field = fields[f];
+        var err = coverageFieldError(field, row[field]);
+        if (err) { errors.push({ year: y, field: field, message: err }); }
+      }
+      TYPES.forEach(function (t) {
+        if (!coverageFieldError(t.id, row[t.id])) {
+          var n = num(row[t.id]);
+          if (n !== null) {
+            if (!latest[t.id] || y >= latest[t.id].year) { latest[t.id] = { value: n, year: y }; }
+          }
+        }
+      });
+    }
+    return { latest: latest, errors: errors };
+  }
+
+  function targetState(value) {
+    if (value === null || typeof value === 'undefined' || !isFinite(value)) { return { status: 'missing' }; }
+    if (value < TARGET_MIN) { return { status: 'below', gap: Math.round((TARGET_MIN - value) * 100) / 100 }; }
+    if (value > TARGET_MAX) { return { status: 'above' }; }
+    return { status: 'met' };
+  }
+
+  function activitySummary(months) {
+    var list = Array.isArray(months) ? months : [];
+    var totals = {};
+    var counts = {};
+    var errors = [];
+    ACTIVITY_FIELDS.forEach(function (f) { totals[f.id] = null; counts[f.id] = 0; });
+    for (var i = 0; i < MONTHS.length; i++) {
+      var row = list[i] || {};
+      for (var f = 0; f < ACTIVITY_FIELDS.length; f++) {
+        var id = ACTIVITY_FIELDS[f].id;
+        var err = activityFieldError(id, row[id]);
+        if (err) { errors.push({ row: i, field: id, message: err }); continue; }
+        var n = num(row[id]);
+        if (n !== null) {
+          if (totals[id] === null) { totals[id] = 0; }
+          totals[id] += n;
+          counts[id] += 1;
+        }
+      }
+    }
+    return { totals: totals, counts: counts, errors: errors };
+  }
+
+  function gateState(coverage, today) {
+    var todayYear = null;
+    if (typeof today === 'string' && /^\d{4}/.test(today)) {
+      todayYear = Number(today.slice(0, 4));
+    } else {
+      todayYear = new Date().getFullYear();
+    }
+    var out = {};
+    GATES.forEach(function (g) {
+      var vals = {
+        breast: coverageValueAt(coverage, g.year, 'breast'),
+        bowel: coverageValueAt(coverage, g.year, 'bowel')
+      };
+      var missing = [];
+      var below = [];
+      TYPES.forEach(function (t) {
+        if (vals[t.id] === null) { missing.push(t.id); }
+        else if (vals[t.id] < g.threshold) { below.push(t.id); }
+      });
+      var status;
+      if (missing.length === TYPES.length) {
+        status = todayYear > g.year ? 'overdue' : 'pending';
+      } else if (below.length > 0) {
+        status = 'triggered';
+      } else if (missing.length > 0) {
+        status = 'incomplete';
+      } else {
+        status = 'passed';
+      }
+      out[g.id] = {
+        id: g.id,
+        months: g.months,
+        year: g.year,
+        threshold: g.threshold,
+        action: g.action,
+        status: status,
+        values: vals,
+        missing: missing,
+        below: below
+      };
+    });
+    return out;
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) {
+    return arr.map(csvCell).join(',');
+  }
+
+  function csvAll(state, today) {
+    state = state || defaultState();
+    today = today || todayISO();
+    var lines = [];
+    lines.push(csvRow(['Casapesenna — Screening (export)']));
+    lines.push(csvRow(['Generato il', today]));
+    lines.push('');
+
+    lines.push(csvRow(['COPERTURA ASL (dati ufficiali; vuoto = non pubblicato)']));
+    lines.push(csvRow(['Anno', 'Mammella %', 'Colon-retto %', 'Data pubblicazione', 'Fonte / nota']));
+    normalizeCoverage(state.coverage).forEach(function (r) {
+      lines.push(csvRow([r.year, r.breast, r.bowel, r.published, r.source]));
+    });
+    lines.push('');
+
+    var activity = (state.activity && typeof state.activity === 'object') ? state.activity : {};
+    var years = Object.keys(activity).map(function (k) { return Number(k); })
+      .filter(function (y) { return isFinite(y) && Math.floor(y) === y && y >= ACTIVITY_MIN_YEAR && y <= ACTIVITY_MAX_YEAR; })
+      .sort(function (a, b) { return a - b; });
+    lines.push(csvRow(['ATTIVITÀ DEL GRUPPO (conteggi aggregati)']));
+    if (!years.length) {
+      lines.push(csvRow(['Nessun mese inserito']));
+    } else {
+      years.forEach(function (y) {
+        lines.push('');
+        lines.push(csvRow(['Anno', y]));
+        lines.push(csvRow(['Mese'].concat(ACTIVITY_FIELDS.map(function (f) { return f.label; }))));
+        var months = normalizeMonths(activity[String(y)]);
+        for (var i = 0; i < MONTHS.length; i++) {
+          lines.push(csvRow([MONTHS[i]].concat(ACTIVITY_FIELDS.map(function (f) { return months[i][f.id]; }))));
+        }
+        var sum = activitySummary(months);
+        lines.push(csvRow(['Totale'].concat(ACTIVITY_FIELDS.map(function (f) {
+          return sum.totals[f.id] === null ? '' : sum.totals[f.id];
+        }))));
+      });
+    }
+    lines.push('');
+
+    lines.push(csvRow(['GATE (dati ufficiali ASL; riferimento dicembre 2026)']));
+    lines.push(csvRow(['Gate', 'Anno', 'Soglia %', 'Mammella %', 'Colon-retto %', 'Stato']));
+    var gs = gateState(state.coverage, today);
+    GATES.forEach(function (g) {
+      var s = gs[g.id];
+      lines.push(csvRow([
+        g.id === 'm24' ? 'Mese 24' : 'Mese 60',
+        g.year,
+        g.threshold,
+        s.values.breast === null ? '' : s.values.breast,
+        s.values.bowel === null ? '' : s.values.bowel,
+        s.status
+      ]));
+    });
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    START_YEAR: START_YEAR,
+    BASELINE_YEAR: BASELINE_YEAR,
+    BASELINE_BREAST: BASELINE_BREAST,
+    BASELINE_BOWEL: BASELINE_BOWEL,
+    BASELINE_PUBLISHED: BASELINE_PUBLISHED,
+    BASELINE_SOURCE: BASELINE_SOURCE,
+    TARGET_MIN: TARGET_MIN,
+    TARGET_MAX: TARGET_MAX,
+    TARGET_MONTHS: TARGET_MONTHS,
+    GATES: GATES,
+    YEARS: YEARS,
+    ACTIVITY_MIN_YEAR: ACTIVITY_MIN_YEAR,
+    ACTIVITY_MAX_YEAR: ACTIVITY_MAX_YEAR,
+    TYPES: TYPES,
+    MONTHS: MONTHS,
+    ACTIVITY_FIELDS: ACTIVITY_FIELDS,
+    COUNT_MAX: COUNT_MAX,
+    num: num,
+    fmtInt: fmtInt,
+    fmt2: fmt2,
+    todayISO: todayISO,
+    isValidDate: isValidDate,
+    coverageFieldError: coverageFieldError,
+    activityFieldError: activityFieldError,
+    fieldError: fieldError,
+    defaultCoverage: defaultCoverage,
+    defaultMonths: defaultMonths,
+    defaultState: defaultState,
+    normalizeCoverage: normalizeCoverage,
+    normalizeMonths: normalizeMonths,
+    normalizeState: normalizeState,
+    canonicalNumber: canonicalNumber,
+    isValidBackup: isValidBackup,
+    coverageValueAt: coverageValueAt,
+    coverageSummary: coverageSummary,
+    targetState: targetState,
+    activitySummary: activitySummary,
+    gateState: gateState,
+    csvCell: csvCell,
+    csvAll: csvAll
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaScreening = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var currentYear = resolveYear(state.lastYear);
+  if (!state.activity[String(currentYear)]) { state.activity[String(currentYear)] = defaultMonths(); }
+  var saveTimer = null;
+  var dirty = false;
+
+  function esc(s) {
+    return String(s === null || typeof s === 'undefined' ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function loadState() {
+    try {
+      var raw = lsGet(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function resolveYear(v) {
+    var y = num(v);
+    if (y !== null && Math.floor(y) === y && y >= ACTIVITY_MIN_YEAR && y <= ACTIVITY_MAX_YEAR) { return y; }
+    var now = new Date().getFullYear();
+    return (now >= ACTIVITY_MIN_YEAR && now <= ACTIVITY_MAX_YEAR) ? now : 2026;
+  }
+
+  function validYear(raw) {
+    var y = num(raw);
+    return (y !== null && Math.floor(y) === y && y >= ACTIVITY_MIN_YEAR && y <= ACTIVITY_MAX_YEAR) ? y : null;
+  }
+
+  function setStatus(text) {
+    $('status').textContent = text;
+  }
+
+  function saveNow() {
+    state.updatedAt = new Date().toISOString();
+    state.lastYear = currentYear;
+    var ok = lsSet(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      dirty = false;
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } else {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; if (dirty) { saveNow(); } }, 250);
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return; }
+    if (silent) {
+      state.updatedAt = new Date().toISOString();
+      state.lastYear = currentYear;
+      if (lsSet(STORAGE_KEY, JSON.stringify(state))) { dirty = false; }
+    } else {
+      saveNow();
+    }
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  function makeCoverageInput(i, field, value, year, type, min, max, step, label, placeholder) {
+    var td = document.createElement('td');
+    if (field === 'breast' || field === 'bowel') { td.className = 'num'; }
+    if (field === 'source') { td.className = 'src'; }
+    var input = document.createElement('input');
+    input.type = type;
+    input.value = value === null || typeof value === 'undefined' ? '' : value;
+    input.setAttribute('aria-label', label);
+    input.setAttribute('data-cov', String(i));
+    input.setAttribute('data-field', field);
+    input.setAttribute('data-year', String(year));
+    if (type === 'number') {
+      input.min = min;
+      input.max = max;
+      input.step = step;
+      input.inputMode = 'decimal';
+    }
+    if (placeholder) { input.placeholder = placeholder; }
+    input.addEventListener('input', function () {
+      state.coverage[i][field] = input.value;
+      updateAll();
+      scheduleSave();
+    });
+    input.addEventListener('change', function () {
+      state.coverage[i][field] = input.value;
+      updateAll();
+      scheduleSave();
+    });
+    td.appendChild(input);
+    return td;
+  }
+
+  function buildCoverage() {
+    var tbody = $('tbody-copertura');
+    tbody.innerHTML = '';
+    state.coverage.forEach(function (row, i) {
+      var y = row.year;
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'year';
+      th.textContent = String(y);
+      tr.appendChild(th);
+      tr.appendChild(makeCoverageInput(i, 'breast', row.breast, y, 'number', '0', '100', '0.01', 'Mammella percentuale, copertura ' + y, 'non pubblicato'));
+      tr.appendChild(makeCoverageInput(i, 'bowel', row.bowel, y, 'number', '0', '100', '0.01', 'Colon-retto percentuale, copertura ' + y, 'non pubblicato'));
+      tr.appendChild(makeCoverageInput(i, 'published', row.published, y, 'date', '', '', '', 'Data pubblicazione, copertura ' + y, ''));
+      tr.appendChild(makeCoverageInput(i, 'source', row.source, y, 'text', '', '', '', 'Fonte o nota, copertura ' + y, 'fonte ufficiale / nota'));
+      tbody.appendChild(tr);
+    });
+  }
+
+  function buildActivity() {
+    var tbody = $('tbody-attivita');
+    tbody.innerHTML = '';
+    var months = state.activity[String(currentYear)];
+    months.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'month';
+      th.textContent = MONTHS[i];
+      tr.appendChild(th);
+      ACTIVITY_FIELDS.forEach(function (f) {
+        var td = document.createElement('td');
+        td.className = 'num';
+        var input = document.createElement('input');
+        input.type = 'number';
+        input.min = '0';
+        input.max = String(COUNT_MAX);
+        input.step = '1';
+        input.inputMode = 'numeric';
+        input.value = row[f.id] === null || typeof row[f.id] === 'undefined' ? '' : row[f.id];
+        input.setAttribute('aria-label', f.label + ', ' + MONTHS[i] + ' ' + currentYear);
+        input.setAttribute('data-act', String(i));
+        input.setAttribute('data-field', f.id);
+        input.addEventListener('input', function () {
+          months[i][f.id] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        input.addEventListener('change', function () {
+          months[i][f.id] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    $('table-caption').textContent = 'Attività mensile · Monthly activity — ' + currentYear;
+  }
+
+  function gateTypeText(s, t) {
+    var v = s.values[t.id];
+    if (v === null) { return t.label + ': dato mancante'; }
+    return t.label + ' ' + fmt2(v) + '% (' + s.year + ')';
+  }
+
+  function renderGates(gates) {
+    GATES.forEach(function (g) {
+      var s = gates[g.id];
+      var statusEl = $('gate-' + g.id + '-status');
+      var detailEl = $('gate-' + g.id + '-detail');
+      var label, cls, detail;
+      if (s.status === 'pending') {
+        label = 'Non ancora valutabile';
+        cls = 'verdict';
+        detail = 'Il dato ufficiale ' + g.year + ' non è pubblicato. Il gate si valuta sul dato ASL Caserta dell\'anno ' + g.year + '.';
+      } else if (s.status === 'overdue') {
+        label = 'Dato ufficiale non pubblicato';
+        cls = 'verdict bad';
+        detail = 'Il gate del mese ' + g.months + ' (' + g.year + ') è scaduto e il dato ufficiale non è pubblicato: chiedilo ad ASL Caserta.';
+      } else if (s.status === 'triggered') {
+        label = 'Gate scattato';
+        cls = 'verdict bad';
+        detail = 'Sotto il ' + g.threshold + '%: ' + TYPES.map(function (t) { return gateTypeText(s, t); }).join('; ') + '. ' + g.action;
+      } else if (s.status === 'passed') {
+        label = 'Gate superato';
+        cls = 'verdict ok';
+        detail = TYPES.map(function (t) { return gateTypeText(s, t); }).join(', ') + ': tutti ≥ ' + g.threshold + '%. Il gate non scatta.';
+      } else {
+        label = 'Non valutabile (dato incompleto)';
+        cls = 'verdict warn';
+        detail = 'Dato incompleto per il ' + g.year + ': ' + TYPES.map(function (t) { return gateTypeText(s, t); }).join('; ') + '. Il gate non è valutabile finché manca un tipo.';
+        if (s.year < new Date().getFullYear()) { detail += ' Il dato mancante è in ritardo: chiedilo ad ASL Caserta.'; }
+      }
+      statusEl.textContent = label;
+      statusEl.className = cls;
+      detailEl.textContent = detail;
+    });
+  }
+
+  function renderGateCard(gates) {
+    var m24 = gates.m24;
+    var m60 = gates.m60;
+    var card = $('c-gate');
+    var v = $('v-gate');
+    var s = $('s-gate');
+    var anyOverdue = m24.status === 'overdue' || m60.status === 'overdue';
+    var anyIncomplete = m24.status === 'incomplete' || m60.status === 'incomplete';
+    if (m60.status === 'triggered') {
+      card.className = 'card alert';
+      v.textContent = 'gate mese 60 fallito';
+      s.textContent = 'sotto il 50% nel 2031 · the-solution.md §9';
+    } else if (m24.status === 'triggered') {
+      card.className = 'card alert';
+      v.textContent = 'gate mese 24 scattato';
+      s.textContent = 'sotto il 35% nel 2028 · ferma o ridisegna';
+    } else if (anyOverdue) {
+      card.className = 'card alert';
+      v.textContent = 'dato ufficiale mancante';
+      s.textContent = 'gate scaduto senza dato pubblicato';
+    } else if (anyIncomplete) {
+      card.className = 'card';
+      v.textContent = 'dato incompleto';
+      s.textContent = 'manca mammella o colon-retto nell\'anno del gate';
+    } else if (m24.status === 'passed' && m60.status === 'passed') {
+      card.className = 'card ok';
+      v.textContent = 'entrambi i gate superati';
+      s.textContent = 'dati 2028 e 2031 uguali o sopra soglia';
+    } else if (m24.status === 'passed') {
+      card.className = 'card ok';
+      v.textContent = 'gate mese 24 superato';
+      s.textContent = 'dato 2028 ≥ 35%; gate 2031 non ancora valutabile';
+    } else {
+      card.className = 'card';
+      v.textContent = 'non valutabile';
+      s.textContent = 'dati 2028 e 2031 non pubblicati';
+    }
+  }
+
+  function updateAll() {
+    var covSummary = coverageSummary(state.coverage);
+    var months = state.activity[String(currentYear)] || defaultMonths();
+    var actSummary = activitySummary(months);
+    var gates = gateState(state.coverage, todayISO());
+    var warnParts = [];
+
+    var covInputs = $('tbody-copertura').querySelectorAll('input');
+    for (var j = 0; j < covInputs.length; j++) {
+      var cel = covInputs[j];
+      var cfield = cel.getAttribute('data-field');
+      var ci = Number(cel.getAttribute('data-cov'));
+      var cerr = cfield === 'source' ? null : coverageFieldError(cfield, state.coverage[ci][cfield]);
+      markInvalid(cel, !!cerr, cerr);
+    }
+    covSummary.errors.forEach(function (e) {
+      warnParts.push('Copertura ' + e.year + ' — ' + e.message);
+    });
+
+    var actInputs = $('tbody-attivita').querySelectorAll('input');
+    for (var k = 0; k < actInputs.length; k++) {
+      var ael = actInputs[k];
+      var afield = ael.getAttribute('data-field');
+      var ai = Number(ael.getAttribute('data-act'));
+      var aerr = activityFieldError(afield, months[ai][afield]);
+      markInvalid(ael, !!aerr, aerr);
+    }
+    actSummary.errors.forEach(function (e) {
+      warnParts.push(MONTHS[e.row] + ' — ' + e.message);
+    });
+
+    $('warn').textContent = warnParts.length
+      ? 'Valori non validi, esclusi dai calcoli: ' + warnParts.join('; ') + '.'
+      : '';
+
+    TYPES.forEach(function (t) {
+      var latest = covSummary.latest[t.id];
+      var vEl = $('v-' + t.id);
+      var sEl = $('s-' + t.id);
+      var dEl = $('d-' + t.id);
+      if (!latest) {
+        vEl.textContent = 'dato mancante';
+        sEl.textContent = 'nessun dato ufficiale inserito';
+        dEl.textContent = '';
+      } else {
+        vEl.textContent = fmt2(latest.value) + '%';
+        sEl.textContent = latest.year === BASELINE_YEAR
+          ? 'ASL Caserta · ' + latest.year + ' · [S49]'
+          : 'ASL Caserta · ' + latest.year + ' · dato ufficiale inserito';
+        var ts = targetState(latest.value);
+        if (ts.status === 'below') {
+          dEl.textContent = 'sotto il ' + TARGET_MIN + '% (mancano ' + fmt2(ts.gap) + ' punti)';
+        } else if (ts.status === 'met') {
+          dEl.textContent = 'in obiettivo (' + TARGET_MIN + '–' + TARGET_MAX + '%)';
+        } else if (ts.status === 'above') {
+          dEl.textContent = 'sopra il ' + TARGET_MAX + '%';
+        } else {
+          dEl.textContent = '';
+        }
+      }
+    });
+
+    renderGateCard(gates);
+    renderGates(gates);
+
+    ACTIVITY_FIELDS.forEach(function (f) {
+      $('foot-' + f.id).textContent = actSummary.totals[f.id] === null ? '—' : fmtInt(actSummary.totals[f.id]);
+    });
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  $('btn-print').addEventListener('click', function () {
+    flushSave(true);
+    window.print();
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-screening-' + today + '.csv';
+    download(filename, '\ufeff' + csvAll(state, today), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-screening-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!Kit.isValidBackup(raw)) { throw new Error('invalid backup'); }
+        state = normalizeState(raw);
+        currentYear = resolveYear(state.lastYear);
+        if (!state.activity[String(currentYear)]) { state.activity[String(currentYear)] = defaultMonths(); }
+        $('year').value = String(currentYear);
+        buildCoverage();
+        buildActivity();
+        updateAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato. I dati attuali non sono stati toccati.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzera tutti i dati salvati in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    dirty = false;
+    lsRemove(STORAGE_KEY);
+    state = defaultState();
+    currentYear = resolveYear('');
+    state.activity[String(currentYear)] = defaultMonths();
+    $('year').value = String(currentYear);
+    buildCoverage();
+    buildActivity();
+    updateAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  $('year').addEventListener('change', function () {
+    var y = validYear($('year').value);
+    if (y === null) {
+      $('year').value = String(currentYear);
+      setStatus('Anno non valido / Invalid year');
+      return;
+    }
+    if (y === currentYear) { return; }
+    flushSave(true);
+    currentYear = y;
+    if (!state.activity[String(currentYear)]) { state.activity[String(currentYear)] = defaultMonths(); }
+    state.lastYear = currentYear;
+    $('year').value = String(currentYear);
+    buildActivity();
+    updateAll();
+    saveNow();
+    setStatus('Anno ' + currentYear + ' caricato / Year loaded — Salvato in questo browser');
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  buildCoverage();
+  $('year').value = String(currentYear);
+  buildActivity();
+  updateAll();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

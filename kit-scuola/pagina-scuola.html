@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: monitoraggio telefonico aggregato dei ragazzi usciti dalla terza media — conteggi per anno scolastico, chiamate di ottobre e gennaio, iscritti alle superiori, presenti in seconda e abbandoni. Nessun nome o dato personale di minori.">
+<title>Casapesenna — Scuola / School leaver follow-up</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7;
+    --warn:#7a2a12; --red-soft:#fbe6e0; --amber:#7a5200; --amber-soft:#fdf1d6;
+    --grey-soft:#ece9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:18px 14px 50px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:10px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:28px 0 8px; color:var(--accent); border-top:1px solid var(--line); padding-top:14px}
+  h3{font-size:1rem; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px}
+  .btn{
+    display:inline-block; font:inherit; font-size:.88rem; font-weight:600; line-height:1.2;
+    padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card);
+    color:var(--ink); cursor:pointer; text-decoration:none; min-height:40px;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.danger{color:var(--warn); border-color:var(--warn)}
+  nav.toc{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; font-size:.9rem}
+  nav.toc a{color:var(--accent)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .card .k{font-size:.74rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); line-height:1.25}
+  .card .v{font-size:1.4rem; font-weight:700; margin-top:2px; color:var(--ink); overflow-wrap:anywhere}
+  .card .v.small{font-size:1.02rem}
+  .card .s{font-size:.8rem; color:var(--muted); margin-top:2px; overflow-wrap:anywhere}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .card.ok{border-color:var(--accent)}
+  .card.ok .v{color:var(--accent)}
+  .card.alert{border-color:var(--warn); background:var(--red-soft)}
+  .card.alert .v{color:var(--warn)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.88rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .note{font-size:.9rem; color:var(--muted)}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0}
+  table{border-collapse:collapse; width:100%; font-size:.88rem}
+  caption{text-align:left; font-size:.84rem; color:var(--muted); padding:8px 10px}
+  th,td{border-bottom:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:middle}
+  thead th{background:var(--accent-soft); font-size:.76rem; line-height:1.2; color:var(--ink)}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  tbody th,tfoot th{font-weight:600; white-space:nowrap}
+  td.num,th.num{text-align:right}
+  td.calc{white-space:nowrap}
+  th.year,td.year{white-space:nowrap}
+  .kpi-yes{color:var(--accent); font-weight:700}
+  .kpi-no{color:var(--warn); font-weight:700}
+  input,select{
+    font:inherit; font-size:.88rem; line-height:1.25; padding:5px 6px; border:1px solid var(--line);
+    border-radius:5px; background:#fff; color:var(--ink); width:100%; min-width:0; min-height:38px;
+  }
+  td input[type="number"]{text-align:right; min-width:76px}
+  td input[type="text"]{min-width:260px}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn); background:var(--red-soft)}
+  input:focus,select:focus,button:focus,a:focus{outline:3px solid #1a4fd6; outline-offset:2px}
+  .grid2{display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:12px; margin:10px 0}
+  .gate{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0}
+  .verdict{border-left:4px solid var(--line); padding:7px 10px; background:var(--grey-soft); border-radius:0 6px 6px 0; margin:8px 0 6px; font-size:.94rem; font-weight:600}
+  .verdict.ok{border-color:var(--accent); background:var(--accent-soft); color:var(--accent)}
+  .verdict.warn{border-color:var(--amber); background:var(--amber-soft); color:var(--amber)}
+  .verdict.bad{border-color:var(--warn); background:var(--red-soft); color:var(--warn)}
+  .quote{margin:8px 0; padding:8px 10px; border-left:3px solid var(--accent); background:var(--grey-soft); font-size:.92rem; border-radius:0 6px 6px 0}
+  .sources li{margin:6px 0}
+  .sources code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:14px 10px 40px}
+    h1{font-size:1.3rem}
+  }
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10pt}
+    .wrap{max-width:none; padding:0}
+    .no-print, nav.toc, .toolbar{display:none !important}
+    h1{font-size:1.25rem}
+    h2{font-size:1.02rem; margin:11px 0 4px; padding-top:7px}
+    h3{font-size:.95rem}
+    .cards{gap:6px; margin:7px 0}
+    .card{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.08rem}
+    .card .v.small{font-size:.95rem}
+    .tablewrap{overflow:visible; border-color:#888; border-radius:0}
+    table{font-size:7.4pt; table-layout:auto}
+    caption{padding:4px 0; font-size:7.4pt}
+    th,td{padding:2px 3px; border-color:#888}
+    thead th{background:#eee !important; font-size:6.8pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    input,select{border:0; padding:0; min-height:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:7.4pt; width:auto; max-width:100%}
+    td input[type="number"]{min-width:0; text-align:right}
+    td input[type="text"]{min-width:0; width:100%}
+    .gate,.verdict,.quote{break-inside:avoid; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .grid2{grid-template-columns:1fr 1fr; gap:6px}
+    .gate{padding:6px 8px; border-color:#888}
+    .verdict{padding:4px 6px; font-size:8.4pt; margin:4px 0}
+    .quote{padding:4px 6px; font-size:7.8pt}
+    .sources{font-size:8pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+    footer.bot{margin-top:12px; padding-top:6px; font-size:7.8pt}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Scuola <span class="en">/ School leaver follow-up</span></h1>
+    <p class="sub">Usciti dalla terza media, chiamate di ottobre e gennaio, iscritti alle superiori, presenti in 2ª e abbandoni. Solo conteggi aggregati per anno scolastico: nessun nome, codice o dato personale di minori.
+      <span class="en">School leaver follow-up: October and January calls, upper-school enrolment, still present in year 2, early leavers. Aggregate counts only: no names or codes of minors.</span></p>
+    <nav class="toc" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#conteggi">Conteggi</a>
+      <a href="#note">Note aggregate</a>
+      <a href="#script">Script telefonate</a>
+      <a href="#gate">Traguardi e gate</a>
+      <a href="#fonti">Fonti</a>
+    </nav>
+  </header>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn primary" id="btn-print">Stampa / Print</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON</label>
+    <input type="file" id="file-import" accept="application/json,.json" class="sr-only">
+    <button type="button" class="btn danger" id="btn-clear">Azzera tutti i dati</button>
+  </div>
+  <p class="warn no-print" id="warn" role="alert"></p>
+  <p class="status no-print" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="note no-print">Tutto resta in questo browser (<code>localStorage</code>): nessun server, nessun cookie, nessun tracciamento. Fai un Backup JSON prima di cambiare computer o cancellare i dati del browser. Questo foglio accetta solo conteggi aggregati: nessun nome, codice, iniziale o numero di telefono di minori; le note sono solo aggregate o di classe.</p>
+
+  <main>
+
+    <section aria-labelledby="h-sintesi" id="sintesi">
+      <h2 id="h-sintesi">1. Sintesi <span class="en">/ Summary</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Usciti dalla 3ª media — ultimo anno con dati</div>
+          <div class="v" id="v-leavers">—</div>
+          <div class="s" id="s-leavers">nessun dato inserito</div>
+        </div>
+        <div class="card" id="c-kpi">
+          <div class="k">KPI · ogni famiglia chiamata due volte</div>
+          <div class="v small" id="v-kpi">—</div>
+          <div class="s" id="s-kpi">nessun dato inserito</div>
+        </div>
+        <div class="card">
+          <div class="k">Tasso di abbandono — ultimo anno con dati</div>
+          <div class="v" id="v-rate">—</div>
+          <div class="s" id="s-rate">dato mancante</div>
+        </div>
+        <div class="card">
+          <div class="k">Indicatori S12 · S13 — baseline</div>
+          <div class="v small" id="v-ind">non pubblicato</div>
+          <div class="s" id="s-ind">obiettivo: Pubblicare ogni anno · cruscotto</div>
+        </div>
+      </div>
+      <p class="note">Vuoto significa «dato mancante», mai zero. Il KPI «ogni famiglia chiamata due volte» è «sì» solo se tutte le famiglie degli usciti sono state raggiunte sia a ottobre sia a gennaio. Il tasso di abbandono è calcolato da questo foglio (abbandoni ÷ usciti × 100): non è una statistica ufficiale; una classe è un gruppo piccolo (spesso meno di 30 usciti), quindi un solo ragazzo può spostare il tasso di decine di punti: pubblica sempre i conteggi insieme al tasso. I conteggi sono aggregati per anno scolastico, mai per persona.</p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> le tabelle modificabili, il KPI e i tassi non funzionano. Baseline indicatori S12 e S13: «non pubblicato»; obiettivo: Pubblicare ogni anno. Gate dello studio: mese 24 (dicembre 2028) senza soglia numerica scolastica; mese 60 (dicembre 2031) con «no published early-leaving figure» tra le condizioni di fallimento. Contesto: circa 606 alunni nei due plessi principali [S111].</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="h-conteggi" id="conteggi">
+      <h2 id="h-conteggi">2. Conteggi per anno scolastico <span class="en">/ Counts by school year</span></h2>
+      <p class="note no-print">Un anno per riga: l'anno è quello di uscita dalla terza media (2025/26 = usciti a giugno 2026; primi dati di ottobre 2026 e gennaio 2027). Solo numeri interi da 0 a 99.999; lascia vuoto ciò che non hai: vuoto = dato mancante, non zero. «Contattati» = famiglie raggiunte (risposta), non tentativi. «Ancora presenti in 2ª» si compila l'anno successivo, con il dato aggregato della scuola o la conferma della famiglia.</p>
+      <div class="tablewrap" id="wrap-scuola">
+        <table id="tabella-scuola">
+          <caption>Scuola · usciti dalla terza media e primo biennio delle superiori · anni scolastici 2025/26–2031/32 · solo conteggi aggregati</caption>
+          <thead>
+            <tr>
+              <th scope="col">Anno scolastico <span class="en">/ Year</span></th>
+              <th scope="col" class="num">Usciti 3ª media</th>
+              <th scope="col" class="num">Contattati ottobre</th>
+              <th scope="col" class="num">Contattati gennaio</th>
+              <th scope="col" class="num">Iscritti superiori</th>
+              <th scope="col" class="num">Ancora presenti 2ª</th>
+              <th scope="col" class="num">Abbandoni</th>
+              <th scope="col" class="num">Tasso abbandono</th>
+              <th scope="col">Chiamate 2×</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-scuola"></tbody>
+        </table>
+      </div>
+      <p class="note">Regole di validazione: contattati a ottobre e a gennaio, iscritti alle superiori e abbandoni non possono superare gli usciti dalla 3ª media; ancora presenti in 2ª non può superare gli iscritti alle superiori (e gli usciti); abbandoni e ancora presenti in 2ª insieme non possono superare gli usciti. Un valore non valido viene segnalato con <code>aria-invalid</code>, elencato negli avvisi ed escluso da KPI, tasso e sintesi. Tasso = abbandoni ÷ usciti × 100; con 0 usciti il tasso non è calcolabile («—»). «Chiamate 2×»: sì = tutte le famiglie raggiunte a ottobre e a gennaio; no = almeno una famiglia non raggiunta; in corso = manca un conteggio.</p>
+    </section>
+
+    <section aria-labelledby="h-note" id="note">
+      <h2 id="h-note">3. Note aggregate per anno <span class="en">/ Aggregate notes by year</span></h2>
+      <p class="note no-print" id="note-warning"><strong>Solo note aggregate o di classe</strong> (per esempio «2 famiglie trasferite; 1 non risponde»). <strong>Non scrivere nomi, cognomi, iniziali, codici, date di nascita, indirizzi o numeri di telefono di minori o di altre persone.</strong> Se ti serve un elenco per telefonare, tienilo fuori da questo foglio, solo per il tempo necessario.</p>
+      <div class="tablewrap" id="wrap-note">
+        <table id="tabella-note">
+          <caption>Note aggregate / di classe (max 240 caratteri ciascuna) — nessun dato personale</caption>
+          <thead>
+            <tr>
+              <th scope="col">Anno scolastico <span class="en">/ Year</span></th>
+              <th scope="col">Nota aggregata / di classe (senza nomi)</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-note"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-script" id="script">
+      <h2 id="h-script">4. Script per le due telefonate <span class="en">/ October and January call scripts</span></h2>
+      <p class="note no-print">Due chiamate per famiglia: a ottobre (iscrizione alle superiori) e a gennaio (frequenza del primo anno). Chi chiama è un insegnante o un volontario del gruppo civico: presentati con il tuo ruolo, non promettere servizi o soluzioni, non chiedere voti, pagelle, salute, reddito o altri dati sensibili. Registra solo conteggi aggregati: una risposta in più, un conteggio in più; nessun nome e nessun codice nel foglio.</p>
+      <div class="grid2">
+        <article class="gate" id="script-ottobre" aria-labelledby="script-ottobre-title">
+          <h3 id="script-ottobre-title">Script di ottobre — prima chiamata: è iscritto/a alle superiori?</h3>
+          <p class="small"><strong>Quando:</strong> ottobre del primo anno di superiori, per la classe uscita a giugno dalla terza media.</p>
+          <p class="quote">«Buongiorno, sono [nome] e chiamo come [insegnante / volontario del gruppo civico] di Casapesenna. Chiamo le famiglie dei ragazzi usciti dalla terza media a giugno. Non devo raccogliere voti, pagelle, dati di salute o altri dati personali: volevo solo sapere, se vuole dirmelo, se suo/a figlio/a è iscritto/a a una scuola superiore quest'anno. [Sì / No / Non lo so ancora.] Grazie. La richiamerò a gennaio solo per sapere se sta ancora frequentando. Se preferisce non essere richiamata, me lo dica.»</p>
+          <p class="small"><strong>Cosa conta (solo conteggi aggregati):</strong> una famiglia raggiunta a ottobre; se risponde «sì», un iscritto alle superiori in più.</p>
+        </article>
+        <article class="gate" id="script-gennaio" aria-labelledby="script-gennaio-title">
+          <h3 id="script-gennaio-title">Script di gennaio — seconda chiamata: sta ancora frequentando?</h3>
+          <p class="small"><strong>Quando:</strong> gennaio del primo anno di superiori.</p>
+          <p class="quote">«Buongiorno, sono [nome] e chiamo come [insegnante / volontario del gruppo civico] di Casapesenna. La avevo chiamata a ottobre per la scuola superiore. La richiamo solo per sapere, se vuole dirmelo, se suo/a figlio/a sta ancora frequentando quest'anno. [Sì / No / Ha cambiato scuola / Non lo so.] Grazie. Se ha bisogno di parlare con la scuola, può rivolgersi direttamente alla scuola.»</p>
+          <p class="small"><strong>Cosa conta (solo conteggi aggregati):</strong> una famiglia raggiunta a gennaio; se risponde «no» o «ha lasciato», un abbandono in più. L'anno successivo, quando la classe è in seconda superiore, «ancora presenti in 2ª» si registra dal dato aggregato della scuola o dalla conferma della famiglia, senza una terza telefonata.</p>
+        </article>
+      </div>
+      <p class="note">Se una famiglia chiede di non essere più chiamata, rispetta la richiesta e non richiamarla; non è un «non risponde». Non chiamare in orari che il gruppo non ha deciso. Se una persona chiede un aiuto che non puoi dare, non promettere nulla: dille a chi può rivolgersi (per esempio la scuola) e segnala la richiesta al gruppo senza scrivere nomi nel foglio.</p>
+    </section>
+
+    <section aria-labelledby="h-gate" id="gate">
+      <h2 id="h-gate">5. Traguardi e gate <span class="en">/ Targets and gates</span></h2>
+      <div class="grid2">
+        <article class="gate" id="gate-m24" aria-labelledby="gate-m24-title">
+          <h3 id="gate-m24-title">Gate mese 24 — dicembre 2028: nessuna soglia numerica per la scuola</h3>
+          <p class="verdict" id="gate-m24-status" role="status" aria-live="polite">Nota dello studio</p>
+          <p class="small" id="gate-m24-detail">Lo studio non fissa una soglia numerica scolastica per il mese 24 (riferimento: dicembre 2026 → dicembre 2028). La riga del mese 24 di <code>the-solution.md</code> §9 dice «Stop or redesign that project» per i progetti che non raggiungono i risultati elencati. Per la scuola il risultato da pubblicare è la quota di alunni iscritti alle superiori e ancora presenti in 2ª. Questo foglio non dichiara superato o fallito il gate.</p>
+        </article>
+        <article class="gate" id="gate-m60" aria-labelledby="gate-m60-title">
+          <h3 id="gate-m60-title">Gate mese 60 — dicembre 2031: cifra sull'abbandono non pubblicata → il piano è fallito su questo punto</h3>
+          <p class="verdict warn" id="gate-m60-status" role="status" aria-live="polite">Nota dello studio</p>
+          <p class="small" id="gate-m60-detail">La riga del mese 60 di <code>the-solution.md</code> §9 elenca «no published early-leaving figure» tra le condizioni di fallimento e dice «Say it publicly: the plan failed on these points». Il gate non si valuta con i dati locali di questo foglio: serve una cifra sull'abbandono pubblicata. Riferimento: dicembre 2026 → dicembre 2031.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Indicatori del cruscotto (baseline):</strong> <strong>S12</strong> — «Alunni iscritti alle superiori e ancora presenti in 2ª»: baseline «non pubblicato», obiettivo «Pubblicare ogni anno». <strong>S13</strong> — «Abbandono scolastico comunale»: baseline «non pubblicato», obiettivo «Pubblicare ogni anno». Stessa baseline in <code>the-solution.md</code> §6 («Pupils entering upper school and still there in year 2» e «Early school leaving, town»: not published). <strong>Contesto:</strong> circa 606 alunni nei due plessi principali [S111].</p>
+      <p class="note"><strong>Come si leggono i gate:</strong> il riferimento del piano è dicembre 2026; il mese 24 cade a dicembre 2028 e il mese 60 a dicembre 2031. Lo studio non dà una soglia scolastica numerica né al mese 24 né al mese 60: questo foglio riporta le note dello studio e non calcola un esito del gate. Un dato locale non sostituisce una cifra pubblicata.</p>
+    </section>
+
+    <section aria-labelledby="h-fonti" class="sources" id="fonti">
+      <h2 id="h-fonti">6. Fonti e limiti <span class="en">/ Sources and limits</span></h2>
+      <ul>
+        <li><strong>Progetto 5 «Scuola al centro»</strong> — <code>the-solution.md</code> §3: «A named adult for every pupil leaving the middle school … calls each family in October and in January of the first year of upper school: Is he enrolled? Is she still going? Every answer is counted (no names published).» Le telefonate di follow-up non costano; il primo giro si fa con la classe uscita l'anno prima. Risultato da pubblicare: quota di alunni iscritti alle superiori e ancora presenti in 2ª.</li>
+        <li><strong>Indicatori S12 e S13</strong> — <code>kit-comune-aperto/cruscotto.html</code> e <code>the-solution.md</code> §6: «Alunni iscritti alle superiori e ancora presenti in 2ª» e «Abbandono scolastico comunale»; baseline «non pubblicato»; obiettivo «Pubblicare ogni anno».</li>
+        <li><strong>Contesto</strong> — <code>the-solution.md</code> §3: residenti di 3–18 anni scesi da 1.513 (2011) a 1.086 (2026) [S2]; circa 606 alunni nei due plessi principali [S111]; nessun dato comunale pubblicato sull'abbandono scolastico.</li>
+        <li><strong>Gate</strong> — <code>the-solution.md</code> §9: la riga del mese 24 non nomina una soglia scolastica e dice «Stop or redesign that project»; la riga del mese 60 elenca «no published early-leaving figure» e dice «Say it publicly: the plan failed on these points». Riferimento del piano: dicembre 2026 (mese 24 = dicembre 2028; mese 60 = dicembre 2031).</li>
+        <li><strong>Richiesta pronta</strong> — <code>kit-comune-aperto/richieste/06-scuola.md</code> (Scuola e USR: usciti dalla terza media, permanenza in seconda superiore, abbandono e INVALSI, solo dati aggregati).</li>
+        <li><strong>Privacy</strong> — questo foglio non chiede e non salva nomi, cognomi, codici, iniziali, date di nascita, indirizzi o numeri di telefono di minori o di altre persone: solo conteggi aggregati per anno scolastico e note aggregate/di classe. L'elenco per telefonare, se serve, resta fuori dal foglio.</li>
+        <li><strong>Cosa non è</strong> — non è una pagina ufficiale della scuola o del Comune; non pubblica dati; i conteggi sono locali del gruppo o della scuola e non sono statistiche ufficiali; non sostituisce i registri scolastici.</li>
+        <li><strong>Limiti</strong> — la baseline S12/S13 è «non pubblicato», quindi non c'è un numero ufficiale con cui confrontare i conteggi locali; il tasso di abbandono è calcolato da questo foglio (abbandoni ÷ usciti); «ancora presenti in 2ª» richiede il dato aggregato della scuola o la conferma della famiglia l'anno successivo; nessuna sincronizzazione tra computer (si usa un backup JSON).</li>
+        <li><strong>Questa pagina</strong> — file unico, nessuna libreria, nessun server, nessun tracciamento. I dati restano in questo browser (<code>localStorage</code>) ed esportabili in CSV e JSON. Chi apre il file su un altro browser parte dai dati iniziali.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit «Scuola» · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento dei dati pubblici: 29 dicembre 2026.<br>
+    <span class="en">Grassroots school leaver follow-up page. Aggregate counts only; no names of minors. Public data last updated: 29 December 2026. Not an official school or town page.</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'casapesenna-scuola-v1';
+  var VERSION = 1;
+  var START_YEAR = 2026;
+  var FIRST_SCHOOL_YEAR = 2025;
+  var LAST_SCHOOL_YEAR = 2031;
+  var YEARS = [2025, 2026, 2027, 2028, 2029, 2030, 2031];
+  var COUNT_MAX = 99999;
+  var NOTE_MAX = 240;
+
+  var COUNT_FIELDS = [
+    { id: 'leavers', label: 'Usciti dalla 3ª media' },
+    { id: 'contactedOct', label: 'Contattati a ottobre' },
+    { id: 'contactedJan', label: 'Contattati a gennaio' },
+    { id: 'enrolled', label: 'Iscritti alle superiori' },
+    { id: 'stillY2', label: 'Ancora presenti in 2ª' },
+    { id: 'earlyLeavers', label: 'Abbandoni' }
+  ];
+
+  var BASELINE_S12 = {
+    id: 'S12',
+    name: 'Alunni iscritti alle superiori e ancora presenti in 2ª',
+    base: 'non pubblicato',
+    target: 'Pubblicare ogni anno'
+  };
+  var BASELINE_S13 = {
+    id: 'S13',
+    name: 'Abbandono scolastico comunale',
+    base: 'non pubblicato',
+    target: 'Pubblicare ogni anno'
+  };
+  var INDICATORS = [BASELINE_S12, BASELINE_S13];
+
+  // Study §9 gates: the school project has no numeric threshold in the study.
+  var GATES = [
+    {
+      id: 'm24',
+      months: 24,
+      year: START_YEAR + 24 / 12,
+      threshold: null,
+      action: 'Stop or redesign that project',
+      note: 'the-solution.md §9, mese 24: nessuna soglia numerica scolastica; «Stop or redesign that project».'
+    },
+    {
+      id: 'm60',
+      months: 60,
+      year: START_YEAR + 60 / 12,
+      threshold: null,
+      action: 'Say it publicly: the plan failed on these points',
+      note: 'the-solution.md §9, mese 60: «no published early-leaving figure» → «Say it publicly: the plan failed on these points».'
+    }
+  ];
+
+  function str(v) {
+    return (v === null || typeof v === 'undefined') ? '' : String(v);
+  }
+
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  // Number inputs only display dot decimals: canonicalise stored numeric strings.
+  // Junk that is not a number becomes blank, exactly as a number input would show it.
+  function canonicalNumber(raw) {
+    var n = num(raw);
+    return n === null ? '' : String(n);
+  }
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function fmt2(n) {
+    return Number(n).toFixed(2).replace('.', ',');
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function yearLabel(y) {
+    var n = num(y);
+    if (n === null) { return str(y); }
+    return String(n) + '/' + ('0' + ((n + 1) % 100)).slice(-2);
+  }
+
+  function findCountField(field) {
+    for (var i = 0; i < COUNT_FIELDS.length; i++) {
+      if (COUNT_FIELDS[i].id === field) { return COUNT_FIELDS[i]; }
+    }
+    return null;
+  }
+
+  function fieldLabel(field) {
+    var f = findCountField(field);
+    return f ? f.label : field;
+  }
+
+  function countFieldError(field, raw) {
+    var f = findCountField(field);
+    if (!f) { return null; }
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return f.label + ': numero non valido'; }
+    if (n < 0 || n > COUNT_MAX) { return f.label + ': fuori intervallo (0–' + COUNT_MAX + ')'; }
+    if (Math.floor(n) !== n) { return f.label + ': serve un numero intero'; }
+    return null;
+  }
+
+  function defaultYear(y) {
+    return {
+      year: y,
+      leavers: '',
+      contactedOct: '',
+      contactedJan: '',
+      enrolled: '',
+      stillY2: '',
+      earlyLeavers: '',
+      note: ''
+    };
+  }
+
+  function defaultState() {
+    return {
+      version: VERSION,
+      years: YEARS.map(function (y) { return defaultYear(y); }),
+      updatedAt: ''
+    };
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return s; }
+    if (Array.isArray(raw.years)) {
+      var byYear = {};
+      for (var i = 0; i < raw.years.length; i++) {
+        var r = raw.years[i];
+        if (!r || typeof r !== 'object' || Array.isArray(r)) { continue; }
+        var y = num(r.year);
+        if (y !== null && Math.floor(y) === y && y >= FIRST_SCHOOL_YEAR && y <= LAST_SCHOOL_YEAR) {
+          var row = defaultYear(y);
+          for (var f = 0; f < COUNT_FIELDS.length; f++) {
+            row[COUNT_FIELDS[f].id] = canonicalNumber(r[COUNT_FIELDS[f].id]);
+          }
+          row.note = str(r.note).slice(0, NOTE_MAX);
+          byYear[String(y)] = row;
+        }
+      }
+      s.years = YEARS.map(function (ys) { return byYear[String(ys)] || defaultYear(ys); });
+    }
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  function isValidBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return false; }
+    if (raw.version !== VERSION) { return false; }
+    if (!Array.isArray(raw.years)) { return false; }
+    return true;
+  }
+
+  function rowFieldErrors(row) {
+    row = row || {};
+    var errors = [];
+    var vals = {};
+    for (var i = 0; i < COUNT_FIELDS.length; i++) {
+      var f = COUNT_FIELDS[i];
+      var err = countFieldError(f.id, row[f.id]);
+      if (err) {
+        errors.push({ field: f.id, message: err });
+        vals[f.id] = null;
+      } else {
+        vals[f.id] = num(row[f.id]);
+      }
+    }
+    function hasErr(field) {
+      for (var k = 0; k < errors.length; k++) {
+        if (errors[k].field === field) { return true; }
+      }
+      return false;
+    }
+    var L = vals.leavers;
+    if (L !== null) {
+      var capped = ['contactedOct', 'contactedJan', 'enrolled'];
+      for (var c = 0; c < capped.length; c++) {
+        var cf = capped[c];
+        if (vals[cf] !== null && vals[cf] > L) {
+          errors.push({ field: cf, message: fieldLabel(cf) + ': non può superare gli usciti dalla 3ª media (' + L + ')' });
+        }
+      }
+      if (vals.stillY2 !== null) {
+        if (vals.stillY2 > L) {
+          errors.push({ field: 'stillY2', message: 'Ancora presenti in 2ª: non può superare gli usciti dalla 3ª media (' + L + ')' });
+        } else if (vals.enrolled !== null && vals.stillY2 > vals.enrolled) {
+          errors.push({ field: 'stillY2', message: 'Ancora presenti in 2ª: non può superare gli iscritti alle superiori (' + vals.enrolled + ')' });
+        }
+      }
+      if (vals.earlyLeavers !== null) {
+        if (vals.earlyLeavers > L) {
+          errors.push({ field: 'earlyLeavers', message: 'Abbandoni: non può superare gli usciti dalla 3ª media (' + L + ')' });
+        } else if (vals.stillY2 !== null && !hasErr('stillY2') && (vals.stillY2 + vals.earlyLeavers > L)) {
+          errors.push({ field: 'earlyLeavers', message: 'Abbandoni: insieme agli ancora presenti in 2ª supera gli usciti dalla 3ª media (' + L + ')' });
+        }
+      }
+    }
+    return errors;
+  }
+
+  function kpiFromRow(row, valid, errors) {
+    row = row || {};
+    function present(field) { return str(row[field]).trim() !== ''; }
+    function invalid(field) {
+      for (var i = 0; i < errors.length; i++) {
+        if (errors[i].field === field) { return true; }
+      }
+      return false;
+    }
+    var L = valid.leavers;
+    var oct = valid.contactedOct;
+    var jan = valid.contactedJan;
+    var base = { oct: oct, jan: jan, leavers: L };
+    if (!present('leavers') && !present('contactedOct') && !present('contactedJan')) {
+      base.status = 'none';
+      base.label = '—';
+      base.detail = 'nessun dato inserito';
+      return base;
+    }
+    if (L === null) {
+      base.status = 'incomplete';
+      base.label = '—';
+      base.detail = invalid('leavers') ? 'usciti dalla 3ª media non valido' : 'manca il numero degli usciti dalla 3ª media';
+      return base;
+    }
+    if (L === 0) {
+      base.status = 'zero';
+      base.label = 'nessuna famiglia';
+      base.detail = '0 usciti dalla 3ª media';
+      return base;
+    }
+    function part(v, field, name) {
+      if (v !== null) { return name + ' ' + v + '/' + L; }
+      return name + (invalid(field) ? ' non valido' : ' da compilare');
+    }
+    base.detail = part(oct, 'contactedOct', 'ottobre') + ' · ' + part(jan, 'contactedJan', 'gennaio');
+    if ((oct !== null && oct < L) || (jan !== null && jan < L)) {
+      base.status = 'no';
+      base.label = 'no';
+      return base;
+    }
+    if (oct === L && jan === L) {
+      base.status = 'yes';
+      base.label = 'sì';
+      base.detail = 'tutte le ' + L + ' famiglie raggiunte a ottobre e a gennaio';
+      return base;
+    }
+    base.status = 'pending';
+    base.label = 'in corso';
+    return base;
+  }
+
+  function rowReport(row) {
+    row = row || {};
+    var errors = rowFieldErrors(row);
+    var values = {};
+    for (var i = 0; i < COUNT_FIELDS.length; i++) {
+      var f = COUNT_FIELDS[i];
+      values[f.id] = countFieldError(f.id, row[f.id]) ? null : num(row[f.id]);
+    }
+    var valid = {};
+    for (var j = 0; j < COUNT_FIELDS.length; j++) {
+      valid[COUNT_FIELDS[j].id] = values[COUNT_FIELDS[j].id];
+    }
+    for (var e = 0; e < errors.length; e++) {
+      valid[errors[e].field] = null;
+    }
+    var rate = null;
+    if (valid.leavers !== null && valid.leavers > 0 && valid.earlyLeavers !== null) {
+      rate = Math.round((valid.earlyLeavers / valid.leavers) * 10000) / 100;
+    }
+    return {
+      errors: errors,
+      values: values,
+      valid: valid,
+      rate: rate,
+      kpi: kpiFromRow(row, valid, errors)
+    };
+  }
+
+  function kpiState(row) {
+    return rowReport(row).kpi;
+  }
+
+  function earlyLeavingRate(row) {
+    return rowReport(row).rate;
+  }
+
+  function summary(state) {
+    state = state || defaultState();
+    var list = Array.isArray(state.years) ? state.years : [];
+    var rows = [];
+    var errors = [];
+    var latestLeavers = null;
+    var latestRate = null;
+    var active = null;
+    for (var i = 0; i < list.length; i++) {
+      var row = list[i] || {};
+      var y = num(row.year);
+      if (y === null || Math.floor(y) !== y || y < FIRST_SCHOOL_YEAR || y > LAST_SCHOOL_YEAR) { continue; }
+      var rep = rowReport(row);
+      for (var e = 0; e < rep.errors.length; e++) {
+        errors.push({ year: y, field: rep.errors[e].field, message: rep.errors[e].message });
+      }
+      var anyRaw = false;
+      for (var f = 0; f < COUNT_FIELDS.length; f++) {
+        if (str(row[COUNT_FIELDS[f].id]).trim() !== '') { anyRaw = true; }
+      }
+      if (anyRaw && (!active || y >= active.year)) {
+        active = { year: y, report: rep };
+      }
+      if (rep.valid.leavers !== null) {
+        if (!latestLeavers || y >= latestLeavers.year) {
+          latestLeavers = { year: y, value: rep.valid.leavers };
+        }
+      }
+      if (rep.rate !== null) {
+        if (!latestRate || y >= latestRate.year) {
+          latestRate = { year: y, rate: rep.rate, earlyLeavers: rep.valid.earlyLeavers, leavers: rep.valid.leavers };
+        }
+      }
+      rows.push({ year: y, report: rep });
+    }
+    rows.sort(function (a, b) { return a.year - b.year; });
+    errors.sort(function (a, b) { return a.year - b.year; });
+    var kpi = { status: 'none', label: '—', detail: 'nessun dato inserito', year: null, leavers: null, oct: null, jan: null };
+    if (active) {
+      var k = active.report.kpi;
+      kpi = {
+        status: k.status,
+        label: k.label,
+        detail: k.detail,
+        year: active.year,
+        leavers: k.leavers,
+        oct: k.oct,
+        jan: k.jan
+      };
+    }
+    return {
+      rows: rows,
+      errors: errors,
+      latestLeavers: latestLeavers,
+      latestRate: latestRate,
+      active: active ? active.year : null,
+      kpi: kpi
+    };
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) {
+    return arr.map(csvCell).join(',');
+  }
+
+  function csvAll(state, today) {
+    state = state || defaultState();
+    today = today || todayISO();
+    var norm = normalizeState(state);
+    var lines = [];
+    lines.push(csvRow(['Casapesenna — Scuola (export)']));
+    lines.push(csvRow(['Generato il', today]));
+    lines.push('');
+    lines.push(csvRow(['SCUOLA — USCITI DALLA TERZA MEDIA (conteggi aggregati; vuoto = dato mancante)']));
+    lines.push(csvRow(['Anno scolastico', 'Usciti 3ª media', 'Contattati ottobre', 'Contattati gennaio', 'Iscritti superiori', 'Ancora presenti 2ª', 'Abbandoni', 'Tasso abbandono %', 'Chiamate due volte', 'Nota aggregata']));
+    for (var i = 0; i < norm.years.length; i++) {
+      var r = norm.years[i];
+      var rep = rowReport(r);
+      lines.push(csvRow([
+        yearLabel(r.year),
+        canonicalNumber(r.leavers),
+        canonicalNumber(r.contactedOct),
+        canonicalNumber(r.contactedJan),
+        canonicalNumber(r.enrolled),
+        canonicalNumber(r.stillY2),
+        canonicalNumber(r.earlyLeavers),
+        rep.rate === null ? '' : rep.rate.toFixed(2),
+        rep.kpi.label,
+        r.note
+      ]));
+    }
+    lines.push('');
+    lines.push(csvRow(['VALORI NON VALIDI (esclusi dai calcoli)']));
+    var sum = summary(norm);
+    if (!sum.errors.length) {
+      lines.push(csvRow(['Nessun valore non valido']));
+    } else {
+      lines.push(csvRow(['Anno scolastico', 'Campo', 'Messaggio']));
+      for (var e = 0; e < sum.errors.length; e++) {
+        lines.push(csvRow([yearLabel(sum.errors[e].year), fieldLabel(sum.errors[e].field), sum.errors[e].message]));
+      }
+    }
+    lines.push('');
+    lines.push(csvRow(['RIFERIMENTI DELLO STUDIO']));
+    lines.push(csvRow(['Indicatore', 'Nome', 'Baseline', 'Obiettivo']));
+    for (var k = 0; k < INDICATORS.length; k++) {
+      lines.push(csvRow([INDICATORS[k].id, INDICATORS[k].name, INDICATORS[k].base, INDICATORS[k].target]));
+    }
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    START_YEAR: START_YEAR,
+    FIRST_SCHOOL_YEAR: FIRST_SCHOOL_YEAR,
+    LAST_SCHOOL_YEAR: LAST_SCHOOL_YEAR,
+    YEARS: YEARS,
+    COUNT_MAX: COUNT_MAX,
+    NOTE_MAX: NOTE_MAX,
+    COUNT_FIELDS: COUNT_FIELDS,
+    BASELINE_S12: BASELINE_S12,
+    BASELINE_S13: BASELINE_S13,
+    INDICATORS: INDICATORS,
+    GATES: GATES,
+    num: num,
+    fmtInt: fmtInt,
+    fmt2: fmt2,
+    todayISO: todayISO,
+    yearLabel: yearLabel,
+    fieldLabel: fieldLabel,
+    countFieldError: countFieldError,
+    defaultYear: defaultYear,
+    defaultState: defaultState,
+    normalizeState: normalizeState,
+    canonicalNumber: canonicalNumber,
+    isValidBackup: isValidBackup,
+    rowFieldErrors: rowFieldErrors,
+    rowReport: rowReport,
+    kpiState: kpiState,
+    earlyLeavingRate: earlyLeavingRate,
+    summary: summary,
+    csvCell: csvCell,
+    csvRow: csvRow,
+    csvAll: csvAll
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaScuola = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var saveTimer = null;
+  var dirty = false;
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function loadState() {
+    try {
+      var raw = lsGet(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function setStatus(text) {
+    $('status').textContent = text;
+  }
+
+  function saveNow() {
+    state.updatedAt = new Date().toISOString();
+    var ok = lsSet(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      dirty = false;
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } else {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; if (dirty) { saveNow(); } }, 250);
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return; }
+    if (silent) {
+      state.updatedAt = new Date().toISOString();
+      if (lsSet(STORAGE_KEY, JSON.stringify(state))) { dirty = false; }
+    } else {
+      saveNow();
+    }
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  function buildCounts() {
+    var tbody = $('tbody-scuola');
+    tbody.innerHTML = '';
+    state.years.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'year';
+      th.textContent = yearLabel(row.year);
+      tr.appendChild(th);
+      COUNT_FIELDS.forEach(function (f) {
+        var td = document.createElement('td');
+        td.className = 'num';
+        var input = document.createElement('input');
+        input.type = 'number';
+        input.min = '0';
+        input.max = String(COUNT_MAX);
+        input.step = '1';
+        input.inputMode = 'numeric';
+        input.value = row[f.id] === null || typeof row[f.id] === 'undefined' ? '' : row[f.id];
+        input.setAttribute('aria-label', f.label + ', anno scolastico ' + yearLabel(row.year));
+        input.setAttribute('data-year', String(row.year));
+        input.setAttribute('data-field', f.id);
+        input.setAttribute('data-idx', String(i));
+        input.addEventListener('input', function () {
+          state.years[i][f.id] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        input.addEventListener('change', function () {
+          state.years[i][f.id] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        td.appendChild(input);
+        tr.appendChild(td);
+      });
+      var rateTd = document.createElement('td');
+      rateTd.className = 'num calc';
+      rateTd.id = 'rate-' + row.year;
+      rateTd.textContent = '—';
+      tr.appendChild(rateTd);
+      var kpiTd = document.createElement('td');
+      kpiTd.className = 'calc';
+      kpiTd.id = 'kpi-' + row.year;
+      kpiTd.textContent = '—';
+      tr.appendChild(kpiTd);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function buildNotes() {
+    var tbody = $('tbody-note');
+    tbody.innerHTML = '';
+    state.years.forEach(function (row, i) {
+      var tr = document.createElement('tr');
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'year';
+      th.textContent = yearLabel(row.year);
+      tr.appendChild(th);
+      var td = document.createElement('td');
+      var input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = NOTE_MAX;
+      input.value = row.note === null || typeof row.note === 'undefined' ? '' : row.note;
+      input.placeholder = 'solo nota aggregata (es. 2 famiglie trasferite)';
+      input.setAttribute('aria-label', 'Nota aggregata, anno scolastico ' + yearLabel(row.year) + ' — nessun nome');
+      input.setAttribute('data-note', String(row.year));
+      input.setAttribute('data-idx', String(i));
+      input.addEventListener('input', function () {
+        state.years[i].note = input.value;
+        scheduleSave();
+      });
+      input.addEventListener('change', function () {
+        state.years[i].note = input.value;
+        scheduleSave();
+      });
+      td.appendChild(input);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateAll() {
+    var sum = summary(state);
+    var byYear = {};
+    sum.rows.forEach(function (r) { byYear[String(r.year)] = r.report; });
+
+    var inputs = $('tbody-scuola').querySelectorAll('input');
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      var y = Number(el.getAttribute('data-year'));
+      var field = el.getAttribute('data-field');
+      var rep = byYear[String(y)];
+      var msg = null;
+      if (rep) {
+        for (var e = 0; e < rep.errors.length; e++) {
+          if (rep.errors[e].field === field) { msg = rep.errors[e].message; break; }
+        }
+      }
+      markInvalid(el, !!msg, msg);
+    }
+
+    var warnParts = sum.errors.map(function (err) {
+      return yearLabel(err.year) + ' — ' + err.message;
+    });
+    $('warn').textContent = warnParts.length
+      ? 'Valori non validi, esclusi dai calcoli: ' + warnParts.join('; ') + '.'
+      : '';
+
+    if (sum.latestLeavers) {
+      $('v-leavers').textContent = fmtInt(sum.latestLeavers.value);
+      $('s-leavers').textContent = 'usciti dalla 3ª media · ' + yearLabel(sum.latestLeavers.year);
+    } else {
+      $('v-leavers').textContent = '—';
+      $('s-leavers').textContent = 'nessun dato inserito';
+    }
+
+    if (sum.latestRate) {
+      var lr = sum.latestRate;
+      $('v-rate').textContent = fmt2(lr.rate) + '%';
+      $('s-rate').textContent = lr.earlyLeavers + ' abbandoni su ' + lr.leavers + ' usciti · ' + yearLabel(lr.year);
+    } else {
+      $('v-rate').textContent = '—';
+      $('s-rate').textContent = 'dato mancante';
+    }
+
+    var k = sum.kpi;
+    var kpiCard = $('c-kpi');
+    $('v-kpi').textContent = k.label;
+    if (k.year === null) {
+      $('s-kpi').textContent = 'nessun dato inserito';
+      kpiCard.className = 'card';
+    } else {
+      $('s-kpi').textContent = k.detail + ' · ' + yearLabel(k.year);
+      kpiCard.className = k.status === 'yes' ? 'card ok' : 'card';
+    }
+
+    sum.rows.forEach(function (r) {
+      var rateEl = $('rate-' + r.year);
+      if (rateEl) {
+        rateEl.textContent = r.report.rate === null ? '—' : fmt2(r.report.rate) + '%';
+      }
+      var kpiEl = $('kpi-' + r.year);
+      if (kpiEl) {
+        kpiEl.textContent = r.report.kpi.label;
+        kpiEl.title = r.report.kpi.detail;
+        kpiEl.className = 'calc' + (r.report.kpi.status === 'yes' ? ' kpi-yes' : (r.report.kpi.status === 'no' ? ' kpi-no' : ''));
+      }
+    });
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  $('btn-print').addEventListener('click', function () {
+    flushSave(true);
+    window.print();
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-scuola-' + today + '.csv';
+    download(filename, '\ufeff' + csvAll(state, today), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-scuola-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!Kit.isValidBackup(raw)) { throw new Error('invalid backup'); }
+        state = normalizeState(raw);
+        buildCounts();
+        buildNotes();
+        updateAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato. I dati attuali non sono stati toccati.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzera tutti i dati salvati in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    dirty = false;
+    lsRemove(STORAGE_KEY);
+    state = defaultState();
+    buildCounts();
+    buildNotes();
+    updateAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  buildCounts();
+  buildNotes();
+  updateAll();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

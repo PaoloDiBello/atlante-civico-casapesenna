@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: BOZZA del questionario anonimo per i residenti (15 domande) e foglio per conteggiare le risposte aggregate dei questionari cartacei. Solo conteggi: nessun nome, nessun testo libero. Da rivedere con uno psicologo o sociologo prima dell'uso.">
+<title>Casapesenna — Sondaggio residenti (BOZZA) / Resident survey tally</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7;
+    --warn:#7a2a12; --red-soft:#fbe6e0; --amber:#7a5200; --amber-soft:#fdf1d6;
+    --grey-soft:#ece9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:18px 14px 50px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:10px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:28px 0 8px; color:var(--accent); border-top:1px solid var(--line); padding-top:14px}
+  h3{font-size:1rem; margin:0 0 6px}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .tag-draft{display:inline-block; vertical-align:middle; background:var(--amber-soft); color:var(--amber); border:1px solid var(--amber); border-radius:4px; font-size:.72rem; font-weight:700; letter-spacing:.04em; padding:1px 5px; margin-left:4px}
+  .draft-banner{background:var(--amber-soft); border:2px solid var(--amber); color:#4a3400; border-radius:8px; padding:10px 12px; margin:10px 0; font-size:.94rem; line-height:1.35}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px}
+  .btn{
+    display:inline-block; font:inherit; font-size:.88rem; font-weight:600; line-height:1.2;
+    padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card);
+    color:var(--ink); cursor:pointer; text-decoration:none; min-height:40px;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.danger{color:var(--warn); border-color:var(--warn)}
+  nav.toc{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; font-size:.9rem}
+  nav.toc a{color:var(--accent)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin:12px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .card .k{font-size:.74rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); line-height:1.25}
+  .card .v{font-size:1.4rem; font-weight:700; margin-top:2px; color:var(--ink); overflow-wrap:anywhere}
+  .card .v.small{font-size:1.02rem}
+  .card .s{font-size:.8rem; color:var(--muted); margin-top:2px; overflow-wrap:anywhere}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .card.ok{border-color:var(--accent)}
+  .card.ok .v{color:var(--accent)}
+  .card.alert{border-color:var(--amber); background:var(--amber-soft)}
+  .card.alert .v{color:var(--amber)}
+  .resp-box{display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:10px 0}
+  .resp-box label{font-weight:600; font-size:.9rem}
+  .resp-box input[type="number"]{width:130px; min-width:0}
+  .resp-box .hint{font-size:.82rem; color:var(--muted)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.88rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .note{font-size:.9rem; color:var(--muted)}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:8px 0}
+  table{border-collapse:collapse; width:100%; font-size:.88rem}
+  caption{text-align:left; font-size:.82rem; color:var(--muted); padding:7px 9px}
+  th,td{border-bottom:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:middle}
+  thead th{background:var(--accent-soft); font-size:.76rem; line-height:1.2; color:var(--ink)}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  tbody th{font-weight:600}
+  td.num,th.num{text-align:right}
+  td.pct{white-space:nowrap; font-variant-numeric:tabular-nums}
+  input,select{
+    font:inherit; font-size:.88rem; line-height:1.25; padding:5px 6px; border:1px solid var(--line);
+    border-radius:5px; background:#fff; color:var(--ink); width:100%; min-width:0; min-height:38px;
+  }
+  .qtable td input[type="number"]{min-width:70px; width:82px; text-align:right}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn); background:var(--red-soft)}
+  input:focus,select:focus,button:focus,a:focus,label.btn:focus-within{outline:3px solid #1a4fd6; outline-offset:2px}
+  .qgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:12px; margin:10px 0}
+  .qcard{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .qcard h3{font-size:.94rem; line-height:1.3; margin:0 0 2px}
+  .qcode{display:inline-block; background:var(--accent-soft); color:var(--accent); border-radius:4px; padding:0 5px; margin-right:5px; font-size:.76rem; font-weight:700}
+  .area-tag{font-size:.7rem; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); margin:0 0 6px}
+  .qcard .tablewrap{margin:6px 0 0}
+  .qtable caption{display:none}
+  .qmeta{font-size:.78rem; color:var(--muted); margin:6px 0 0; overflow-wrap:anywhere}
+  .qmeta.bad{color:var(--warn); font-weight:600}
+  .rules li{margin:5px 0; font-size:.9rem}
+  .sources li{margin:6px 0}
+  .sources code,.rules code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  #foglio-questionario{display:none; color:#000; background:#fff}
+  #foglio-questionario .fq-draft{border:1.5px solid #7a5200; background:#fdf1d6; color:#4a3400; padding:4px 6px; font-weight:700; font-size:8.6pt; margin:0 0 6px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+  #foglio-questionario h1.fq-title{font-size:15pt; margin:0 0 2px; line-height:1.15}
+  #foglio-questionario .fq-intro{font-size:8.8pt; margin:0 0 5px}
+  #foglio-questionario .fq-consent,#foglio-questionario .fq-how{font-size:8.4pt; margin:0 0 4px; line-height:1.28}
+  #foglio-questionario h2.fq-area{font-size:9.6pt; margin:7px 0 2px; padding-top:2px; border-top:1px solid #888; color:#0a5f36}
+  #foglio-questionario .fq-q{margin:0 0 5px; break-inside:avoid}
+  #foglio-questionario .fq-qtext{font-weight:700; font-size:9pt; margin:0 0 1px; line-height:1.25}
+  #foglio-questionario .fq-opts{display:flex; flex-wrap:wrap; gap:1px 12px; margin:0 0 0 10px; font-size:8.8pt}
+  #foglio-questionario .fq-opt{white-space:nowrap}
+  #foglio-questionario .fq-foot{font-size:8pt; margin-top:6px; border-top:1px solid #888; padding-top:3px}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:14px 10px 40px}
+    h1{font-size:1.3rem}
+    .qgrid{grid-template-columns:1fr}
+  }
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10pt}
+    .wrap{max-width:none; padding:0}
+    .no-print, nav.toc, .toolbar{display:none !important}
+    .draft-banner{padding:5px 7px; font-size:8pt; margin:4px 0 6px; border-width:1.2px; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    h1{font-size:1.25rem}
+    h2{font-size:1.02rem; margin:11px 0 4px; padding-top:7px}
+    h3{font-size:.95rem}
+    .cards{gap:6px; margin:7px 0}
+    .card{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.08rem}
+    .card .v.small{font-size:.95rem}
+    .resp-box{padding:5px 7px; margin:6px 0; break-inside:avoid; border-color:#888}
+    .qgrid{display:block; margin:7px 0}
+    .qcard{padding:5px 7px 4px; margin:0 0 6px; break-inside:avoid; border-color:#888}
+    .qcard h3{font-size:8.6pt}
+    .qcode{font-size:7pt}
+    .area-tag{font-size:6.8pt; margin-bottom:2px}
+    .tablewrap{overflow:visible; border-color:#888; border-radius:0}
+    table{font-size:7.2pt; table-layout:auto}
+    caption{padding:4px 0; font-size:7.2pt}
+    th,td{padding:1.5px 3px; border-color:#888}
+    thead th{background:#eee !important; font-size:6.6pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    input,select{border:0; padding:0; min-height:0; background:transparent; -webkit-appearance:none; appearance:none; font-size:7.2pt; width:auto; max-width:100%}
+    .qtable td input[type="number"]{min-width:0; width:52px; text-align:right}
+    .qmeta{font-size:6.8pt; margin:2px 0 0}
+    .rules li,.note,.sources{font-size:8pt}
+    .sources{font-size:8pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+    footer.bot{margin-top:12px; padding-top:6px; font-size:7.8pt}
+    body.print-q .wrap{display:none !important}
+    body.print-q #foglio-questionario{display:block !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Sondaggio residenti <span class="en">/ Resident survey tally</span> <span class="tag-draft">BOZZA</span></h1>
+    <p class="sub">Bozza del questionario anonimo per i residenti (15 domande, 5 minuti) e foglio per conteggiare le risposte aggregate dei questionari cartacei. Solo conteggi: nessun nome, nessun testo libero, nessuna scheda individuale.
+      <span class="en">Draft resident survey: 15 anonymous questions and a tally sheet for aggregate counts only. Needs review by a psychologist or sociologist before use.</span></p>
+    <nav class="toc" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#domande">Domande</a>
+      <a href="#regole">Regole</a>
+      <a href="#fonti">Fonti</a>
+    </nav>
+  </header>
+
+  <p class="draft-banner" id="draft-banner"><strong>BOZZA — da rivedere con uno psicologo o sociologo prima dell'uso.</strong> Non distribuire e non usare per raccogliere risposte reali finché non è revisionato.</p>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn primary" id="btn-print">Stampa risultati</button>
+    <button type="button" class="btn" id="btn-print-q">Stampa questionario (bozza)</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON<input type="file" id="file-import" accept="application/json,.json" class="sr-only"></label>
+    <button type="button" class="btn danger" id="btn-clear">Azzera tutti i dati</button>
+  </div>
+
+  <p class="warn no-print" id="warn" role="alert"></p>
+  <p class="status no-print" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="note no-print">Tutto resta in questo browser (<code>localStorage</code>): nessun server, nessun cookie, nessun tracciamento. Fai un Backup JSON prima di cambiare computer o cancellare i dati del browser. Questo foglio accetta solo conteggi aggregati: nessun nome, codice, iniziale, indirizzo, numero di telefono o scheda individuale; non ci sono campi di testo libero.</p>
+
+  <main>
+
+    <section aria-labelledby="h-sintesi" id="sintesi">
+      <h2 id="h-sintesi">1. Sintesi <span class="en">/ Summary</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Questionari raccolti</div>
+          <div class="v" id="v-resp">—</div>
+          <div class="s" id="s-resp">nessun questionario raccolto</div>
+        </div>
+        <div class="card" id="c-done">
+          <div class="k">Domande con percentuali valide</div>
+          <div class="v" id="v-done">0 / 15</div>
+          <div class="s" id="s-done">compilate: 0 · da controllare: 0</div>
+        </div>
+        <div class="card">
+          <div class="k">Fascia prevista dallo studio</div>
+          <div class="v small" id="v-range">300–400</div>
+          <div class="s" id="s-range">risposte previste (the-solution.md §7)</div>
+        </div>
+        <div class="card alert">
+          <div class="k">Stato</div>
+          <div class="v small" id="v-draft">BOZZA</div>
+          <div class="s" id="s-draft">da rivedere con uno psicologo o sociologo prima dell'uso</div>
+        </div>
+      </div>
+      <div class="resp-box">
+        <label for="resp-input">Questionari raccolti (numero di fogli validi)</label>
+        <input type="number" id="resp-input" min="0" max="99999" step="1" inputmode="numeric" aria-label="Questionari raccolti (numero di fogli validi)" data-role="respondents">
+        <span class="hint">Vuoto = dato mancante, non zero. È la base di tutte le percentuali.</span>
+      </div>
+      <p class="note">Vuoto significa «dato mancante», mai zero. I conteggi sono conteggi di risposte, non di persone: il foglio non salva nessuna scheda individuale, nessun nome, nessun codice. Le percentuali usano come base il numero di questionari raccolti; le non risposte restano visibili (questionari raccolti − somma dei conteggi della domanda). Con meno di 30 questionari il campione è piccolo e i numeri sono solo indicativi. La fascia 300–400 risposte viene dallo studio (<code>the-solution.md</code> §7, piece 7); questo foglio non dichiara raggiunto nessun obiettivo.</p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> il foglio di raccolta non funziona. Stato: BOZZA — da rivedere con uno psicologo o sociologo prima dell'uso. Riferimenti: the-solution.md §7 piece 7 (15 anonymous questions, 5 minutes; 300–400 answers); S19 «Fiducia nel Comune» — baseline «nessuna indagine», obiettivo «Indagine ogni 2 anni».</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="h-domande" id="domande">
+      <h2 id="h-domande">2. Conteggi per domanda <span class="en">/ Counts per question</span></h2>
+      <p class="note no-print">Inserisci solo i conteggi aggregati dei questionari cartacei chiusi, domanda per domanda. Solo numeri interi da 0 a 99.999; vuoto = dato mancante, non zero. «Non so» è una risposta valida e ha il suo conteggio. Se la somma dei conteggi di una domanda supera i questionari raccolti, la domanda è segnata ed esclusa dalle percentuali. Le domande, le risposte e i codici sono fissati in <code>questionario.md</code> e <code>codebook.md</code>.</p>
+      <div class="qgrid" id="qgrid"></div>
+    </section>
+
+    <section aria-labelledby="h-regole" id="regole">
+      <h2 id="h-regole">3. Regole e privacy <span class="en">/ Rules and privacy</span></h2>
+      <ol class="rules">
+        <li><strong>Cosa si conta.</strong> Solo i conteggi aggregati delle risposte chiuse dei questionari cartacei anonimi, domanda per domanda. Nessuna scheda individuale, nessun nome, codice, iniziale, indirizzo, numero di telefono o data di nascita.</li>
+        <li><strong>Nessun testo libero.</strong> Il foglio non ha campi di testo: solo numeri interi e il numero di questionari raccolti.</li>
+        <li><strong>Vuoto non è zero.</strong> Cella vuota = dato mancante; 0 = zero misurato.</li>
+        <li><strong>Numeri interi 0–99.999.</strong> Un valore non valido viene segnalato con <code>aria-invalid</code>, elencato negli avvisi ed escluso dai calcoli.</li>
+        <li><strong>Somma ≤ questionari raccolti.</strong> Per ogni domanda la somma dei conteggi non può superare il numero di questionari raccolti: se lo supera, la domanda è segnata ed esclusa dalle percentuali (i conteggi restano visibili).</li>
+        <li><strong>Percentuali.</strong> Percentuale = conteggio ÷ questionari raccolti × 100, un decimale. Base = questionari raccolti, non la somma delle risposte: le non risposte restano visibili (questionari raccolti − somma). Con questionari mancanti o 0, percentuale = «—».</li>
+        <li><strong>Campione.</strong> Sotto 30 questionari il campione è piccolo: numeri indicativi, non trarre conclusioni. La fascia prevista dallo studio è 300–400 risposte.</li>
+        <li><strong>Nessun incrocio.</strong> Questo foglio non incrocia due risposte: solo totali per domanda. Incroci con celle piccole potrebbero identificare persone.</li>
+        <li><strong>Bozza.</strong> Prima di distribuire il questionario serve la revisione di uno psicologo o sociologo (<code>strategia-continua.md</code> §6). Non è un'indagine ufficiale del Comune né della scuola.</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="h-fonti" class="sources" id="fonti">
+      <h2 id="h-fonti">4. Fonti e limiti <span class="en">/ Sources and limits</span></h2>
+      <ul>
+        <li><strong>Sondaggio semplice per i residenti</strong> — <code>the-solution.md</code> §7, piece 7: «The simple resident survey» — «15 anonymous questions, 5 minutes, on paper and online: trust in the town hall, fear of speaking, priorities, waste, water, school»; dati: «Nothing but 300–400 answers»; distribuzione: «School, parish and associations to distribute it; the town team and a university to read the answers».</li>
+        <li><strong>Indicatore S19</strong> — <code>kit-comune-aperto/cruscotto.html</code>: «Fiducia nel Comune», frequenza «Ogni 2 anni», baseline «nessuna indagine», obiettivo «Indagine ogni 2 anni»; <code>the-solution.md</code> §6: «Trust in the town hall | no town survey | Town team survey | Every 2 years». Questa bozza è uno strumento per iniziare a misurare; non è un'indagine ufficiale e non dichiara raggiunto l'obiettivo.</li>
+        <li><strong>Regole di psicologia</strong> — <code>strategia-continua.md</code> §6: «A survey of 300–400 anonymous answers is the first tool»; «It must be designed with a psychologist or a sociologist, not by us.» — «No diagnosis of people or groups from a distance. Use measured constructs (surveys, interviews with consent).» Trattare sfiducia e fatalismo come reazioni a condizioni, non come carattere; tenere separati ricerca e clinica; se un risultato suggerisce un pericolo per una persona, il compito è segnalarlo al servizio giusto, non pubblicarlo.</li>
+        <li><strong>Bozza</strong> — <code>da rivedere con uno psicologo o sociologo prima dell'uso</code>. Non distribuire e non usare per raccogliere risposte reali finché non è revisionato.</li>
+        <li><strong>Privacy</strong> — nessun nome, indirizzo, età, stato di salute, opinione politica o altro dato personale; nessun testo libero; nessun incrocio tra domande; nessuna scheda individuale. I dati restano in questo browser (<code>localStorage</code>) sotto la chiave <code>casapesenna-sondaggio-v1</code>.</li>
+        <li><strong>Cosa non è</strong> — non è un sondaggio ufficiale del Comune né della scuola; non pubblica dati; non è un campione rappresentativo se non si segue la nota di campionamento in <code>come-usarlo.md</code>; non sostituisce un'indagine con un campione probabilistico.</li>
+        <li><strong>Limiti</strong> — bozza non revisionata; solo totali per domanda; percentuali locali, non stime di popolazione; un campione di comodo (scuola, parrocchia, associazioni) non è rappresentativo dell'intero paese; nessuna sincronizzazione tra computer (si usa un backup JSON).</li>
+        <li><strong>Questa pagina</strong> — file unico, nessuna libreria, nessun server, nessun tracciamento. I dati sono esportabili in CSV e JSON. Chi apre il file su un altro browser parte dai dati iniziali.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit «Sondaggio» (BOZZA) · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento: 29 dicembre 2026.<br>
+    <span class="en">Draft resident survey tally sheet. Aggregate counts only; no names, no free text. BOZZA — da rivedere con uno psicologo o sociologo prima dell'uso. Not an official town or school survey.</span></p>
+  </footer>
+
+</div>
+
+<section id="foglio-questionario" aria-label="Questionario da stampare (bozza)">
+  <p class="fq-draft">BOZZA — da rivedere con uno psicologo o sociologo prima dell'uso. Non distribuire ancora.</p>
+  <h1 class="fq-title">Casapesenna — Questionario anonimo per i residenti</h1>
+  <p class="fq-intro">15 domande, circa 5 minuti. Non è un sondaggio ufficiale del Comune né della scuola.</p>
+  <p class="fq-consent"><strong>Consenso e anonimato.</strong> Questo questionario è anonimo. Non chiediamo nome, cognome, indirizzo, età, stato di salute o opinioni politiche. Rispondere è volontario: puoi lasciare domande in bianco o restituire il foglio senza rispondere. Restituendo il foglio accetti che le tue risposte siano usate solo in forma anonima e aggregata; i risultati saranno pubblicati solo come conteggi, mai come risposte singole.</p>
+  <p class="fq-how"><strong>Come rispondere.</strong> Scegli una sola risposta per ogni domanda e metti una croce nella casella. Se non sai o non vuoi rispondere, scegli «Non so» oppure lascia la domanda in bianco. Non scrivere nome, indirizzo o altri dati personali sul foglio.</p>
+  <div id="fq-questions"></div>
+  <p class="fq-foot">Grazie per aver risposto. Restituisci il foglio al punto di raccolta. BOZZA — da rivedere con uno psicologo o sociologo prima dell'uso.</p>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'casapesenna-sondaggio-v1';
+  var VERSION = 1;
+  var COUNT_MAX = 99999;
+  var SMALL_SAMPLE = 30;
+  var RESPONDENTS_MIN = 300;
+  var RESPONDENTS_MAX = 400;
+  var DRAFT_NOTICE = "da rivedere con uno psicologo o sociologo prima dell'uso";
+  var DRAFT_BANNER = 'BOZZA — ' + DRAFT_NOTICE + '. Non distribuire e non usare per raccogliere risposte reali finché non è revisionato.';
+
+  var S19 = {
+    id: 'S19',
+    name: 'Fiducia nel Comune',
+    freq: 'Ogni 2 anni',
+    base: 'nessuna indagine',
+    target: 'Indagine ogni 2 anni'
+  };
+
+  var AREAS = [
+    'Fiducia nel Comune',
+    'Voce e paura di parlare',
+    'Priorità',
+    'Rifiuti',
+    'Acqua',
+    'Scuola'
+  ];
+
+  function opts() {
+    var out = [];
+    for (var i = 0; i < arguments.length; i++) {
+      out.push({ code: i + 1, label: arguments[i] });
+    }
+    return out;
+  }
+
+  // Questions and options are mirrored verbatim in questionario.md and codebook.md.
+  var QUESTIONS = [
+    { id: 'q01', n: 1, area: 'Fiducia nel Comune', text: 'In generale, quanto ti fidi del Comune di Casapesenna?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q02', n: 2, area: 'Fiducia nel Comune', text: 'Secondo te, il Comune risponde alle richieste dei cittadini in tempi ragionevoli?', options: opts('Sì, quasi sempre', 'Solo a volte', 'Raramente o mai', 'Non so') },
+    { id: 'q03', n: 3, area: 'Fiducia nel Comune', text: 'Quanto pensi che le decisioni del Comune siano prese nell\'interesse di tutti i cittadini?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q04', n: 4, area: 'Fiducia nel Comune', text: 'Se hai un problema con il Comune (una pratica, una segnalazione), sai a chi rivolgerti?', options: opts('Sì, so a chi rivolgermi', 'Più o meno', 'No', 'Non so') },
+    { id: 'q05', n: 5, area: 'Voce e paura di parlare', text: 'Quanto ti senti libero di dire la tua opinione su ciò che non va a Casapesenna?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q06', n: 6, area: 'Voce e paura di parlare', text: 'Se vedi un problema (rifiuti, strada, acqua), quanto è probabile che lo segnali al Comune o a un\'associazione?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q07', n: 7, area: 'Voce e paura di parlare', text: 'Secondo te, perché molti cittadini non parlano dei problemi del paese? (una sola risposta)', options: opts('Paura di ritorsioni', 'Sfiducia che qualcosa cambi', 'Non sanno a chi rivolgersi', 'Paura del giudizio degli altri', 'Non so') },
+    { id: 'q08', n: 8, area: 'Priorità', text: 'Se il Comune potesse fare una sola cosa quest\'anno, quale dovrebbe fare per prima?', options: opts('Rifiuti e pulizia', 'Scuola e ragazzi', 'Acqua e controlli pubblici', 'Lavoro e giovani', 'Strade e manutenzione', 'Non so') },
+    { id: 'q09', n: 9, area: 'Priorità', text: 'Quanto è importante per te che il Comune pubblichi ogni mese i dati su rifiuti, soldi, scuole e acqua?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q10', n: 10, area: 'Rifiuti', text: 'Quanto sei soddisfatto della raccolta dei rifiuti a Casapesenna?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q11', n: 11, area: 'Rifiuti', text: 'Qual è il problema più grave della raccolta dei rifiuti qui? (una sola risposta)', options: opts('Porta a porta non fatto bene', 'Rifiuti abbandonati per strada', 'Pochi controlli su chi sbaglia', 'Costo troppo alto', 'Non so') },
+    { id: 'q12', n: 12, area: 'Acqua', text: 'Quanto ti preoccupa la qualità dell\'acqua del rubinetto?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q13', n: 13, area: 'Acqua', text: 'Quanto ti fidi delle informazioni pubbliche sulla qualità dell\'acqua?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q14', n: 14, area: 'Scuola', text: 'Quanto sei soddisfatto della scuola dell\'obbligo a Casapesenna?', options: opts('Molto', 'Abbastanza', 'Poco', 'Per niente', 'Non so') },
+    { id: 'q15', n: 15, area: 'Scuola', text: 'Secondo te, i ragazzi che finiscono la terza media a Casapesenna riescono a continuare e finire le superiori?', options: opts('Quasi tutti', 'Più della metà', 'Meno della metà', 'Pochi', 'Non so') }
+  ];
+
+  function str(v) {
+    return (v === null || typeof v === 'undefined') ? '' : String(v);
+  }
+
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  // Number inputs only display dot decimals: canonicalise stored numeric strings.
+  // Junk that is not a number becomes blank, exactly as a number input would show it.
+  function canonicalNumber(raw) {
+    var n = num(raw);
+    return n === null ? '' : String(n);
+  }
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function fmt1(n) {
+    return Number(n).toFixed(1).replace('.', ',');
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function findQuestion(id) {
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (QUESTIONS[i].id === id) { return QUESTIONS[i]; }
+    }
+    return null;
+  }
+
+  function countError(raw) {
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return 'numero non valido'; }
+    if (n < 0 || n > COUNT_MAX) { return 'fuori intervallo (0–' + COUNT_MAX + ')'; }
+    if (Math.floor(n) !== n) { return 'serve un numero intero'; }
+    return null;
+  }
+
+  function blankCounts(q) {
+    var out = [];
+    for (var i = 0; i < q.options.length; i++) { out.push(''); }
+    return out;
+  }
+
+  function defaultState() {
+    var counts = {};
+    for (var i = 0; i < QUESTIONS.length; i++) { counts[QUESTIONS[i].id] = blankCounts(QUESTIONS[i]); }
+    return { version: VERSION, respondents: '', counts: counts, updatedAt: '' };
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return s; }
+    s.respondents = canonicalNumber(raw.respondents);
+    var rc = raw.counts;
+    if (rc && typeof rc === 'object' && !Array.isArray(rc)) {
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var arr = rc[q.id];
+        if (Array.isArray(arr)) {
+          for (var j = 0; j < q.options.length; j++) {
+            s.counts[q.id][j] = canonicalNumber(arr[j]);
+          }
+        }
+      }
+    }
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  function isValidBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return false; }
+    if (raw.version !== VERSION) { return false; }
+    if (typeof raw.respondents !== 'string' && typeof raw.respondents !== 'number') { return false; }
+    if (!raw.counts || typeof raw.counts !== 'object' || Array.isArray(raw.counts)) { return false; }
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (!Array.isArray(raw.counts[QUESTIONS[i].id])) { return false; }
+    }
+    return true;
+  }
+
+  function optionLabel(q, i) {
+    return 'D' + q.n + ' — ' + q.options[i].label;
+  }
+
+  function questionReport(state, q) {
+    state = state || defaultState();
+    var countsRaw = (state.counts && Array.isArray(state.counts[q.id])) ? state.counts[q.id] : blankCounts(q);
+    var respRaw = state.respondents;
+    var respErr = countError(respRaw);
+    var resp = (respErr || str(respRaw).trim() === '') ? null : num(respRaw);
+    var errors = [];
+    var options = [];
+    var anyRaw = false;
+    var ownInvalid = false;
+    var sum = 0;
+    for (var i = 0; i < q.options.length; i++) {
+      var raw = countsRaw[i];
+      var blank = (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '');
+      if (!blank) { anyRaw = true; }
+      var err = countError(raw);
+      var count = null;
+      if (!blank && err === null) { count = num(raw); sum += count; }
+      var errMsg = err === null ? null : optionLabel(q, i) + ': ' + err;
+      if (errMsg !== null) {
+        ownInvalid = true;
+        errors.push({ q: q.id, code: q.options[i].code, message: errMsg });
+      }
+      options.push({ code: q.options[i].code, label: q.options[i].label, count: count, blank: blank, pct: null, raw: raw, error: errMsg });
+    }
+    if (!anyRaw) { sum = null; }
+    var crossError = false;
+    var crossMessage = '';
+    if (resp !== null && sum !== null && sum > resp) {
+      crossError = true;
+      crossMessage = 'D' + q.n + ': i conteggi (' + sum + ') superano i questionari raccolti (' + resp + ')';
+      errors.push({ q: q.id, code: null, message: crossMessage });
+    }
+    var status;
+    var label;
+    if (!anyRaw) {
+      status = 'empty'; label = 'non compilata';
+    } else if (ownInvalid || crossError) {
+      status = 'invalid'; label = 'da controllare: conteggi non validi, esclusa dalle percentuali';
+    } else if (respErr !== null) {
+      status = 'invalid'; label = 'conteggi inseriti; numero di questionari non valido: percentuali non calcolabili';
+    } else if (resp === null) {
+      status = 'no-base'; label = 'conteggi inseriti; manca il numero di questionari raccolti: percentuali non calcolabili';
+    } else if (resp === 0) {
+      status = 'zero-base'; label = '0 questionari raccolti: percentuali non calcolabili';
+    } else {
+      status = 'ok'; label = 'valida';
+    }
+    if (crossError) {
+      for (var c = 0; c < options.length; c++) {
+        if (!options[c].blank && options[c].error === null) { options[c].error = crossMessage; }
+      }
+    }
+    var missing = null;
+    var missingPct = null;
+    if (status === 'ok') {
+      for (var k = 0; k < options.length; k++) {
+        if (options[k].count !== null) {
+          options[k].pct = Math.round((options[k].count / resp) * 1000) / 10;
+        }
+      }
+      missing = resp - sum;
+      missingPct = Math.round((missing / resp) * 1000) / 10;
+    }
+    return {
+      q: q.id, n: q.n, area: q.area, text: q.text,
+      options: options, errors: errors,
+      respondents: resp, respondentsError: respErr,
+      sum: sum, missing: missing, missingPct: missingPct,
+      status: status, label: label
+    };
+  }
+
+  function summary(state) {
+    state = state || defaultState();
+    var respErr = countError(state.respondents);
+    var respBlank = str(state.respondents).trim() === '';
+    var resp = (respErr || respBlank) ? null : num(state.respondents);
+    var errors = [];
+    if (respErr) { errors.push({ q: null, message: 'Questionari raccolti: ' + respErr }); }
+    var rows = [];
+    var compiled = 0;
+    var valid = 0;
+    var invalid = 0;
+    var empty = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      var rep = questionReport(state, QUESTIONS[i]);
+      rows.push(rep);
+      if (rep.status === 'empty') { empty++; } else { compiled++; }
+      if (rep.status === 'ok') { valid++; }
+      if (rep.status === 'invalid') { invalid++; }
+      for (var e = 0; e < rep.errors.length; e++) { errors.push({ q: rep.q, message: rep.errors[e].message }); }
+    }
+    var sample;
+    if (respErr) {
+      sample = { status: 'none', label: 'numero di questionari non valido' };
+    } else if (resp === null || resp === 0) {
+      sample = { status: 'none', label: 'nessun questionario raccolto' };
+    } else if (resp < SMALL_SAMPLE) {
+      sample = { status: 'small', label: 'campione piccolo (<30): numeri indicativi, non trarre conclusioni' };
+    } else if (resp < RESPONDENTS_MIN) {
+      sample = { status: 'ongoing', label: 'in corso: ' + resp + ' sotto le 300–400 risposte previste' };
+    } else if (resp <= RESPONDENTS_MAX) {
+      sample = { status: 'range', label: 'nella fascia 300–400 risposte previste dallo studio' };
+    } else {
+      sample = { status: 'over', label: 'oltre la fascia 300–400 risposte previste dallo studio' };
+    }
+    return {
+      rows: rows, errors: errors,
+      respondents: resp, respondentsError: respErr,
+      sample: sample,
+      total: QUESTIONS.length, compiled: compiled, valid: valid, invalid: invalid, empty: empty
+    };
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) {
+    return arr.map(csvCell).join(',');
+  }
+
+  function csvAll(state, today) {
+    state = state || defaultState();
+    today = today || todayISO();
+    var norm = normalizeState(state);
+    var sum = summary(norm);
+    var lines = [];
+    lines.push(csvRow(['Casapesenna — Sondaggio residenti (BOZZA) (export)']));
+    lines.push(csvRow(['Generato il', today]));
+    lines.push(csvRow([DRAFT_BANNER]));
+    lines.push('');
+    lines.push(csvRow(['QUESTIONARI RACCOLTI']));
+    lines.push(csvRow(['Questionari raccolti', canonicalNumber(norm.respondents)]));
+    lines.push(csvRow(['Campione', sum.sample.label]));
+    lines.push('');
+    lines.push(csvRow(['RISPOSTE PER DOMANDA (conteggi aggregati; vuoto = dato mancante)']));
+    lines.push(csvRow(['Codice domanda', 'Area', 'Domanda', 'Codice risposta', 'Risposta', 'Conteggio', 'Percentuale sui questionari %', 'Stato della domanda']));
+    for (var i = 0; i < sum.rows.length; i++) {
+      var r = sum.rows[i];
+      for (var j = 0; j < r.options.length; j++) {
+        var o = r.options[j];
+        lines.push(csvRow([
+          r.q, r.area, r.text, String(o.code), o.label,
+          canonicalNumber(norm.counts[r.q][j]),
+          o.pct === null ? '' : o.pct.toFixed(1),
+          r.label
+        ]));
+      }
+      lines.push(csvRow([
+        r.q, r.area, r.text, '', 'Non risposte',
+        r.missing === null ? '' : String(r.missing),
+        r.missingPct === null ? '' : r.missingPct.toFixed(1),
+        r.label
+      ]));
+    }
+    lines.push('');
+    lines.push(csvRow(['VALORI NON VALIDI (esclusi dai calcoli)']));
+    if (!sum.errors.length) {
+      lines.push(csvRow(['Nessun valore non valido']));
+    } else {
+      lines.push(csvRow(['Codice domanda', 'Messaggio']));
+      for (var e = 0; e < sum.errors.length; e++) {
+        lines.push(csvRow([sum.errors[e].q || '', sum.errors[e].message]));
+      }
+    }
+    lines.push('');
+    lines.push(csvRow(['RIFERIMENTI DELLO STUDIO']));
+    lines.push(csvRow(['Indicatore', 'Nome', 'Frequenza', 'Baseline', 'Obiettivo']));
+    lines.push(csvRow([S19.id, S19.name, S19.freq, S19.base, S19.target]));
+    lines.push(csvRow(['Fascia risposte prevista dallo studio', RESPONDENTS_MIN + '–' + RESPONDENTS_MAX]));
+    lines.push(csvRow(['Fonte', 'the-solution.md §7 piece 7; strategia-continua.md §6']));
+    lines.push(csvRow(['Avvertenza', 'BOZZA — ' + DRAFT_NOTICE]));
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    COUNT_MAX: COUNT_MAX,
+    SMALL_SAMPLE: SMALL_SAMPLE,
+    RESPONDENTS_MIN: RESPONDENTS_MIN,
+    RESPONDENTS_MAX: RESPONDENTS_MAX,
+    DRAFT_NOTICE: DRAFT_NOTICE,
+    DRAFT_BANNER: DRAFT_BANNER,
+    S19: S19,
+    AREAS: AREAS,
+    QUESTIONS: QUESTIONS,
+    num: num,
+    canonicalNumber: canonicalNumber,
+    fmtInt: fmtInt,
+    fmt1: fmt1,
+    todayISO: todayISO,
+    findQuestion: findQuestion,
+    countError: countError,
+    blankCounts: blankCounts,
+    defaultState: defaultState,
+    normalizeState: normalizeState,
+    isValidBackup: isValidBackup,
+    questionReport: questionReport,
+    summary: summary,
+    csvCell: csvCell,
+    csvRow: csvRow,
+    csvAll: csvAll
+  };
+
+  if (typeof module !== 'undefined' && module.exports) { module.exports = Kit; }
+  if (typeof document === 'undefined') { return; }
+  window.CasapesennaSondaggio = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var saveTimer = null;
+  var dirty = false;
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function loadState() {
+    try {
+      var raw = lsGet(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function setStatus(text) {
+    $('status').textContent = text;
+  }
+
+  function saveNow() {
+    state.updatedAt = new Date().toISOString();
+    var ok = lsSet(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      dirty = false;
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } else {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; if (dirty) { saveNow(); } }, 250);
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return; }
+    if (silent) {
+      state.updatedAt = new Date().toISOString();
+      if (lsSet(STORAGE_KEY, JSON.stringify(state))) { dirty = false; }
+    } else {
+      saveNow();
+    }
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  function syncRespondents() {
+    var el = $('resp-input');
+    el.value = state.respondents === null || typeof state.respondents === 'undefined' ? '' : state.respondents;
+  }
+
+  function buildQuestions() {
+    var grid = $('qgrid');
+    grid.innerHTML = '';
+    QUESTIONS.forEach(function (q) {
+      var card = document.createElement('article');
+      card.className = 'qcard';
+      card.id = 'card-' + q.id;
+      var h3 = document.createElement('h3');
+      h3.id = 'title-' + q.id;
+      var codeSpan = document.createElement('span');
+      codeSpan.className = 'qcode';
+      codeSpan.textContent = 'D' + q.n;
+      h3.appendChild(codeSpan);
+      h3.appendChild(document.createTextNode(q.text));
+      card.appendChild(h3);
+      var tag = document.createElement('p');
+      tag.className = 'area-tag';
+      tag.textContent = q.area;
+      card.appendChild(tag);
+      var wrap = document.createElement('div');
+      wrap.className = 'tablewrap';
+      var table = document.createElement('table');
+      table.className = 'qtable';
+      table.id = 'tab-' + q.id;
+      var cap = document.createElement('caption');
+      cap.textContent = 'D' + q.n + ' — una sola risposta; solo conteggi aggregati';
+      table.appendChild(cap);
+      var thead = document.createElement('thead');
+      var htr = document.createElement('tr');
+      ['Risposta', 'Conteggio', '% questionari'].forEach(function (t, idx) {
+        var th = document.createElement('th');
+        th.scope = 'col';
+        if (idx > 0) { th.className = 'num'; }
+        th.textContent = t;
+        htr.appendChild(th);
+      });
+      thead.appendChild(htr);
+      table.appendChild(thead);
+      var tbody = document.createElement('tbody');
+      tbody.id = 'tbody-' + q.id;
+      q.options.forEach(function (o, idx) {
+        var tr = document.createElement('tr');
+        var th = document.createElement('th');
+        th.scope = 'row';
+        th.textContent = o.code + '. ' + o.label;
+        tr.appendChild(th);
+        var tdIn = document.createElement('td');
+        tdIn.className = 'num';
+        var input = document.createElement('input');
+        input.type = 'number';
+        input.min = '0';
+        input.max = String(COUNT_MAX);
+        input.step = '1';
+        input.inputMode = 'numeric';
+        input.value = state.counts[q.id][idx] === null || typeof state.counts[q.id][idx] === 'undefined' ? '' : state.counts[q.id][idx];
+        input.setAttribute('aria-label', 'D' + q.n + ' — ' + o.label + ': conteggio');
+        input.setAttribute('data-q', q.id);
+        input.setAttribute('data-opt', String(idx));
+        input.addEventListener('input', function () {
+          state.counts[q.id][idx] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        input.addEventListener('change', function () {
+          state.counts[q.id][idx] = input.value;
+          updateAll();
+          scheduleSave();
+        });
+        tdIn.appendChild(input);
+        tr.appendChild(tdIn);
+        var tdPct = document.createElement('td');
+        tdPct.className = 'num pct';
+        tdPct.id = 'pct-' + q.id + '-' + o.code;
+        tdPct.textContent = '—';
+        tr.appendChild(tdPct);
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrap.appendChild(table);
+      card.appendChild(wrap);
+      var meta = document.createElement('p');
+      meta.className = 'qmeta';
+      meta.id = 'meta-' + q.id;
+      meta.textContent = 'non compilata';
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+  }
+
+  function buildPrintQuestionnaire() {
+    var box = $('fq-questions');
+    if (!box) { return; }
+    box.innerHTML = '';
+    var lastArea = '';
+    QUESTIONS.forEach(function (q) {
+      if (q.area !== lastArea) {
+        lastArea = q.area;
+        var h = document.createElement('h2');
+        h.className = 'fq-area';
+        h.textContent = q.area;
+        box.appendChild(h);
+      }
+      var wrap = document.createElement('div');
+      wrap.className = 'fq-q';
+      var p = document.createElement('p');
+      p.className = 'fq-qtext';
+      p.textContent = 'D' + q.n + ' — ' + q.text;
+      wrap.appendChild(p);
+      var opts = document.createElement('div');
+      opts.className = 'fq-opts';
+      q.options.forEach(function (o) {
+        var s = document.createElement('span');
+        s.className = 'fq-opt';
+        s.textContent = '☐ ' + o.label;
+        opts.appendChild(s);
+      });
+      wrap.appendChild(opts);
+      box.appendChild(wrap);
+    });
+  }
+
+  function updateAll() {
+    var sum = summary(state);
+    var respEl = $('resp-input');
+    var respMsg = sum.respondentsError ? 'Questionari raccolti: ' + sum.respondentsError : null;
+    markInvalid(respEl, !!respMsg, respMsg);
+
+    $('v-resp').textContent = sum.respondents === null ? '—' : fmtInt(sum.respondents);
+    $('s-resp').textContent = sum.sample.label;
+    $('v-done').textContent = sum.valid + ' / ' + sum.total;
+    $('s-done').textContent = 'compilate: ' + sum.compiled + ' · da controllare: ' + sum.invalid;
+    $('c-done').className = 'card' + (sum.valid === sum.total ? ' ok' : '');
+
+    sum.rows.forEach(function (r) {
+      r.options.forEach(function (o, idx) {
+        var pctEl = $('pct-' + r.q + '-' + o.code);
+        if (pctEl) { pctEl.textContent = o.pct === null ? '—' : fmt1(o.pct) + '%'; }
+        var input = document.querySelector('#tbody-' + r.q + ' input[data-opt="' + idx + '"]');
+        if (input) { markInvalid(input, !!o.error, o.error); }
+      });
+      var meta = $('meta-' + r.q);
+      if (meta) {
+        var parts = [];
+        parts.push('Totale conteggi: ' + (r.sum === null ? '—' : String(r.sum)));
+        parts.push('Non risposte: ' + (r.missing === null ? '—' : String(r.missing) + (r.missingPct === null ? '' : ' (' + fmt1(r.missingPct) + '%)')));
+        parts.push(r.label);
+        meta.textContent = parts.join(' · ');
+        meta.className = 'qmeta' + (r.status === 'invalid' ? ' bad' : '');
+      }
+    });
+
+    var warnParts = sum.errors.map(function (err) { return err.message; });
+    $('warn').textContent = warnParts.length ? 'Valori non validi, esclusi dai calcoli: ' + warnParts.join('; ') + '.' : '';
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  function printMode(mode) {
+    if (mode === 'questionario') {
+      document.body.classList.add('print-q');
+    } else {
+      document.body.classList.remove('print-q');
+    }
+    flushSave(true);
+    window.setTimeout(function () { window.print(); }, 0);
+  }
+
+  $('resp-input').addEventListener('input', function (ev) {
+    state.respondents = ev.target.value;
+    updateAll();
+    scheduleSave();
+  });
+  $('resp-input').addEventListener('change', function (ev) {
+    state.respondents = ev.target.value;
+    updateAll();
+    scheduleSave();
+  });
+
+  $('btn-print').addEventListener('click', function () { printMode('results'); });
+  $('btn-print-q').addEventListener('click', function () { printMode('questionario'); });
+  window.addEventListener('afterprint', function () { document.body.classList.remove('print-q'); });
+
+  $('btn-csv').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-sondaggio-' + today + '.csv';
+    download(filename, '\ufeff' + csvAll(state, today), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-sondaggio-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!Kit.isValidBackup(raw)) { throw new Error('invalid backup'); }
+        state = normalizeState(raw);
+        buildQuestions();
+        syncRespondents();
+        updateAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato. I dati attuali non sono stati toccati.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzera tutti i dati salvati in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    dirty = false;
+    lsRemove(STORAGE_KEY);
+    state = defaultState();
+    buildQuestions();
+    syncRespondents();
+    updateAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  buildQuestions();
+  buildPrintQuestionnaire();
+  syncRespondents();
+  updateAll();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

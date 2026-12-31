@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Casapesenna: registro dei 31 beni confiscati (11 elencati da Agrorinasce, 20 da verificare). Solo informazioni pubbliche da elenchi ufficiali; nessun dato personale; funziona offline.">
+<title>Casapesenna — Beni confiscati / Seized assets</title>
+<style>
+  :root{
+    --bg:#f5f3ec; --ink:#1b1b1b; --muted:#4b4b4b; --line:#b9b4a4;
+    --card:#ffffff; --accent:#0a5f36; --accent-soft:#e3f0e7;
+    --warn:#7a2a12; --red-soft:#fbe6e0; --amber:#7a5200; --amber-soft:#fdf1d6;
+    --grey-soft:#ece9df;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+    font-size:17px; line-height:1.45;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:18px 14px 50px}
+  header.top{border-bottom:3px solid var(--accent); padding-bottom:12px; margin-bottom:10px}
+  h1{font-size:1.55rem; line-height:1.2; margin:0 0 4px}
+  h2{font-size:1.2rem; margin:28px 0 8px; color:var(--accent); border-top:1px solid var(--line); padding-top:14px}
+  h3{font-size:1rem; margin:18px 0 6px}
+  .sub{color:var(--muted); font-size:.95rem; margin:0}
+  .en{color:var(--muted); font-weight:400}
+  .muted{color:var(--muted)}
+  .small{font-size:.86rem}
+  .sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+  .toolbar{display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 8px}
+  .btn{
+    display:inline-block; font:inherit; font-size:.88rem; font-weight:600; line-height:1.2;
+    padding:8px 12px; border:1px solid var(--line); border-radius:6px; background:var(--card);
+    color:var(--ink); cursor:pointer; text-decoration:none; min-height:40px;
+  }
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.danger{color:var(--warn); border-color:var(--warn)}
+  nav.toc{display:flex; flex-wrap:wrap; gap:4px 14px; margin:8px 0 0; font-size:.9rem}
+  nav.toc a{color:var(--accent)}
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:10px; margin:12px 0}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:11px 12px 9px; min-width:0}
+  .card .k{font-size:.74rem; letter-spacing:.02em; text-transform:uppercase; color:var(--muted); line-height:1.25}
+  .card .v{font-size:1.4rem; font-weight:700; margin-top:2px; color:var(--ink); overflow-wrap:anywhere}
+  .card .v.small{font-size:1.02rem}
+  .card .s{font-size:.8rem; color:var(--muted); margin-top:2px}
+  .card .d{font-size:.78rem; color:var(--amber); margin-top:2px}
+  .card.hl{background:var(--accent-soft); border-color:var(--accent)}
+  .card.ok{border-color:var(--accent)}
+  .card.ok .v{color:var(--accent)}
+  .warn{font-size:.9rem; color:var(--warn); min-height:1.3em; margin:6px 0}
+  .status{font-size:.88rem; color:var(--accent); min-height:1.3em; margin:6px 0}
+  .note{font-size:.9rem; color:var(--muted)}
+  .baseline{background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 13px; margin:10px 0}
+  .baseline p{margin:6px 0}
+  .tablewrap{overflow-x:auto; -webkit-overflow-scrolling:touch; background:var(--card); border:1px solid var(--line); border-radius:8px; margin:10px 0}
+  table{border-collapse:collapse; width:100%; font-size:.88rem}
+  caption{text-align:left; font-size:.84rem; color:var(--muted); padding:8px 10px}
+  th,td{border-bottom:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:middle}
+  thead th{background:var(--accent-soft); font-size:.76rem; line-height:1.2; color:var(--ink)}
+  thead th .th-sub{font-weight:400; color:var(--muted)}
+  tbody th,tfoot th{font-weight:600; white-space:nowrap}
+  tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+  td.num,th.num{text-align:right}
+  table.registro td{padding:4px 5px; vertical-align:top}
+  table.registro th{padding:4px 5px; vertical-align:middle}
+  th.rownum{font-size:.9rem; width:1%}
+  .stack{display:flex; flex-direction:column; gap:4px; min-width:0}
+  input,select{
+    font:inherit; font-size:.86rem; line-height:1.25; padding:5px 6px; border:1px solid var(--line);
+    border-radius:5px; background:#fff; color:var(--ink); width:100%; min-width:0; min-height:36px;
+  }
+  input[type="number"]{text-align:right; min-width:78px}
+  input[type="date"]{min-width:134px}
+  input::placeholder{color:#777; opacity:1}
+  input[aria-invalid="true"],select[aria-invalid="true"]{border-color:var(--warn); background:var(--red-soft)}
+  input:focus,select:focus,button:focus,a:focus{outline:3px solid #1a4fd6; outline-offset:2px}
+  table.registro input[data-field="name"]{min-width:215px}
+  table.registro input[data-field="place"]{min-width:135px}
+  table.registro input[data-field="managerName"]{min-width:165px}
+  table.registro input[data-field="sourceState"]{min-width:150px}
+  table.registro input[data-field="source"]{min-width:82px}
+  table.registro input[data-field="note"]{min-width:160px}
+  table.registro select[data-field="state"]{min-width:118px}
+  table.registro select[data-field="manager"]{min-width:118px}
+  #tabella-lista{font-size:.85rem}
+  #tabella-lista th:nth-child(1){width:4%}
+  #tabella-lista th:nth-child(2){width:31%}
+  #tabella-lista th:nth-child(3){width:14%}
+  #tabella-lista th:nth-child(4){width:9%}
+  #tabella-lista th:nth-child(5){width:17%}
+  #tabella-lista th:nth-child(6){width:9%}
+  #tabella-lista th:nth-child(7){width:7%}
+  #tabella-lista th:nth-child(8){width:9%}
+  #tabella-lista tr.grouphead th{background:var(--grey-soft); font-size:.78rem; color:var(--ink); text-align:left; padding:4px 7px}
+  #tabella-lista tr.row-invalid td{background:var(--amber-soft)}
+  #tabella-lista td.num{white-space:nowrap}
+  .lista-sum{font-size:.88rem; color:var(--ink); margin:8px 0 2px}
+  .lista-foot{font-size:.82rem; color:var(--muted); margin:6px 0 0}
+  .sources li{margin:6px 0}
+  .sources code{background:#ece9df; padding:1px 4px; border-radius:4px; font-size:.88em}
+  a{color:var(--accent)}
+  footer.bot{margin-top:26px; border-top:1px solid var(--line); padding-top:12px; font-size:.85rem; color:var(--muted)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .wrap{padding:14px 10px 40px}
+    h1{font-size:1.3rem}
+    .cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:8px}
+  }
+  @media print{
+    @page{size:A4; margin:11mm}
+    body{background:#fff; font-size:10pt}
+    .wrap{max-width:none; padding:0}
+    .no-print, nav.toc, .toolbar, .edit-section{display:none !important}
+    h1{font-size:1.25rem}
+    h2{font-size:1.02rem; margin:11px 0 4px; padding-top:7px}
+    h3{font-size:.95rem}
+    .cards{gap:6px; margin:7px 0}
+    .card{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .card .v{font-size:1.08rem}
+    .card .v.small{font-size:.95rem}
+    .baseline{padding:6px 8px; break-inside:avoid; border-color:#888}
+    .tablewrap{overflow:visible; border-color:#888; border-radius:0}
+    table{font-size:7.6pt; table-layout:auto}
+    caption{padding:4px 0; font-size:7.6pt}
+    th,td{padding:2px 3px; border-color:#888}
+    thead th{background:#eee !important; font-size:6.9pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    #tabella-lista{font-size:7.4pt}
+    #tabella-lista th,#tabella-lista td{padding:2px 3px; vertical-align:top}
+    #tabella-lista tr.grouphead th{background:#eee !important; font-size:7.2pt; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    #tabella-lista tr.row-invalid td{background:#f3ead2 !important; -webkit-print-color-adjust:exact; print-color-adjust:exact}
+    .sources{font-size:8pt}
+    a{color:#000; text-decoration:none}
+    tr{break-inside:avoid}
+    footer.bot{margin-top:12px; padding-top:6px; font-size:7.8pt}
+    body.print-lista .wrap > header.top,
+    body.print-lista .wrap > .toolbar,
+    body.print-lista .wrap > .warn,
+    body.print-lista .wrap > .status,
+    body.print-lista .wrap > .note,
+    body.print-lista main > section:not(#lista),
+    body.print-lista footer.bot{display:none !important}
+    body.print-lista h2{margin:0 0 3px; padding:0; border-top:0; font-size:1.02rem}
+    body.print-lista #lista-invalid-note{color:#7a2a12; font-size:7pt; margin:2px 0}
+    body.print-lista #tabella-lista{font-size:6.8pt}
+    body.print-lista #tabella-lista th,
+    body.print-lista #tabella-lista td{padding:1.5px 3px; line-height:1.16}
+    body.print-lista #tabella-lista thead th{font-size:6.4pt}
+    body.print-lista #tabella-lista tr.grouphead th{font-size:6.5pt; padding:1.8px 3px}
+    body.print-lista .lista-sum{font-size:7pt; margin:4px 0 2px}
+    body.print-lista .lista-foot{font-size:6.6pt; margin:3px 0 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>Casapesenna — Beni confiscati <span class="en">/ Seized assets</span></h1>
+    <p class="sub">Registro dei 31 beni confiscati: 11 elencati da Agrorinasce, 20 non elencati. Solo informazioni pubbliche da elenchi ufficiali: nessun dato personale, nessuna accusa.
+      <span class="en">Register of the 31 seized assets. Public official-list information only: no personal data, no allegations.</span></p>
+    <nav class="toc" aria-label="Sezioni">
+      <a href="#sintesi">Sintesi</a>
+      <a href="#registro">Registro dei 31 beni</a>
+      <a href="#lista">Lista da stampare</a>
+      <a href="#fonti">Fonti e limiti</a>
+    </nav>
+  </header>
+
+  <div class="toolbar no-print">
+    <button type="button" class="btn primary" id="btn-print">Stampa / Print</button>
+    <button type="button" class="btn" id="btn-print-lista">Stampa lista dei 31 beni (A4)</button>
+    <button type="button" class="btn" id="btn-csv">Scarica CSV</button>
+    <button type="button" class="btn" id="btn-backup">Backup JSON</button>
+    <label class="btn" for="file-import">Carica JSON</label>
+    <input type="file" id="file-import" accept="application/json,.json" class="sr-only">
+    <button type="button" class="btn danger" id="btn-clear">Azzera i dati del registro</button>
+  </div>
+  <p class="warn no-print" id="warn" role="alert"></p>
+  <p class="status no-print" id="status" role="status" aria-live="polite">Pronto / Ready</p>
+  <p class="note no-print">Tutto resta in questo browser (<code>localStorage</code>): nessun server, nessun cookie, nessun tracciamento. Fai un Backup JSON prima di cambiare computer o cancellare i dati del browser. Inserisci solo informazioni già pubbliche in elenchi ufficiali (riferimento o nome del bene, luogo pubblico, gestore, stato, fonte e data): non scrivere nomi di privati cittadini, numeri di telefono, email o indirizzi di case private oltre a quanto pubblica l'elenco ufficiale.</p>
+
+  <main>
+
+    <section aria-labelledby="h-sintesi" id="sintesi">
+      <h2 id="h-sintesi">1. Sintesi <span class="en">/ Summary</span></h2>
+      <div class="cards">
+        <div class="card hl">
+          <div class="k">Righe controllate <span class="en">/ Checked</span></div>
+          <div class="v" id="v-checked">11 / 31</div>
+          <div class="s" id="s-checked">data controllo compilata</div>
+        </div>
+        <div class="card">
+          <div class="k">In uso <span class="en">/ Active</span></div>
+          <div class="v" id="v-active">6</div>
+          <div class="s" id="s-active">Inattivo: 3 · Da verificare: 22</div>
+        </div>
+        <div class="card">
+          <div class="k">Lavoratori <span class="en">/ Workers</span></div>
+          <div class="v" id="v-workers">—</div>
+          <div class="s" id="s-workers">nessun dato pubblicato</div>
+          <div class="d" id="d-workers">dato mancante su 31 righe di 31</div>
+        </div>
+        <div class="card">
+          <div class="k">Lavoratori mancanti <span class="en">/ Missing</span></div>
+          <div class="v" id="v-missing">31 / 31</div>
+          <div class="s">righe senza un numero pubblicato (vuoto = non pubblicato)</div>
+        </div>
+        <div class="card">
+          <div class="k">Elencati Agrorinasce <span class="en">/ Listed</span></div>
+          <div class="v" id="v-listed">11</div>
+          <div class="s">lista Agrorinasce, consultata il 26 dicembre 2026 [S87]</div>
+        </div>
+        <div class="card">
+          <div class="k">Non elencati <span class="en">/ Not listed</span></div>
+          <div class="v" id="v-notlisted">20</div>
+          <div class="s">nei 31 del 2023 [S91], non nella lista Agrorinasce [S87]</div>
+        </div>
+      </div>
+
+      <div class="baseline">
+        <h3>Collegamento allo studio — S08 e S09</h3>
+        <p><strong>S08 — Beni confiscati in uso.</strong> Base: 31 totali (2023) [S91]; 11 elencati da Agrorinasce (2026) [S87]. Traguardo: 31 righe con stato e lavoratori.</p>
+        <p><strong>S09 — Lavoratori sui beni di Casapesenna (e dove vivono).</strong> Base: 3 in un campione di 5 beni (2022) [S88]; oggi sconosciuto. Traguardo: Pubblicare ogni 6 mesi.</p>
+        <p class="small">I 3 lavoratori del 2022 sono unità lavorative (ULA) rilevate in un campione di 5 beni, di cui 3 valorizzati: lo studio non dice quali beni siano. Non assegnarli a una riga e non contarli qui come se fossero un dato di oggi.</p>
+      </div>
+
+      <p class="note">«Vuoto = non pubblicato»: una casella Lavoratori vuota significa che il numero non è pubblicato, mai zero. Solo un numero intero scritto apposta (anche 0) è un dato. I totali si calcolano solo sulle righe valide; una riga con un valore non valido, o con un dato senza codice fonte, viene segnalata ed esclusa da conteggi e totali.</p>
+      <noscript>
+        <p class="note"><strong>JavaScript è spento:</strong> il registro modificabile, i conteggi e la lista stampabile non funzionano. Dati di partenza: 31 beni confiscati a Casapesenna (16 destinati al Comune, 15 in gestione) [S91]; 11 elencati da Agrorinasce, consultati il 26 dicembre 2026 [S87]; 3 unità lavorative in un campione di 5 beni, 3 valorizzati (2022) [S88]. I lavoratori di oggi non sono pubblicati.</p>
+      </noscript>
+    </section>
+
+    <section aria-labelledby="h-registro" id="registro" class="edit-section">
+      <h2 id="h-registro">2. Registro dei 31 beni <span class="en">/ Register of the 31 assets</span></h2>
+      <p class="note no-print">Compila ogni riga solo con informazioni trovate in un documento o elenco pubblico, e scrivi il codice fonte (per esempio <code>[S87]</code>, <code>[S91]</code> o il nome del documento) e la data del controllo. Se un dato non lo sai, lascia «da verificare»; se i lavoratori non sono pubblicati, lascia vuota la casella (vuoto = «non pubblicato», non zero). Ogni dato inserito senza fonte viene segnalato ed escluso dai totali. Per i lavoratori serve un numero intero da 0 a 99.999.</p>
+      <p class="note no-print"><strong>Stato del registro:</strong> «In uso» = la fonte dice attivo o aperto; «Inattivo» = la fonte dice lavori in corso o in progettazione (lo studio li conta tra gli asset «empty or not active»); «Da verificare» = la fonte non dà uno stato chiaro. Lo <em>Stato nella fonte</em> riporta le parole originali della fonte. Le righe 2 e 9 partono «Da verificare»: la 2 è segnata «Listed» senza tag di stato, la 9 dice «Works in progress; opened 10 July 2026». Chiedi conferma ad Agrorinasce o al Comune prima di cambiarle.</p>
+
+      <h3 id="h-elencati">Elencati da Agrorinasce — 11 righe [S87]</h3>
+      <div class="tablewrap">
+        <table id="tabella-elencati" class="registro">
+          <caption>Beni elencati da Agrorinasce (11) · prefilled dalle fonti dello studio [S87], controllati il 26/12/2026 · solo informazioni pubbliche</caption>
+          <thead>
+            <tr>
+              <th scope="col">N</th>
+              <th scope="col">Nome / riferimento pubblico</th>
+              <th scope="col">Luogo pubblico</th>
+              <th scope="col">Stato <span class="en">/ State</span><br><span class="th-sub">registro · nella fonte</span></th>
+              <th scope="col">Gestore <span class="en">/ Manager</span><br><span class="th-sub">tipo · nome</span></th>
+              <th scope="col" class="num">Lavoratori</th>
+              <th scope="col">Fonte <span class="en">/ Source</span></th>
+              <th scope="col">Controllato il</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-elencati" data-group="agrorinasce"></tbody>
+        </table>
+      </div>
+
+      <h3 id="h-non-elencati">Non elencati da Agrorinasce — 20 righe [S91]</h3>
+      <div class="tablewrap">
+        <table id="tabella-non-elencati" class="registro">
+          <caption>Beni confiscati presenti nei 31 [S91] ma non nella lista Agrorinasce [S87] · partono tutti «da verificare» · solo informazioni pubbliche</caption>
+          <thead>
+            <tr>
+              <th scope="col">N</th>
+              <th scope="col">Nome / riferimento pubblico</th>
+              <th scope="col">Luogo pubblico</th>
+              <th scope="col">Stato <span class="en">/ State</span><br><span class="th-sub">registro · nella fonte</span></th>
+              <th scope="col">Gestore <span class="en">/ Manager</span><br><span class="th-sub">tipo · nome</span></th>
+              <th scope="col" class="num">Lavoratori</th>
+              <th scope="col">Fonte <span class="en">/ Source</span></th>
+              <th scope="col">Controllato il</th>
+              <th scope="col">Note</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-non-elencati" data-group="non-elencato"></tbody>
+        </table>
+      </div>
+      <p class="note no-print">Le due tabelle sono separate apposta: le righe 1–11 vengono dalla lista Agrorinasce [S87]; le righe 12–31 sono i beni che risultano nei 31 del 2023 [S91] ma non nella lista Agrorinasce [S87]. Lo studio non pubblica i loro nomi, indirizzi o stati: non inventarli. Per chiederli, usa la richiesta pronta <code>../kit-comune-aperto/richieste/05-beni-confiscati.md</code>.</p>
+    </section>
+
+    <section aria-labelledby="h-lista" id="lista">
+      <h2 id="h-lista">3. Lista dei 31 beni confiscati a Casapesenna <span class="en no-print">/ A4 print view</span></h2>
+      <p class="note no-print">Questa lista è generata dal registro qui sopra. Con il bottone «Stampa lista dei 31 beni (A4)» viene stampata solo questa sezione, su una pagina A4. Le righe non valide non vengono stampate come dati: compaiono come «da correggere (vedi avvisi)» e sono escluse da conteggi e totali.</p>
+      <p class="lista-sum" id="lista-sum">Righe controllate: 11 / 31 · In uso: 6 · Lavoratori (solo dati pubblicati): — · mancante su 31 righe</p>
+      <p class="note" id="lista-invalid-note" role="alert"></p>
+      <div class="tablewrap">
+        <table id="tabella-lista">
+          <caption>Lista dei 31 beni confiscati a Casapesenna · 11 elencati da Agrorinasce [S87] · 20 non elencati, da verificare [S91] · vuoto = «non pubblicato» · non un elenco ufficiale</caption>
+          <thead>
+            <tr>
+              <th scope="col">N</th>
+              <th scope="col">Nome / riferimento pubblico</th>
+              <th scope="col">Luogo pubblico</th>
+              <th scope="col">Stato</th>
+              <th scope="col">Gestore</th>
+              <th scope="col" class="num">Lavoratori</th>
+              <th scope="col">Fonte</th>
+              <th scope="col">Controllato il</th>
+            </tr>
+          </thead>
+          <tbody id="lista-elencati" data-group="agrorinasce"></tbody>
+          <tbody id="lista-non-elencati" data-group="non-elencato"></tbody>
+        </table>
+      </div>
+      <p class="lista-foot" id="lista-foot">Lista dei 31 beni confiscati a Casapesenna (CE) · 11 elencati da Agrorinasce [S87] · 20 non elencati, da verificare [S91] · ogni riga riporta il codice fonte · vuoto = «non pubblicato» · pagina del gruppo civico, non un elenco ufficiale.</p>
+    </section>
+
+    <section aria-labelledby="h-fonti" class="sources" id="fonti">
+      <h2 id="h-fonti">Fonti e limiti <span class="en">/ Sources and limits</span></h2>
+      <ul>
+        <li><strong>[S91]</strong> CSV Asso.Vo.Ce, «Beni confiscati, beni liberati, beni comuni» (ottobre 2023), su dati ANBSC: a Casapesenna 31 immobili confiscati (16 destinati al Comune, 15 in gestione), lo stesso numero del catalogo 2021. In <code>casapesenna-study.md</code> §8 e §10.3.</li>
+        <li><strong>[S87]</strong> Agrorinasce, pagine «Casapesenna» (consultate il 26 dicembre 2026): elenco di 11 beni con stato, gestore, finanziamento e indirizzo; l'isola ecologica è di circa 19.800 m², confiscata da Vincenzo Zagaria; il centro per animali è di 750 m², confiscato da Alfredo Zara; il centro mozzarella è di circa 500 m², confiscato da Raffaele Capaldo. In <code>casapesenna-study.md</code> §8 e §10.3. Precompila le righe 1–11.</li>
+        <li><strong>[S88]</strong> SI.VALUTA, «Report finale di valutazione — Beni confiscati AgroRinasce» (giugno 2022): a Casapesenna 5 beni nel campione, 3 valorizzati, 3 unità lavorative (1,0 per bene valorizzato); il campione non nomina i singoli beni. In <code>the-solution.md</code> §6 (S09) e <code>casapesenna-study.md</code> §10.3.</li>
+        <li><strong>[S27]</strong> aperture del 10 luglio 2026 (centro mozzarella e centro per animali), riferite in <code>casapesenna-study.md</code> §10.3 [S27, S87].</li>
+        <li><strong>Perché conta:</strong> <code>sistema-e-bug.md</code> B05 (i beni sono vuoti; test di chiusura: 31 righe con stato e numero di lavoratori, aggiornate ogni 6 mesi); <code>the-solution.md</code> §3 progetto 4 (pubblicare la mappa dei 31; in inglese «Publish the map of the 31») e §6 (S08, S09); <code>where-the-gaps-are.md</code> n. 7–8. Richiesta pronta: <code>kit-comune-aperto/richieste/05-beni-confiscati.md</code>.</li>
+        <li><strong>Limite dei dati:</strong> solo 11 beni hanno dettagli pubblici nelle fonti dello studio; gli altri 20 partono «da verificare». Lo stato «Inattivo» raggruppa i beni che la fonte dice in lavori in corso o in progettazione (lo studio li chiama «empty or not active»). I lavoratori di oggi non sono pubblicati; i 3 del 2022 sono unità lavorative in un campione di 5 beni e non sono assegnabili a una riga. Il numero dei lavoratori e la loro residenza vanno chiesti per iscritto (S09).</li>
+        <li><strong>Cosa non è:</strong> non è un elenco ufficiale, non è una pagina del Comune o di Agrorinasce, non pubblica dati personali, non accusa nessuno. I nomi dei soggetti confiscatari compaiono solo dentro il riferimento pubblico del bene, come li riporta la lista ufficiale [S87] (righe 4, 7, 9).</li>
+        <li><strong>Questa pagina:</strong> file unico, nessuna libreria, nessun server, nessun tracciamento. I dati restano in questo browser (<code>localStorage</code>) ed esportabili in CSV e JSON. Chi apre il file su un altro browser parte dai dati iniziali.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer class="bot">
+    <p>Kit «Beni confiscati» · Comune di Casapesenna (CE) · pagina aggiornata dal basso. Ultimo aggiornamento dei dati pubblici: 26 dicembre 2026.<br>
+    <span class="en">Grassroots register of the 31 seized assets. Public data last updated: 26 December 2026. Not an official town or Agrorinasce page.</span></p>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var STORAGE_KEY = 'casapesenna-beni-confiscati-v1';
+  var VERSION = 1;
+  var TOTAL = 31;
+  var LISTED_COUNT = 11;
+  var NOT_LISTED_COUNT = 20;
+  var GROUP_LISTED = 'agrorinasce';
+  var GROUP_NOT_LISTED = 'non-elencato';
+  var GROUP_LABELS = { agrorinasce: 'Agrorinasce', 'non-elencato': 'non elencato' };
+  var STATES = ['In uso', 'Inattivo', 'Da verificare'];
+  var MANAGERS = ['Agrorinasce', 'altro', 'da verificare'];
+  var WORKERS_MAX = 99999;
+  var DEFAULT_CHECKED = '2026-12-26';
+  var PLACEHOLDER = 'da verificare';
+  var WORKERS_MISSING_LABEL = 'non pubblicato';
+  var S08_BASE = '31 totali (2023) [S91]; 11 elencati da Agrorinasce (2026) [S87]';
+  var S08_TARGET = '31 righe con stato e lavoratori';
+  var S09_BASE = '3 in un campione di 5 beni (2022) [S88]; oggi sconosciuto';
+  var S09_TARGET = 'Pubblicare ogni 6 mesi';
+
+  // The 11 assets listed by Agrorinasce, copied verbatim from casapesenna-study.md section 10.3 [S87]
+  // (accessed 26 Dec 2026). No per-asset name, place, manager or state is invented.
+  var ASSETS = [
+    { n: 1, name: 'Euro-Mediterranean centre and youth hostel', place: 'Via Raffaello', sourceState: 'Active', state: 'In uso', manager: 'altro', managerName: 'Giosef Italy' },
+    { n: 2, name: 'Youth centre for art and culture', place: 'Via Cagliari', sourceState: 'Listed', state: 'Da verificare', manager: 'altro', managerName: 'APS Circolo Letterario MaeditActio' },
+    { n: 3, name: 'Sports centre', place: 'Via Perugia 7', sourceState: 'Active', state: 'In uso', manager: 'altro', managerName: 'Coop. sociale Autonomy Onlus' },
+    { n: 4, name: 'Waste drop-off centre (isola ecologica), about 19,800 m² confiscated from Vincenzo Zagaria', place: 'Via S. Antonio', sourceState: 'Active', state: 'In uso', manager: 'Agrorinasce', managerName: 'Agrorinasce and the town' },
+    { n: 5, name: 'Social agriculture centre', place: 'Via S. Antonio', sourceState: 'Works in progress', state: 'Inattivo', manager: 'altro', managerName: 'Coop. sociale Apeiron' },
+    { n: 6, name: "Associations' house and health house", place: 'Town centre', sourceState: 'Active', state: 'In uso', manager: 'altro', managerName: 'Coop. Partenope, Civil Protection, parish of S. Croce' },
+    { n: 7, name: 'Mozzarella centre (about 500 m², confiscated from Raffaele Capaldo)', place: 'Corso Europa', sourceState: 'Works completed; opened 10 July 2026', state: 'In uso', manager: 'altro', managerName: 'Coop. Raggio di Sole and Comunità Evangelica' },
+    { n: 8, name: 'Community for minors in the penal system', place: 'Via Genova', sourceState: 'Active', state: 'In uso', manager: 'altro', managerName: 'Autonomy Onlus' },
+    { n: 9, name: 'Centre for pets (750 m², confiscated from Alfredo Zara)', place: 'Via Limitone IV trav., Monte della Taglia', sourceState: 'Works in progress; opened 10 July 2026', state: 'Da verificare', manager: 'altro', managerName: 'ANPAA' },
+    { n: 10, name: 'Social housing: two confiscated villas rebuilt, plus a public park', place: 'Via Limitone', sourceState: 'Works in progress', state: 'Inattivo', manager: 'Agrorinasce', managerName: 'Agrorinasce' },
+    { n: 11, name: 'Nursery', place: 'Via Rossini', sourceState: 'In design', state: 'Inattivo', manager: 'Agrorinasce', managerName: 'Agrorinasce' }
+  ];
+
+  function str(v) {
+    return (v === null || typeof v === 'undefined') ? '' : String(v);
+  }
+
+  // Accepts dot or comma decimals, strips thousands separators, rejects junk.
+  function num(v) {
+    if (v === '' || v === null || typeof v === 'undefined') { return null; }
+    var s = String(v).trim().replace(/\s+/g, '');
+    if (s === '') { return null; }
+    if (s.indexOf(',') !== -1) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    }
+    if (!/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(s)) { return null; }
+    var n = Number(s);
+    return isFinite(n) ? n : null;
+  }
+
+  // Stored/imported values: keep integers as dot-decimal strings; junk becomes blank, never zero.
+  function canonicalNumber(raw) {
+    var n = num(raw);
+    return n === null ? '' : String(n);
+  }
+
+  function fmtInt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  function todayISO() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1).padStart(2, '0');
+    var day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function isValidDate(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) { return false; }
+    var y = Number(iso.slice(0, 4));
+    var m = Number(iso.slice(5, 7));
+    var d = Number(iso.slice(8, 10));
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) { return false; }
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+
+  function groupOf(n) {
+    var x = Number(n);
+    if (Math.floor(x) !== x) { return null; }
+    if (x >= 1 && x <= LISTED_COUNT) { return GROUP_LISTED; }
+    if (x > LISTED_COUNT && x <= TOTAL) { return GROUP_NOT_LISTED; }
+    return null;
+  }
+
+  function workersError(raw) {
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    var n = num(raw);
+    if (n === null) { return 'Lavoratori: numero non valido'; }
+    if (n < 0 || n > WORKERS_MAX) { return 'Lavoratori: fuori intervallo (0–' + WORKERS_MAX + ')'; }
+    if (Math.floor(n) !== n) { return 'Lavoratori: serve un numero intero'; }
+    return null;
+  }
+
+  function checkedError(raw) {
+    if (raw === '' || raw === null || typeof raw === 'undefined' || String(raw).trim() === '') { return null; }
+    if (!isValidDate(String(raw))) { return 'Data controllo: data non valida'; }
+    return null;
+  }
+
+  function enumError(label, allowed, raw) {
+    if (allowed.indexOf(str(raw)) === -1) { return label + ': valore non valido'; }
+    return null;
+  }
+
+  function isPlaceholder(v) {
+    var s = str(v).trim();
+    return s === '' || s === PLACEHOLDER;
+  }
+
+  // A row carries a fact (beyond the 'da verificare' placeholder or a blank 'non pubblicato').
+  function rowHasFact(r) {
+    if (!r || typeof r !== 'object') { return false; }
+    if (!isPlaceholder(r.name) || !isPlaceholder(r.place) || !isPlaceholder(r.managerName) || !isPlaceholder(r.sourceState)) { return true; }
+    if (str(r.state).trim() !== 'Da verificare') { return true; }
+    if (str(r.manager).trim() !== 'da verificare') { return true; }
+    if (str(r.workers).trim() !== '') { return true; }
+    if (str(r.note).trim() !== '') { return true; }
+    if (str(r.checked).trim() !== '') { return true; }
+    return false;
+  }
+
+  function rowErrors(r) {
+    r = r || {};
+    var out = [];
+    function add(field, message) { out.push({ field: field, message: message }); }
+    if (str(r.name).trim() === '') { add('name', 'Nome / riferimento pubblico: campo vuoto (scrivi «da verificare»)'); }
+    if (str(r.place).trim() === '') { add('place', 'Luogo pubblico: campo vuoto (scrivi «da verificare»)'); }
+    var se = enumError('Stato', STATES, r.state);
+    if (se) { add('state', se); }
+    if (str(r.sourceState).trim() === '') { add('sourceState', 'Stato nella fonte: campo vuoto (scrivi «da verificare»)'); }
+    var me = enumError('Gestore', MANAGERS, r.manager);
+    if (me) { add('manager', me); }
+    if (str(r.managerName).trim() === '') { add('managerName', 'Nome gestore: campo vuoto (scrivi «da verificare»)'); }
+    var we = workersError(r.workers);
+    if (we) { add('workers', we); }
+    var ce = checkedError(r.checked);
+    if (ce) { add('checked', ce); }
+    if (rowHasFact(r) && str(r.source).trim() === '') { add('source', 'Fonte: manca il codice fonte per un dato inserito'); }
+    return out;
+  }
+
+  function rowValid(r) {
+    return rowErrors(r).length === 0;
+  }
+
+  function blankRow(n) {
+    return {
+      n: n, name: PLACEHOLDER, place: PLACEHOLDER, state: 'Da verificare', sourceState: PLACEHOLDER,
+      manager: 'da verificare', managerName: PLACEHOLDER, workers: '', source: '', checked: '', note: ''
+    };
+  }
+
+  function prefilledRow(n) {
+    var r = blankRow(n);
+    for (var i = 0; i < ASSETS.length; i++) {
+      if (ASSETS[i].n === n) {
+        r.name = ASSETS[i].name;
+        r.place = ASSETS[i].place;
+        r.state = ASSETS[i].state;
+        r.sourceState = ASSETS[i].sourceState;
+        r.manager = ASSETS[i].manager;
+        r.managerName = ASSETS[i].managerName;
+        r.source = '[S87]';
+        r.checked = DEFAULT_CHECKED;
+        return r;
+      }
+    }
+    return r;
+  }
+
+  function rowDefault(n) {
+    return (n >= 1 && n <= LISTED_COUNT) ? prefilledRow(n) : blankRow(n);
+  }
+
+  function defaultRows() {
+    var out = [];
+    for (var n = 1; n <= TOTAL; n++) { out.push(rowDefault(n)); }
+    return out;
+  }
+
+  function defaultState() {
+    return { version: VERSION, rows: defaultRows(), updatedAt: '' };
+  }
+
+  function normalizeRow(input, n) {
+    var base = blankRow(n);
+    if (!input || typeof input !== 'object' || Array.isArray(input)) { return base; }
+    function text(field) {
+      return Object.prototype.hasOwnProperty.call(input, field) ? str(input[field]) : base[field];
+    }
+    return {
+      n: n,
+      name: text('name'),
+      place: text('place'),
+      state: text('state'),
+      sourceState: text('sourceState'),
+      manager: text('manager'),
+      managerName: text('managerName'),
+      workers: Object.prototype.hasOwnProperty.call(input, 'workers') ? canonicalNumber(input.workers) : '',
+      source: text('source'),
+      checked: text('checked'),
+      note: text('note')
+    };
+  }
+
+  function normalizeRows(input) {
+    var byN = {};
+    if (Array.isArray(input)) {
+      for (var i = 0; i < input.length; i++) {
+        var r = input[i];
+        if (!r || typeof r !== 'object' || Array.isArray(r)) { continue; }
+        var n = num(r.n);
+        if (n !== null && Math.floor(n) === n && n >= 1 && n <= TOTAL) { byN[String(n)] = r; }
+      }
+    }
+    var out = [];
+    for (var k = 1; k <= TOTAL; k++) { out.push(normalizeRow(byN[String(k)], k)); }
+    return out;
+  }
+
+  function normalizeState(raw) {
+    var s = defaultState();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return s; }
+    if (Array.isArray(raw.rows)) { s.rows = normalizeRows(raw.rows); }
+    s.updatedAt = str(raw.updatedAt);
+    return s;
+  }
+
+  function isValidBackup(raw) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) { return false; }
+    if (raw.version !== VERSION) { return false; }
+    if (!Array.isArray(raw.rows) || raw.rows.length !== TOTAL) { return false; }
+    var seen = {};
+    for (var i = 0; i < raw.rows.length; i++) {
+      var r = raw.rows[i];
+      if (!r || typeof r !== 'object' || Array.isArray(r)) { return false; }
+      if (typeof r.n !== 'number' || Math.floor(r.n) !== r.n || r.n < 1 || r.n > TOTAL) { return false; }
+      if (seen[r.n]) { return false; }
+      seen[r.n] = true;
+    }
+    for (var k = 1; k <= TOTAL; k++) { if (!seen[k]) { return false; } }
+    return true;
+  }
+
+  function rowAt(rows, n) {
+    if (Array.isArray(rows)) {
+      for (var i = 0; i < rows.length; i++) {
+        var r = rows[i];
+        if (r && typeof r === 'object' && Number(r.n) === n) { return r; }
+      }
+    }
+    return blankRow(n);
+  }
+
+  // Counts and sums only over valid rows; invalid rows are reported, never coerced.
+  function rowSummary(rows) {
+    var out = {
+      total: TOTAL, checked: 0, active: 0, inactive: 0, toVerify: 0,
+      workersTotal: null, workersRows: 0, workersMissing: TOTAL,
+      invalidRows: 0, invalidCells: 0, errors: []
+    };
+    for (var n = 1; n <= TOTAL; n++) {
+      var r = rowAt(rows, n);
+      var errs = rowErrors(r);
+      if (errs.length) {
+        out.invalidRows++;
+        out.invalidCells += errs.length;
+        for (var e = 0; e < errs.length; e++) {
+          out.errors.push({ n: n, field: errs[e].field, message: errs[e].message });
+        }
+        continue;
+      }
+      if (str(r.checked).trim() !== '') { out.checked++; }
+      if (r.state === 'In uso') { out.active++; }
+      else if (r.state === 'Inattivo') { out.inactive++; }
+      else if (r.state === 'Da verificare') { out.toVerify++; }
+      if (str(r.workers).trim() !== '') {
+        var w = num(r.workers);
+        if (out.workersTotal === null) { out.workersTotal = 0; }
+        out.workersTotal += w;
+        out.workersRows++;
+      }
+    }
+    out.workersMissing = TOTAL - out.workersRows;
+    return out;
+  }
+
+  // Rows for the one-page printable list. An invalid row is never printed as a fact.
+  function printRows(rows) {
+    var out = [];
+    for (var n = 1; n <= TOTAL; n++) {
+      var r = rowAt(rows, n);
+      var g = groupOf(n);
+      var errs = rowErrors(r);
+      if (errs.length) {
+        out.push({
+          n: n, group: g, invalid: true, errorCount: errs.length,
+          name: 'da correggere (vedi avvisi)', place: '—', state: '—', manager: '—',
+          workers: '—', source: '—', checked: '—'
+        });
+        continue;
+      }
+      var workers = str(r.workers).trim() === '' ? WORKERS_MISSING_LABEL : fmtInt(num(r.workers));
+      out.push({
+        n: n, group: g, invalid: false, errorCount: 0,
+        name: str(r.name), place: str(r.place), state: str(r.state), manager: str(r.managerName),
+        workers: workers,
+        source: str(r.source).trim() === '' ? '—' : str(r.source),
+        checked: str(r.checked).trim() === '' ? '—' : str(r.checked)
+      });
+    }
+    return out;
+  }
+
+  function csvCell(v) {
+    var s = (v === null || typeof v === 'undefined') ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s)) { s = "'" + s; }
+    if (/[",\r\n]/.test(s)) { s = '"' + s.replace(/"/g, '""') + '"'; }
+    return s;
+  }
+
+  function csvRow(arr) {
+    return arr.map(csvCell).join(',');
+  }
+
+  function csvAll(state, today) {
+    state = state || defaultState();
+    today = today || todayISO();
+    var rows = normalizeRows(state.rows);
+    var lines = [];
+    lines.push(csvRow(['Casapesenna — Beni confiscati (export)']));
+    lines.push(csvRow(['Generato il', today]));
+    lines.push('');
+
+    lines.push(csvRow(['REGISTRO DEI 31 BENI (solo informazioni pubbliche da elenchi ufficiali; vuoto = non pubblicato)']));
+    lines.push(csvRow(['N', 'Gruppo', 'Nome / riferimento pubblico', 'Luogo pubblico', 'Stato', 'Stato nella fonte', 'Gestore', 'Nome gestore', 'Lavoratori (vuoto = non pubblicato)', 'Fonte', 'Controllato il', 'Note', 'Stato riga']));
+    rows.forEach(function (r) {
+      var invalid = rowErrors(r).length > 0;
+      lines.push(csvRow([
+        r.n, GROUP_LABELS[groupOf(r.n)], r.name, r.place, r.state, r.sourceState,
+        r.manager, r.managerName, r.workers, r.source, r.checked, r.note,
+        invalid ? 'non valida (esclusa dai conteggi)' : 'valida'
+      ]));
+    });
+    lines.push('');
+
+    lines.push(csvRow(['SINTESI (calcolata sulle righe valide; le righe con valori non validi sono escluse)']));
+    var sum = rowSummary(rows);
+    lines.push(csvRow(['Righe controllate', sum.checked, 'di', TOTAL]));
+    lines.push(csvRow(['In uso', sum.active]));
+    lines.push(csvRow(['Inattivo', sum.inactive]));
+    lines.push(csvRow(['Da verificare (stato)', sum.toVerify]));
+    lines.push(csvRow(['Lavoratori (somma sui soli dati pubblicati)', sum.workersTotal === null ? '' : sum.workersTotal]));
+    lines.push(csvRow(['Righe con lavoratori pubblicati', sum.workersRows]));
+    lines.push(csvRow(['Righe senza lavoratori pubblicati', sum.workersMissing]));
+    lines.push(csvRow(['Righe con valori non validi (escluse)', sum.invalidRows]));
+    lines.push('');
+
+    lines.push(csvRow(['RIFERIMENTI DELLO STUDIO']));
+    lines.push(csvRow(['S08 — Beni confiscati in uso', 'Base: ' + S08_BASE, 'Traguardo: ' + S08_TARGET]));
+    lines.push(csvRow(['S09 — Lavoratori sui beni di Casapesenna (e dove vivono)', 'Base: ' + S09_BASE, 'Traguardo: ' + S09_TARGET]));
+    return lines.join('\r\n') + '\r\n';
+  }
+
+  var Kit = {
+    STORAGE_KEY: STORAGE_KEY,
+    VERSION: VERSION,
+    TOTAL: TOTAL,
+    LISTED_COUNT: LISTED_COUNT,
+    NOT_LISTED_COUNT: NOT_LISTED_COUNT,
+    GROUP_LISTED: GROUP_LISTED,
+    GROUP_NOT_LISTED: GROUP_NOT_LISTED,
+    GROUP_LABELS: GROUP_LABELS,
+    STATES: STATES,
+    MANAGERS: MANAGERS,
+    WORKERS_MAX: WORKERS_MAX,
+    DEFAULT_CHECKED: DEFAULT_CHECKED,
+    PLACEHOLDER: PLACEHOLDER,
+    WORKERS_MISSING_LABEL: WORKERS_MISSING_LABEL,
+    S08_BASE: S08_BASE,
+    S08_TARGET: S08_TARGET,
+    S09_BASE: S09_BASE,
+    S09_TARGET: S09_TARGET,
+    ASSETS: ASSETS,
+    num: num,
+    canonicalNumber: canonicalNumber,
+    fmtInt: fmtInt,
+    todayISO: todayISO,
+    isValidDate: isValidDate,
+    groupOf: groupOf,
+    workersError: workersError,
+    checkedError: checkedError,
+    enumError: enumError,
+    rowHasFact: rowHasFact,
+    rowErrors: rowErrors,
+    rowValid: rowValid,
+    blankRow: blankRow,
+    prefilledRow: prefilledRow,
+    rowDefault: rowDefault,
+    defaultRows: defaultRows,
+    defaultState: defaultState,
+    normalizeRow: normalizeRow,
+    normalizeRows: normalizeRows,
+    normalizeState: normalizeState,
+    isValidBackup: isValidBackup,
+    rowAt: rowAt,
+    rowSummary: rowSummary,
+    printRows: printRows,
+    csvCell: csvCell,
+    csvAll: csvAll
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = Kit;
+  }
+
+  if (typeof document === 'undefined') {
+    return;
+  }
+
+  window.CasapesennaBeni = Kit;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state = loadState();
+  var saveTimer = null;
+  var dirty = false;
+
+  function esc(s) {
+    return String(s === null || typeof s === 'undefined' ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  function lsGet(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function lsSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function lsRemove(key) {
+    try { window.localStorage.removeItem(key); } catch (e) { /* ignore */ }
+  }
+
+  function loadState() {
+    try {
+      var raw = lsGet(STORAGE_KEY);
+      if (!raw) { return defaultState(); }
+      return normalizeState(JSON.parse(raw));
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  function setStatus(text) {
+    $('status').textContent = text;
+  }
+
+  function saveNow() {
+    state.updatedAt = new Date().toISOString();
+    var ok = lsSet(STORAGE_KEY, JSON.stringify(state));
+    if (ok) {
+      dirty = false;
+      setStatus('Salvato in questo browser — ' + new Date().toLocaleTimeString('it-IT'));
+    } else {
+      setStatus('Non riesco a salvare in questo browser: scarica il Backup JSON.');
+    }
+  }
+
+  function scheduleSave() {
+    dirty = true;
+    if (saveTimer) { window.clearTimeout(saveTimer); }
+    saveTimer = window.setTimeout(function () { saveTimer = null; if (dirty) { saveNow(); } }, 250);
+  }
+
+  function flushSave(silent) {
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    if (!dirty) { return; }
+    if (silent) {
+      state.updatedAt = new Date().toISOString();
+      if (lsSet(STORAGE_KEY, JSON.stringify(state))) { dirty = false; }
+    } else {
+      saveNow();
+    }
+  }
+
+  function markInvalid(el, isInvalid, message) {
+    if (isInvalid) {
+      el.setAttribute('aria-invalid', 'true');
+      if (message) { el.title = message; }
+    } else {
+      el.removeAttribute('aria-invalid');
+      el.removeAttribute('title');
+    }
+  }
+
+  var FIELD_LABELS = {
+    name: 'Nome / riferimento pubblico',
+    place: 'Luogo pubblico',
+    state: 'Stato registro',
+    sourceState: 'Stato nella fonte',
+    manager: 'Tipo di gestore',
+    managerName: 'Nome gestore',
+    workers: 'Lavoratori',
+    source: 'Fonte',
+    checked: 'Controllato il',
+    note: 'Note'
+  };
+
+  function onRowEdit(n, field, el) {
+    var row = state.rows[n - 1];
+    if (!row) { return; }
+    row[field] = el.value;
+    updateAll();
+    scheduleSave();
+  }
+
+  function makeInput(n, field, type, value, placeholder) {
+    var input = document.createElement('input');
+    input.type = type;
+    input.value = value === null || typeof value === 'undefined' ? '' : value;
+    input.setAttribute('data-n', String(n));
+    input.setAttribute('data-field', field);
+    input.setAttribute('aria-label', FIELD_LABELS[field] + ', bene ' + n);
+    if (type === 'number') {
+      input.min = '0';
+      input.max = String(WORKERS_MAX);
+      input.step = '1';
+      input.inputMode = 'numeric';
+    }
+    if (placeholder) { input.placeholder = placeholder; }
+    input.addEventListener('input', function () { onRowEdit(n, field, input); });
+    input.addEventListener('change', function () { onRowEdit(n, field, input); });
+    return input;
+  }
+
+  function makeSelect(n, field, allowed, value) {
+    var select = document.createElement('select');
+    select.setAttribute('data-n', String(n));
+    select.setAttribute('data-field', field);
+    select.setAttribute('aria-label', FIELD_LABELS[field] + ', bene ' + n);
+    allowed.forEach(function (opt) {
+      var o = document.createElement('option');
+      o.value = opt;
+      o.textContent = opt;
+      select.appendChild(o);
+    });
+    select.value = allowed.indexOf(str(value)) !== -1 ? value : '';
+    select.addEventListener('change', function () { onRowEdit(n, field, select); });
+    return select;
+  }
+
+  function tdWith(el, cls) {
+    var td = document.createElement('td');
+    if (cls) { td.className = cls; }
+    td.appendChild(el);
+    return td;
+  }
+
+  function stack(children) {
+    var div = document.createElement('div');
+    div.className = 'stack';
+    children.forEach(function (c) { div.appendChild(c); });
+    return div;
+  }
+
+  function buildGroup(tbody, from, to) {
+    tbody.innerHTML = '';
+    for (var n = from; n <= to; n++) {
+      var row = state.rows[n - 1];
+      var tr = document.createElement('tr');
+      tr.setAttribute('data-n', String(n));
+      tr.setAttribute('data-group', groupOf(n));
+      var th = document.createElement('th');
+      th.scope = 'row';
+      th.className = 'rownum';
+      th.textContent = String(n);
+      tr.appendChild(th);
+
+      tr.appendChild(tdWith(makeInput(n, 'name', 'text', row.name, 'da verificare')));
+      tr.appendChild(tdWith(makeInput(n, 'place', 'text', row.place, 'da verificare')));
+      tr.appendChild(tdWith(stack([
+        makeSelect(n, 'state', STATES, row.state),
+        makeInput(n, 'sourceState', 'text', row.sourceState, 'stato nella fonte')
+      ])));
+      tr.appendChild(tdWith(stack([
+        makeSelect(n, 'manager', MANAGERS, row.manager),
+        makeInput(n, 'managerName', 'text', row.managerName, 'nome dalla fonte')
+      ])));
+      tr.appendChild(tdWith(makeInput(n, 'workers', 'number', row.workers, 'non pubblicato'), 'num'));
+      tr.appendChild(tdWith(makeInput(n, 'source', 'text', row.source, '[S#] o fonte')));
+      tr.appendChild(tdWith(makeInput(n, 'checked', 'date', row.checked, '')));
+      tr.appendChild(tdWith(makeInput(n, 'note', 'text', row.note, 'solo note pubbliche')));
+      tbody.appendChild(tr);
+    }
+  }
+
+  function buildRegister() {
+    buildGroup($('tbody-elencati'), 1, LISTED_COUNT);
+    buildGroup($('tbody-non-elencati'), LISTED_COUNT + 1, TOTAL);
+  }
+
+  function buildList() {
+    var rows = printRows(state.rows);
+    var bodies = { agrorinasce: $('lista-elencati'), 'non-elencato': $('lista-non-elencati') };
+    var heads = {
+      agrorinasce: 'Elencati da Agrorinasce — 11 righe · fonte [S87] · controllati il 26/12/2026',
+      'non-elencato': 'Non elencati da Agrorinasce — 20 righe · presenti nei 31 [S91] · da verificare'
+    };
+    Object.keys(bodies).forEach(function (g) {
+      var tbody = bodies[g];
+      tbody.innerHTML = '';
+      var head = document.createElement('tr');
+      head.className = 'grouphead';
+      head.setAttribute('data-grouphead', g);
+      var th = document.createElement('th');
+      th.colSpan = 8;
+      th.scope = 'colgroup';
+      th.textContent = heads[g];
+      head.appendChild(th);
+      tbody.appendChild(head);
+    });
+    rows.forEach(function (r) {
+      var tbody = bodies[r.group];
+      var tr = document.createElement('tr');
+      if (r.invalid) { tr.className = 'row-invalid'; }
+      tr.setAttribute('data-n', String(r.n));
+      tr.setAttribute('data-group', r.group);
+      if (r.invalid) { tr.setAttribute('data-invalid', 'true'); }
+      tr.innerHTML =
+        '<th scope="row">' + esc(r.n) + '</th>' +
+        '<td>' + esc(r.name) + '</td>' +
+        '<td>' + esc(r.place) + '</td>' +
+        '<td>' + esc(r.state) + '</td>' +
+        '<td>' + esc(r.manager) + '</td>' +
+        '<td class="num">' + esc(r.workers) + '</td>' +
+        '<td>' + esc(r.source) + '</td>' +
+        '<td>' + esc(r.checked) + '</td>';
+      tbody.appendChild(tr);
+    });
+  }
+
+  function updateAll() {
+    var sum = rowSummary(state.rows);
+    var warnParts = [];
+
+    var controls = document.querySelectorAll('#tbody-elencati input, #tbody-elencati select, #tbody-non-elencati input, #tbody-non-elencati select');
+    for (var j = 0; j < controls.length; j++) {
+      var el = controls[j];
+      var n = Number(el.getAttribute('data-n'));
+      var field = el.getAttribute('data-field');
+      var row = state.rows[n - 1];
+      var err = null;
+      if (row) {
+        var errs = rowErrors(row);
+        for (var k = 0; k < errs.length; k++) {
+          if (errs[k].field === field) { err = errs[k]; break; }
+        }
+      }
+      markInvalid(el, !!err, err ? err.message : null);
+    }
+    sum.errors.forEach(function (e) {
+      warnParts.push('Riga ' + e.n + ' — ' + e.message);
+    });
+    $('warn').textContent = warnParts.length
+      ? 'Valori non validi, esclusi da conteggi e totali: ' + warnParts.join('; ') + '.'
+      : '';
+
+    $('v-checked').textContent = sum.checked + ' / ' + TOTAL;
+    $('s-checked').textContent = 'data controllo compilata · righe non valide: ' + sum.invalidRows;
+    $('v-active').textContent = String(sum.active);
+    $('s-active').textContent = 'Inattivo: ' + sum.inactive + ' · Da verificare: ' + sum.toVerify;
+    $('v-workers').textContent = sum.workersTotal === null ? '—' : fmtInt(sum.workersTotal);
+    $('s-workers').textContent = sum.workersRows === 0
+      ? 'nessun dato pubblicato'
+      : 'somma su ' + sum.workersRows + ' righe con dato pubblicato';
+    if (sum.workersRows === 0) {
+      $('d-workers').textContent = 'dato mancante su ' + sum.workersMissing + ' righe di ' + TOTAL;
+    } else if (sum.workersRows < 30) {
+      $('d-workers').textContent = 'campione ridotto: ' + sum.workersRows + ' di ' + TOTAL + ' righe · mancante su ' + sum.workersMissing + ' · non è il totale dei 31 beni';
+    } else {
+      $('d-workers').textContent = 'mancante su ' + sum.workersMissing + ' righe di ' + TOTAL;
+    }
+    $('v-missing').textContent = sum.workersMissing + ' / ' + TOTAL;
+    $('v-listed').textContent = String(LISTED_COUNT);
+    $('v-notlisted').textContent = String(NOT_LISTED_COUNT);
+
+    var workerText = sum.workersTotal === null ? '—' : fmtInt(sum.workersTotal);
+    $('lista-sum').textContent = 'Righe controllate: ' + sum.checked + ' / ' + TOTAL +
+      ' · In uso: ' + sum.active + ' · Inattivo: ' + sum.inactive + ' · Da verificare: ' + sum.toVerify +
+      ' · Lavoratori (solo dati pubblicati): ' + workerText + ' (su ' + sum.workersRows + ' righe; mancante su ' + sum.workersMissing + ' di ' + TOTAL + ')';
+    $('lista-invalid-note').textContent = sum.invalidRows > 0
+      ? 'Attenzione: righe non valide: ' + sum.invalidRows + '. Compaiono come «da correggere (vedi avvisi)» e sono escluse da conteggi e totali.'
+      : '';
+    buildList();
+  }
+
+  function download(filename, text, mime) {
+    var blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    window.setTimeout(function () {
+      if (a.parentNode) { a.parentNode.removeChild(a); }
+      URL.revokeObjectURL(url);
+    }, 100);
+  }
+
+  $('btn-print').addEventListener('click', function () {
+    flushSave(true);
+    window.print();
+  });
+
+  $('btn-print-lista').addEventListener('click', function () {
+    flushSave(true);
+    document.body.classList.add('print-lista');
+    try {
+      window.print();
+    } finally {
+      document.body.classList.remove('print-lista');
+    }
+  });
+
+  $('btn-csv').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-beni-confiscati-' + today + '.csv';
+    download(filename, '\ufeff' + csvAll(state, today), 'text/csv;charset=utf-8');
+    setStatus('CSV scaricato — ' + filename);
+  });
+
+  $('btn-backup').addEventListener('click', function () {
+    flushSave(true);
+    var today = todayISO();
+    var filename = 'casapesenna-beni-confiscati-backup-' + today + '.json';
+    download(filename, JSON.stringify(state, null, 2), 'application/json');
+    setStatus('Backup JSON scaricato — ' + filename);
+  });
+
+  $('file-import').addEventListener('change', function (ev) {
+    var file = ev.target.files && ev.target.files[0];
+    if (!file) { return; }
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var raw = JSON.parse(String(reader.result));
+        if (!Kit.isValidBackup(raw)) { throw new Error('invalid backup'); }
+        state = normalizeState(raw);
+        buildRegister();
+        updateAll();
+        saveNow();
+        setStatus('Backup caricato — ' + new Date().toLocaleTimeString('it-IT'));
+      } catch (e) {
+        $('warn').textContent = 'File JSON non valido: il backup non è stato caricato. I dati attuali non sono stati toccati.';
+        setStatus('Backup non caricato');
+      }
+      ev.target.value = '';
+    };
+    reader.readAsText(file);
+  });
+
+  $('btn-clear').addEventListener('click', function () {
+    if (!window.confirm('Azzera tutti i dati del registro salvati in questo browser? Scarica prima il Backup JSON se ti servono.')) { return; }
+    if (saveTimer) { window.clearTimeout(saveTimer); saveTimer = null; }
+    dirty = false;
+    lsRemove(STORAGE_KEY);
+    state = defaultState();
+    buildRegister();
+    updateAll();
+    setStatus('Dati azzerati in questo browser.');
+  });
+
+  window.addEventListener('pagehide', function () { flushSave(true); });
+  window.addEventListener('beforeunload', function () { flushSave(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'hidden') { flushSave(true); }
+  });
+
+  buildRegister();
+  updateAll();
+  setStatus('Pronto / Ready');
+})();
+</script>
+</body>
+</html>

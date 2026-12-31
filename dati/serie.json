@@ -1,0 +1,585 @@
+{
+  "schema": "serie-v1",
+  "generato_da": "agente/costruisci-dati.mjs",
+  "nota": "Mirror di cause-profonde.md Part 1 (affermazioni) e the-solution.md §6 (21 indicatori S01-S21), più 10 numeri chiave curati. Non modificare a mano: rigenerare con node agente/costruisci-dati.mjs.",
+  "affermazioni": [
+    {
+      "numero": 1,
+      "affermazione": "**\"Our people are lazy / 3 in 5 adults do not work.\"** (common saying; partly fed by our earlier wording)",
+      "cosa_dice_il_record": "The employment rate is **36.0%** (2023), but it covers people **aged 15+**, including students and pensioners. On the same measure: province **40.9%**, Campania **40.0%**. Unemployment: **14.6%** vs **11.3%** in the province. Inactivity: **57.8%** vs **53.9%**. The gap is real but 4.9 points, not 15. See Part 3 for the \"lazy\" excuse.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (number right; age label and gap wrong)",
+      "fonti_testo": "[K1]; [S8, S9]",
+      "fonti": [
+        "K1",
+        "S8",
+        "S9"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 2,
+      "affermazione": "**Paolo: \"My brother had to use the elementary school building.\"**",
+      "cosa_dice_il_record": "The official temporary site for the middle school is the **Piccola Casetta di Nazareth**, about 3 km away. No public record was found of the middle school using the primary-school building.",
+      "verdetto": "NOT CONFIRMED",
+      "verdetto_testo": "**NOT CONFIRMED** (a lead, not a fact)",
+      "fonti_testo": "[H1, H2]",
+      "fonti": [
+        "H1",
+        "H2"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 3,
+      "affermazione": "**Paolo: \"Children leave the middle school because the building is bad.\"**",
+      "cosa_dice_il_record": "The closure is documented: pupils moved on 9 January 2023; works started 18 July 2023; on 16 Dec 2026 a local outlet reported that the works finished and the school reopened on 17 Dec 2026. The final works date, testing and cost are still not published. There is **no data** on where middle-school leavers go or why. The school's RAV says transfers out are in line with national references [H9]. The only school-choice note says some families leave **after primary** for Aversa [H1].",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (building problem real and now fixed; \"leave because\" not proven)",
+      "fonti_testo": "[H1, H2, H8, H9, K5]",
+      "fonti": [
+        "H1",
+        "H2",
+        "H8",
+        "H9",
+        "K5"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 4,
+      "affermazione": "**Paolo: \"There is nuclear waste underground.\"**",
+      "cosa_dice_il_record": "A 1997 claim by the pentito Carmine Schiavone, declassified in 2013, not a test. No public test for radioactive waste was found. The official register lists **metals, hydrocarbons and chlorinated solvents** at the ex-FS Albanova site; the 2026 water alert is about solvents [S94].",
+      "verdetto": "NOT CONFIRMED",
+      "verdetto_testo": "**NOT CONFIRMED** (chemical pollution is documented; radioactive waste is not)",
+      "fonti_testo": "[H15–H20]; [S94, S95]",
+      "fonti": [
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "S94",
+        "S95"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 5,
+      "affermazione": "**\"The middle school is 'Giovanni XXIII'.\"** (local name)",
+      "cosa_dice_il_record": "The school is **\"Pascoli\"** (CEMM89601E). \"Giovanni XXIII\" was not found in the public record.",
+      "verdetto": "WRONG",
+      "verdetto_testo": "**WRONG** (no public record of that name)",
+      "fonti_testo": "[H2, H4, H5]",
+      "fonti": [
+        "H2",
+        "H4",
+        "H5"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 6,
+      "affermazione": "**\"Costa brutta.\"** (local saying about the town)",
+      "cosa_dice_il_record": "Not found in any published source. It is a saying or a memory, not evidence.",
+      "verdetto": "NOT CONFIRMED as a fact",
+      "verdetto_testo": "**NOT CONFIRMED** as a fact",
+      "fonti_testo": "Round 9 search; [H4, H5]",
+      "fonti": [
+        "H4",
+        "H5"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 7,
+      "affermazione": "**\"The town is shrinking.\"**",
+      "cosa_dice_il_record": "Total population **grew**: 6,869 (2021) → **7,314** (1 Jan 2026). But children and teens aged 3–18 fell **28%**: 1,513 (2011) → **1,086** (2026).",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (wrong for the total; true for the young)",
+      "fonti_testo": "[F15, E19, S2, E21]",
+      "fonti": [
+        "F15",
+        "E19",
+        "S2",
+        "E21"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 8,
+      "affermazione": "**\"The town is remote and isolated.\"**",
+      "cosa_dice_il_record": "It is 1 km from Albanova station, 6–7 km from Aversa, inside a 19-town area of about 225,000 people. 946 residents commute daily; only 46 of 1,480 work outside Campania.",
+      "verdetto": "WRONG as isolation",
+      "verdetto_testo": "**WRONG** as isolation (mobility limits for non-drivers remain)",
+      "fonti_testo": "[S25, S59]; Part A3",
+      "fonti": [
+        "S25",
+        "S59"
+      ],
+      "fonti_non_codificate": [
+        "Parte A di debug-dati.md (nessun codice fonte): Part A3"
+      ]
+    },
+    {
+      "numero": 9,
+      "affermazione": "**\"The town is in financial collapse.\"**",
+      "cosa_dice_il_record": "The 2012 *dissesto* (financial collapse procedure) **closed on 23 January 2017**; no active procedure exists. The \"deficit\" on a third-party site came from forecast figures and is not proof of debt. But late payments and the treasury advance are real (next rows).",
+      "verdetto": "WRONG for collapse; financial stress is real",
+      "verdetto_testo": "**WRONG** for collapse; financial stress is real",
+      "fonti_testo": "Part A1, A1.5",
+      "fonti": [],
+      "fonti_non_codificate": [
+        "Parte A di debug-dati.md (nessun codice fonte): Part A1, A1.5"
+      ]
+    },
+    {
+      "numero": 10,
+      "affermazione": "**\"The town has 3 jobs on seized assets.\"**",
+      "cosa_dice_il_record": "This comes from a **2022 sample**: 5 assets, 3 valued, 3 jobs. The town has **31** confiscated properties; Agrorinasce lists **11**; the total number of workers today is **NOT FOUND**.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (sample, not a total)",
+      "fonti_testo": "[S87, S88, S91]",
+      "fonti": [
+        "S87",
+        "S88",
+        "S91"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 11,
+      "affermazione": "**\"The €2.5m Ministry funding for the school is confirmed.\"**",
+      "cosa_dice_il_record": "A 2021 local outlet quoted the then mayor. The funding decree was not found. A separate town works line shows €1,376,340 at design stage; it is not confirmed as the same project. Final cost: **NOT FOUND**.",
+      "verdetto": "NOT CONFIRMED",
+      "verdetto_testo": "**NOT CONFIRMED**",
+      "fonti_testo": "[H7]; [S83]",
+      "fonti": [
+        "H7",
+        "S83"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 12,
+      "affermazione": "**\"There are no local groups and people do not take part.\"**",
+      "cosa_dice_il_record": "The town has **21 associations**; turnout in June 2024 was **84.25%**. No town survey, no participatory budget and no collaboration pact were found. Turnout is not trust.",
+      "verdetto": "WRONG as stated; depth of participation unknown",
+      "verdetto_testo": "**WRONG** as stated; depth of participation unknown",
+      "fonti_testo": "[S92, D1]",
+      "fonti": [
+        "S92",
+        "D1"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 13,
+      "affermazione": "**\"The State has abandoned the town.\"**",
+      "cosa_dice_il_record": "Courts, the DDA, the State clean-up commissioner, ASL, ARPAC, ministries and Agrorinasce are all present in the record. They are often slow and quiet. Neighbours in the same province do better on some services.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (slow and distant, not absent)",
+      "fonti_testo": "[H10–H34]; [S27, S95]",
+      "fonti": [
+        "H10",
+        "H11",
+        "H12",
+        "H13",
+        "H14",
+        "H15",
+        "H16",
+        "H17",
+        "H18",
+        "H19",
+        "H20",
+        "H21",
+        "H22",
+        "H23",
+        "H24",
+        "H25",
+        "H26",
+        "H27",
+        "H28",
+        "H29",
+        "H30",
+        "H31",
+        "H32",
+        "H33",
+        "H34",
+        "S27",
+        "S95"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 14,
+      "affermazione": "**\"The town has 7,427 people\" vs \"7,314 people\".**",
+      "cosa_dice_il_record": "7,427 is the figure used in the 2025 waste data; 7,314 is the ISTAT figure at 1 January 2026. Different dates and sources. Do not mix them in one sum.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (both can be right)",
+      "fonti_testo": "[S12, F15]",
+      "fonti": [
+        "S12",
+        "F15"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 15,
+      "affermazione": "**\"The school was built in the 1960s\" vs \"the 1970s\".**",
+      "cosa_dice_il_record": "In the same council reply, the mayor said the 1960s and the schools assessor said the 1970s. A primary record was not found.",
+      "verdetto": "NOT CONFIRMED",
+      "verdetto_testo": "**NOT CONFIRMED**",
+      "fonti_testo": "[H2]",
+      "fonti": [
+        "H2"
+      ],
+      "fonti_non_codificate": []
+    },
+    {
+      "numero": 16,
+      "affermazione": "**\"The 2012 collapse was only the clan's fault.\"**",
+      "cosa_dice_il_record": "The council was dissolved for mafia infiltration in 2012. The same record shows a 2011 deficit of €4.190m, off-balance court debts of €3.792m, and inability to collect revenue.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (clan and local finance together)",
+      "fonti_testo": "Part A1.5",
+      "fonti": [],
+      "fonti_non_codificate": [
+        "Parte A di debug-dati.md (nessun codice fonte): Part A1.5"
+      ]
+    },
+    {
+      "numero": 17,
+      "affermazione": "**\"The school has 278 pupils in 17 classes\" vs \"12 classes and 182 pupils\".**",
+      "cosa_dice_il_record": "The figures come from different pages and years. The Ministry counted **218 pupils** in 2024/25. The current school page says 12 classes and 182 pupils. A single trend cannot be built.",
+      "verdetto": "PARTLY",
+      "verdetto_testo": "**PARTLY** (do not use either as a trend)",
+      "fonti_testo": "[H4, H5, H8]",
+      "fonti": [
+        "H4",
+        "H5",
+        "H8"
+      ],
+      "fonti_non_codificate": []
+    }
+  ],
+  "indicatori": [
+    {
+      "id": "S01",
+      "nome": "Separate waste collection",
+      "oggi": "58.77% (2025) [S12]",
+      "fonte_descrittiva": "Regione / ATO",
+      "frequenza": "Monthly",
+      "fonti": [
+        "S12"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S02",
+      "nome": "Waste per person",
+      "oggi": "571 kg (2025) [S12]",
+      "fonte_descrittiva": "Regione / ATO",
+      "frequenza": "Monthly",
+      "fonti": [
+        "S12"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S03",
+      "nome": "Missed collections",
+      "oggi": "not published",
+      "fonte_descrittiva": "Contractor / ATO",
+      "frequenza": "Monthly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S04",
+      "nome": "Waste cost per resident",
+      "oggi": "not published; the environment mission total is €4.3m in 2025 (incl. investments); the waste service cost is not separated",
+      "fonte_descrittiva": "Town treasurer / EDA",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S05",
+      "nome": "Breast / bowel screening uptake",
+      "oggi": "30.21% / 27.93% (ASL Caserta, 2024) [S49]",
+      "fonte_descrittiva": "ASL Caserta",
+      "frequenza": "Yearly",
+      "fonti": [
+        "S49"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S06",
+      "nome": "Wells tested, results published",
+      "oggi": "none found",
+      "fonte_descrittiva": "ASL / ARPAC",
+      "frequenza": "When done",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S07",
+      "nome": "Ex-FS Albanova site status",
+      "oggi": "\"documents requested\" (Feb 2026) [S95]",
+      "fonte_descrittiva": "Commissioner",
+      "frequenza": "Every 6 months",
+      "fonti": [
+        "S95"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S08",
+      "nome": "Confiscated properties in use",
+      "oggi": "31 total (2023) [S91]; 11 listed by Agrorinasce (2026) [S87]",
+      "fonte_descrittiva": "Agrorinasce / ANBSC",
+      "frequenza": "Yearly",
+      "fonti": [
+        "S91",
+        "S87"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S09",
+      "nome": "Workers on Casapesenna assets (and where they live)",
+      "oggi": "3 in a 5-asset sample (2022) [S88]; today unknown",
+      "fonte_descrittiva": "Agrorinasce / co-ops",
+      "frequenza": "Every 6 months",
+      "fonti": [
+        "S88"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S10",
+      "nome": "PNRR projects finished",
+      "oggi": "10 projects for €1,110,256.77; 5 marked completed [S83]",
+      "fonte_descrittiva": "Town hall (ReGiS)",
+      "frequenza": "Every 6 months",
+      "fonti": [
+        "S83"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S11",
+      "nome": "School pupils",
+      "oggi": "about 606 in the two main sites [S111]",
+      "fonte_descrittiva": "School",
+      "frequenza": "Yearly",
+      "fonti": [
+        "S111"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S12",
+      "nome": "Pupils entering upper school and still there in year 2",
+      "oggi": "not published",
+      "fonte_descrittiva": "School",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S13",
+      "nome": "Early school leaving, town",
+      "oggi": "not published",
+      "fonte_descrittiva": "School / Region",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S14",
+      "nome": "Average income",
+      "oggi": "€16,182 (2024) [S7]",
+      "fonte_descrittiva": "Tax agency data",
+      "frequenza": "Yearly",
+      "fonti": [
+        "S7"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S15",
+      "nome": "Employment rate 15+",
+      "oggi": "36.0% (2023); same-series province 40.9%, Campania 40.0% [S8, K1]",
+      "fonte_descrittiva": "ISTAT",
+      "frequenza": "Yearly",
+      "fonti": [
+        "S8",
+        "K1"
+      ],
+      "ha_codice_fonte": true
+    },
+    {
+      "id": "S16",
+      "nome": "Town budget: current revenue, current spending, own taxes, debt",
+      "oggi": "2025: current revenue €5.8m, current spending €4.7m, own taxes €3.3m (28% of revenue), debt €6.4m",
+      "fonte_descrittiva": "OpenBDAP (readable via Delibo)",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S17",
+      "nome": "TARI and IMU collection rate, by tax",
+      "oggi": "not published; overall current-revenue cash proxy €2.8m of €5.8m (2025, inferred)",
+      "fonte_descrittiva": "Town treasurer (Tributi)",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S18",
+      "nome": "Average payment time to suppliers",
+      "oggi": "126 days (2025; law 30 days)",
+      "fonte_descrittiva": "Town treasurer",
+      "frequenza": "Yearly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S19",
+      "nome": "Trust in the town hall",
+      "oggi": "no town survey",
+      "fonte_descrittiva": "Town team survey",
+      "frequenza": "Every 2 years",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S20",
+      "nome": "Reminder-letter test: share paid after 8 weeks, treated vs control",
+      "oggi": "not tested",
+      "fonte_descrittiva": "Town treasurer",
+      "frequenza": "Once (2027)",
+      "fonti": [],
+      "ha_codice_fonte": false
+    },
+    {
+      "id": "S21",
+      "nome": "Bug register: bugs closed on time (of 12 in `docs/sistema-e-bug.md`)",
+      "oggi": "0 of 12",
+      "fonte_descrittiva": "Council secretary",
+      "frequenza": "Monthly",
+      "fonti": [],
+      "ha_codice_fonte": false
+    }
+  ],
+  "numeri_chiave": [
+    {
+      "posizione": 1,
+      "titolo": "Popolazione residente",
+      "testo": "7,314 residenti al 1º gennaio 2026 (ISTAT).",
+      "anno": 2026,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S2"
+      ]
+    },
+    {
+      "posizione": 2,
+      "titolo": "Bambini e ragazzi (3–18 anni)",
+      "testo": "1,086 nel 2026, in calo del 28% rispetto a 1,513 nel 2011.",
+      "anno": 2026,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S2",
+        "E21"
+      ]
+    },
+    {
+      "posizione": 3,
+      "titolo": "Reddito medio dichiarato",
+      "testo": "€16,182 (2024) contro €20,525 in provincia di Caserta.",
+      "anno": 2024,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S7"
+      ]
+    },
+    {
+      "posizione": 4,
+      "titolo": "Occupazione (15+)",
+      "testo": "36.0% nel 2023; stessa serie ISTAT: provincia 40.9%, Campania 40.0% (divario 4.9 punti).",
+      "anno": 2023,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S8",
+        "K1"
+      ]
+    },
+    {
+      "posizione": 5,
+      "titolo": "Raccolta differenziata",
+      "testo": "58.77% nel 2025.",
+      "anno": 2025,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S12"
+      ]
+    },
+    {
+      "posizione": 6,
+      "titolo": "Rifiuti per abitante",
+      "testo": "571 kg nel 2025.",
+      "anno": 2025,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S12"
+      ]
+    },
+    {
+      "posizione": 7,
+      "titolo": "Screening oncologici (ASL Caserta, 2024)",
+      "testo": "Mammella 30.21%, colon-retto 27.93%.",
+      "anno": 2024,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S49"
+      ]
+    },
+    {
+      "posizione": 8,
+      "titolo": "Beni confiscati",
+      "testo": "31 in totale (2023), di cui 11 elencati da Agrorinasce (2026).",
+      "anno": 2023,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S91",
+        "S87"
+      ]
+    },
+    {
+      "posizione": 9,
+      "titolo": "Lavoratori sui beni confiscati",
+      "testo": "3 in un campione di 5 beni (2022); oggi sconosciuto.",
+      "anno": 2022,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S88"
+      ]
+    },
+    {
+      "posizione": 10,
+      "titolo": "Progetti PNRR",
+      "testo": "10 progetti per €1,110,256.77; 5 segnati come completati.",
+      "anno": 2026,
+      "etichetta": "FOUND",
+      "fonti": [
+        "S83"
+      ]
+    }
+  ]
+}

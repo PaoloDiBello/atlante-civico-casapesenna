@@ -3,83 +3,671 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cruscotto dei numeri pubblici — Casapesenna (v2, 27 dic 2026)</title>
+<title>Casapesenna — Atlante civico dei numeri</title>
+<meta name="description" content="Atlante civico di Casapesenna: 336 fonti, 21 indicatori, 14 luoghi comuni verificati, 16 domande aperte. Dati pubblici, nessun modulo da riempire.">
 <style>
-  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 24px; color: #1a1a1a; background: #f7f7f5; }
-  .wrap { max-width: 1100px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 0 0 4px; }
-  .meta { color: #555; font-size: 13px; margin-bottom: 16px; }
-  .note { background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; font-size: 14px; line-height: 1.5; }
-  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e0e0e0; border-radius: 8px; overflow: hidden; font-size: 13px; }
-  th, td { padding: 8px 10px; border-bottom: 1px solid #eee; vertical-align: top; }
-  th { background: #f0f0ec; text-align: left; font-weight: 600; }
-  tr:last-child td { border-bottom: none; }
-  .num { width: 36px; text-align: center; font-weight: 600; }
-  .label-found { color: #1b6b2f; font-weight: 600; }
-  .label-not { color: #9b2c2c; font-weight: 600; }
-  .label-part { color: #8a6d1b; font-weight: 600; }
-  .footer { margin-top: 16px; font-size: 12px; color: #666; }
-  @media (prefers-color-scheme: dark) {
-    body { background: #1a1a1a; color: #e0e0e0; }
-    .note { background: #2a2a2a; border-color: #444; }
-    table { background: #2a2a2a; border-color: #444; }
-    th, td { border-bottom-color: #444; }
-    th { background: #333; }
-    .num { color: #e0e0e0; }
-    .label-found { color: #4ade80; }
-    .label-not { color: #f87171; }
-    .label-part { color: #fbbf24; }
-    .footer { color: #999; }
-    .meta { color: #aaa; }
-  }
+:root{--paper:#f4eee1;--paper2:#ebe3d2;--card:#fbf7ee;--ink:#18201f;--muted:#59615d;--line:#cfc4ae;--line2:#b9ad95;--blue:#1d4e5f;--blue-soft:#9fc0c4;--warm:#c4552d;--warm-soft:#e9b39a;--green:#3f6b4f;--gold:#b98a2e;--shadow:0 1px 0 rgba(24,32,31,.06)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.hn,.big,.bignum,.qbig,.snum{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+a{color:var(--blue)}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 14px;z-index:100}
+.skip:focus{left:12px;top:12px}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+.src{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.76em;letter-spacing:.01em;border:1px solid var(--line2);border-radius:3px;padding:.05em .35em;white-space:nowrap;color:var(--ink);background:rgba(255,255,255,.35)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:rgba(24,32,31,.06);padding:.08em .3em;border-radius:3px}
+
+.topbar{position:sticky;top:0;z-index:50;background:rgba(244,238,225,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:9px 28px 7px;display:flex;align-items:center;gap:4px 18px;justify-content:space-between;flex-wrap:wrap}
+.brand{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;color:var(--ink);text-decoration:none;letter-spacing:.01em;white-space:nowrap;flex:1 1 auto}
+.brand span{color:var(--muted);font-style:italic}
+.nav{display:flex;flex-wrap:wrap;gap:2px;white-space:nowrap;min-width:0;order:3;flex:1 0 100%;margin:0 -7px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:.79rem;letter-spacing:.03em;text-transform:uppercase;padding:7px 9px;border-radius:99px}
+.nav a:hover{color:var(--ink);background:rgba(24,32,31,.06)}
+.nav a[aria-current="true"]{color:var(--paper);background:var(--ink)}
+.pbtn{flex:none;border:1px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:7px 12px;border-radius:99px;cursor:pointer}
+.pbtn:hover{background:var(--ink);color:var(--paper)}
+
+.hero{background:var(--ink);color:var(--paper);padding:74px 0 56px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 82% 12%,rgba(196,85,45,.28),transparent 46%),radial-gradient(ellipse at 12% 92%,rgba(29,78,95,.38),transparent 45%)}
+.hero .wrap{position:relative;z-index:1}
+.kicker{margin:0 0 26px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:#d8cdb8}
+.dot{margin:0 .35em;color:var(--warm)}
+.hero h1{margin:0;font-size:clamp(3.1rem,8.4vw,6.8rem);line-height:.94;letter-spacing:-.02em}
+.hero h1 em{font-style:italic;color:#e7b9a2}
+.lede{max-width:720px;margin:26px 0 36px;font-size:clamp(1.02rem,1.7vw,1.24rem);color:#e7dfd0}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid rgba(244,238,225,.22);border-bottom:1px solid rgba(244,238,225,.22)}
+.hstat{padding:22px 20px 22px 0;display:flex;flex-direction:column;gap:8px;border-right:1px solid rgba(244,238,225,.16);padding-left:20px}
+.hstat:first-child{padding-left:0}
+.hstat:last-child{border-right:0}
+.hn{font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.hl{font-size:.84rem;color:#cfc5b3;line-height:1.45}
+.hero .src{border-color:rgba(244,238,225,.35);color:var(--paper);background:rgba(255,255,255,.06)}
+.hero-note{max-width:760px;margin:28px 0 0;font-size:.86rem;color:#c8beac}
+.hero-note .src{border-color:rgba(244,238,225,.3)}
+
+.sec{padding:74px 0}
+.sec.alt{background:var(--paper2)}
+.sechead{display:flex;gap:22px;align-items:flex-start;margin-bottom:34px}
+.snum{font-size:2.4rem;line-height:1;color:var(--warm);min-width:60px;font-variant-numeric:tabular-nums}
+.sechead h2{margin:0;font-size:clamp(1.9rem,3.6vw,2.9rem);line-height:1.06;letter-spacing:-.01em}
+.dek{margin:8px 0 0;max-width:820px;color:var(--muted);font-size:1.02rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.stack{display:flex;flex-direction:column;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:24px 24px 20px;box-shadow:var(--shadow)}
+.card.wide{grid-column:1/-1}
+.card h3{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.01em}
+.card h3.mt{margin-top:22px}
+.chart-sub{margin:0 0 18px;color:var(--muted);font-size:.86rem}
+.chart-note{margin:14px 0 0;color:var(--muted);font-size:.84rem;line-height:1.5}
+.muted{color:var(--muted)}
+
+.trend{display:flex;flex-direction:column;gap:18px}
+.trow{border-top:1px solid var(--line);padding-top:12px}
+.thead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:8px}
+.tlabel{font-size:.85rem;font-weight:600;letter-spacing:.02em}
+.delta{font-family:Georgia,serif;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.delta.down{color:var(--warm)}
+.delta.up{color:var(--blue)}
+.delta small{font-family:system-ui,sans-serif;font-size:.62rem;color:var(--muted);letter-spacing:.03em}
+.tbar{display:grid;grid-template-columns:42px 1fr 54px;gap:10px;align-items:center;margin:5px 0;font-size:.82rem;color:var(--muted)}
+.track,.ttrack{display:block}
+.ttrack{height:16px;background:rgba(24,32,31,.07);border-radius:2px;overflow:hidden}
+.tfill{display:block;height:100%;border-radius:2px;transform-origin:left;transition:transform .7s ease}
+.tfill.warm{background:var(--warm)}
+.tfill.cool{background:var(--blue)}
+.tval{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+.statcard .big{display:block;font-size:clamp(3rem,6vw,4.6rem);line-height:.95;letter-spacing:-.02em}
+.statcard h3{font-size:1.15rem;margin:8px 0 6px}
+.gapnote{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);font-size:.88rem;color:var(--muted)}
+.quotecard{background:transparent;border-style:dashed;box-shadow:none}
+.qbig{margin:0 0 6px;font-size:2.6rem;color:var(--warm);line-height:1;font-variant-numeric:tabular-nums}
+.quotecard p{margin:0;font-size:.9rem}
+
+.bars{display:flex;flex-direction:column;gap:16px}
+.bars.tight{gap:9px}
+.brow{display:grid;grid-template-columns:minmax(120px,180px) 1fr auto;gap:12px;align-items:center}
+.blabel{font-size:.86rem;color:var(--ink)}
+.btrack{height:20px;background:rgba(24,32,31,.07);border-radius:2px;overflow:hidden}
+.bfill{display:block;height:100%;border-radius:2px;transform-origin:left;transition:transform .7s ease}
+.bfill.warm{background:var(--warm)}
+.bfill.cool{background:var(--blue)}
+.bval{font-variant-numeric:tabular-nums;font-weight:600;font-size:.9rem;text-align:right;min-width:64px}
+.big{font-variant-numeric:tabular-nums}
+
+.stackbar{display:flex;height:54px;border-radius:4px;overflow:hidden;margin:12px 0 16px;font-size:.82rem;color:#fff}
+.sseg{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px;text-align:center;line-height:1.15;overflow:hidden;white-space:nowrap}
+.sseg b{font-family:Georgia,serif;font-size:1.1rem;font-weight:400}
+.sseg.in{background:var(--blue)}
+.sseg.out{background:var(--warm)}
+.legend{display:flex;flex-direction:column;gap:6px;margin:14px 0 0;font-size:.82rem;color:var(--muted)}
+.legend span{display:flex;align-items:flex-start;gap:8px}
+.sw{flex:none;display:inline-block;width:13px;height:13px;border-radius:2px;margin-top:3px;border:1px solid transparent}
+.sw.in,.sw.cool{background:var(--blue)}
+.sw.out,.sw.warm{background:var(--warm)}
+.sw.hollow{background:transparent;border-color:var(--line2)}
+.sw.band{background:rgba(63,107,79,.28);border-color:var(--green)}
+.sw.dot{width:8px;height:8px;border-radius:50%;margin:6px 2.5px 0;background:var(--ink)}
+.sw.tick{width:4px;height:14px;border-radius:0;background:var(--ink)}
+.sw.tick.stop{background:#8c2f17}
+.sw.tick.goal{background:var(--blue)}
+
+.bignumrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.bignum{font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.bignum.small{font-size:clamp(2rem,3.6vw,2.8rem)}
+.bignum small{font-size:.34em;letter-spacing:0;color:var(--muted)}
+.bignumside{color:var(--muted);font-size:.88rem;line-height:1.35}
+
+.gauge{margin:6px 0 4px}
+.gtrack{position:relative;height:26px;background:rgba(24,32,31,.07);border-radius:2px}
+.gfill{display:block;height:100%;border-radius:2px;background:var(--warm);transform-origin:left;transition:transform .8s ease}
+.gband{position:absolute;top:0;bottom:0;background:rgba(63,107,79,.28);border-left:1px solid var(--green);border-right:1px solid var(--green)}
+.gtick{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.gtick.stop{background:#8c2f17}
+.gtick.goal{background:var(--blue)}
+.gscale{display:flex;justify-content:space-between;color:var(--muted);font-size:.74rem;margin-top:8px;font-variant-numeric:tabular-nums}
+.screenrow{display:flex;flex-direction:column;gap:4px}
+.scol2{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.slabel{font-size:.86rem;font-weight:600}
+.sval{font-family:Georgia,serif;font-size:1.5rem;font-variant-numeric:tabular-nums}
+
+.missing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.missing>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px;border:1px dashed var(--line2);border-radius:4px;background:rgba(255,255,255,.25)}
+.missing .chart-note{margin-top:0}
+.missing .mname,.missing .mval{align-self:stretch}
+.mname{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.mval{font-family:Georgia,serif;font-size:1.22rem;line-height:1.2}
+
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:430px;margin:10px 0 8px}
+.waffle .sq{display:block;aspect-ratio:1;border-radius:3px;background:transparent;border:1.5px solid var(--line2)}
+.waffle .sq.on{background:var(--warm);border-color:var(--warm)}
+.waffle.cool .sq.on{background:var(--blue);border-color:var(--blue)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{display:flex;flex-direction:column;gap:3px;padding:14px;border:1px solid var(--line);border-radius:4px;background:rgba(255,255,255,.3)}
+.tl{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.tile b{font-family:Georgia,serif;font-size:1.7rem;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+.tsub{font-size:.74rem;color:var(--muted)}
+.ghostbar{position:relative;height:38px;border:1.5px dashed var(--line2);border-radius:3px;overflow:hidden;display:flex;align-items:center}
+.ghostfill{position:absolute;left:0;top:0;bottom:0;width:48%;background:repeating-linear-gradient(135deg,rgba(185,138,46,.34) 0 7px,rgba(185,138,46,.14) 7px 14px);border-right:1px dashed var(--gold)}
+.ghostlabel{position:relative;padding:0 12px;font-size:.86rem;color:var(--ink)}
+
+.matrixkey{display:flex;gap:22px;flex-wrap:wrap;margin:-8px 0 18px;font-size:.86rem;color:var(--muted)}
+.matrixkey b{font-family:Georgia,serif;font-size:1.5rem;font-weight:400;color:var(--ink);margin-right:5px;font-variant-numeric:tabular-nums}
+.matrix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ind{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:4px;background:var(--card);padding:14px 16px 12px;display:flex;flex-direction:column;gap:6px;break-inside:avoid}
+.ind.nocode{border-left-color:var(--gold)}
+.ind.gap{border-left-color:var(--line2);background:transparent;border-style:dashed;border-left-style:solid}
+.ind header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.icode{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;font-weight:700}
+.istatus{font-size:.66rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.ind h3{margin:0;font-size:1.02rem;line-height:1.25}
+.ival{margin:0;font-size:.8rem;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;line-height:1.45;overflow-wrap:anywhere}
+.ind.gap .ival{color:var(--muted)}
+.imeta{margin:auto 0 0;font-size:.72rem;color:var(--muted)}
+
+.verdictbar{display:flex;height:44px;border-radius:4px;overflow:hidden;margin:0 0 18px;color:#fff;font-size:.82rem;font-weight:600}
+.vb{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;padding:0 8px}
+.vb.wrong{background:#8c2f17}
+.vb.partly{background:var(--gold)}
+.vb.unconfirmed{background:var(--blue)}
+.filterbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.fbtn{font:inherit;font-size:.84rem;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:99px;padding:7px 13px;cursor:pointer}
+.fbtn b{font-variant-numeric:tabular-nums}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.fbtn:hover{background:rgba(24,32,31,.08)}
+.fbtn[aria-pressed="true"]:hover{background:var(--ink)}
+.count{font-size:.82rem;color:var(--muted);margin-left:6px}
+.claims{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.claim{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line2);border-radius:4px;padding:18px 20px 16px;break-inside:avoid}
+.claim.wrong{border-top-color:#8c2f17}
+.claim.partly{border-top-color:var(--gold)}
+.claim.unconfirmed{border-top-color:var(--blue)}
+.claim-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cnum{font-family:Georgia,serif;font-size:1.1rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.chip{font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;padding:3px 8px;border-radius:99px;color:#fff;font-weight:700;white-space:nowrap}
+.chip.wrong{background:#8c2f17}
+.chip.partly{background:var(--gold)}
+.chip.unconfirmed{background:var(--blue)}
+.cstmt{margin:0 0 8px;font-family:Georgia,serif;font-size:1.16rem;line-height:1.3;font-weight:400}
+.cverd{margin:0 0 10px;font-size:.86rem;color:var(--ink)}
+.cverd strong{text-transform:uppercase;font-size:.72rem;letter-spacing:.06em}
+.crec{margin:0;font-size:.9rem;color:var(--ink);line-height:1.55}
+.clabel{display:block;font-size:.66rem;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin-bottom:3px;font-weight:700}
+.csrc{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.74rem;color:var(--muted)}
+
+.gaps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 30px;counter-reset:g}
+.gapitem{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.gnum{font-family:Georgia,serif;font-size:.95rem;color:var(--warm);min-width:26px;font-variant-numeric:tabular-nums}
+.gapitem p{margin:0;font-size:.95rem}
+
+.foot{background:var(--ink);color:#e5dccb;padding:66px 0 40px}
+.foot .snum{color:#e7b9a2}
+.foot .sechead h2{color:var(--paper)}
+.foot .dek{color:#bfb5a3}
+.foot .chart-note{color:#b6ac9a}
+.srcchart{display:flex;align-items:flex-end;gap:18px;height:190px;margin:8px 0 30px;padding:14px 6px 0;border-bottom:1px solid rgba(244,238,225,.25)}
+.fcol{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;min-width:0}
+.ftrack{width:100%;max-width:64px;height:100%;display:flex;align-items:flex-end}
+.ffill{display:block;width:100%;background:#e7b9a2;border-radius:2px 2px 0 0;transition:height .8s ease}
+.fval{font-family:Georgia,serif;font-size:1.05rem;color:var(--paper);font-variant-numeric:tabular-nums}
+.fname{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:#d6ccba}
+.method{display:grid;grid-template-columns:1fr 1fr;gap:30px;border-top:1px solid rgba(244,238,225,.2);padding-top:26px}
+.method h3{margin:0 0 8px;color:var(--paper);font-size:1.15rem}
+.method p{margin:0 0 10px;font-size:.86rem;color:#c8beac;line-height:1.6}
+.foot code{background:rgba(244,238,225,.12);color:#efe7d8}
+.foot .src{border-color:rgba(244,238,225,.3);color:#efe7d8;background:rgba(255,255,255,.05)}
+.colophon{margin:26px 0 0;padding-top:16px;border-top:1px solid rgba(244,238,225,.2);font-size:.76rem;color:#a79d8b}
+
+/* progressive reveal: only when JS is on */
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+.js .reveal:not(.in) .bfill,.js .reveal:not(.in) .tfill,.js .reveal:not(.in) .gfill{transform:scaleX(0)}
+.js .reveal:not(.in) .ffill{height:0 !important}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .js .reveal .bfill,.js .reveal .tfill,.js .reveal .gfill,.js .reveal .ffill{transition:none;transform:none}
+  .tfill,.bfill{transition:none}
+}
+
+@media (max-width:900px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .hstat{border-right:0;border-bottom:1px solid rgba(244,238,225,.16);padding:18px 12px 18px 0}
+  .hstat:nth-child(even){padding-left:16px}
+  .hstat:nth-last-child(-n+2){border-bottom:0}
+  .matrix{grid-template-columns:1fr 1fr}
+  .method{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .topbar-in{padding:8px 18px 6px;gap:4px 10px;flex-wrap:wrap}
+  .brand{font-size:.95rem;flex:1 1 auto}
+  .nav{order:3;flex:1 0 100%;margin:0 -4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .nav a{font-size:.72rem;padding:6px 8px}
+  .pbtn{display:none}
+  .sec{padding:52px 0}
+  .sechead{gap:14px;margin-bottom:24px}
+  .snum{font-size:1.7rem;min-width:40px}
+  .grid2{grid-template-columns:1fr}
+  .hero{padding:52px 0 40px}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .lede{font-size:1rem}
+  .brow{grid-template-columns:1fr auto;gap:4px 10px}
+  .blabel{grid-column:1/-1}
+  .btrack{grid-column:1}
+  .bval{grid-column:2}
+  .stackbar{height:auto;flex-direction:column}
+  .sseg{min-height:44px;white-space:normal;width:100% !important}
+  .matrix{grid-template-columns:1fr}
+  .claims{grid-template-columns:1fr}
+  .gaps{grid-template-columns:1fr}
+  .missing{grid-template-columns:1fr}
+  .verdictbar{height:auto;flex-direction:column}
+  .vb{padding:9px 10px;width:100% !important;justify-content:flex-start}
+  .srcchart{gap:8px;height:150px}
+  .tbar{grid-template-columns:38px 1fr 48px}
+  .waffle{grid-template-columns:repeat(7,1fr)}
+  .filterbar{gap:6px}
+}
+@media print{
+  @page{size:A4;margin:12mm}
+  html{scroll-behavior:auto}
+  body{background:#fff;color:#000;font-size:10pt;line-height:1.4;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .topbar,.skip,.noprint,.filterbar{display:none !important}
+  .wrap{max-width:none;padding:0}
+  .hero{background:#fff;color:#000;padding:0 0 12pt;border-bottom:2pt solid #000}
+  .hero::after{display:none}
+  .hero h1{font-size:34pt}
+  .hero h1 em{color:#000}
+  .kicker,.lede,.hl,.hero-note{color:#000}
+  .hero .src{color:#000;border-color:#666}
+  .hero-stats{border-color:#000}
+  .hstat{border-color:#bbb;padding:8pt 8pt 8pt 0}
+  .hn{font-size:20pt}
+  .sec{padding:16pt 0;background:#fff !important;break-inside:auto}
+  .sechead{margin-bottom:10pt;break-after:avoid}
+  .snum{font-size:18pt;color:#000;min-width:34pt}
+  .sechead h2{font-size:20pt}
+  .dek,.chart-sub,.chart-note,.legend,.muted{color:#222}
+  .grid2{gap:10pt}
+  .card{background:#fff;border:1pt solid #999;padding:10pt;box-shadow:none;break-inside:avoid}
+  .foot{background:#fff;color:#000;padding:12pt 0 0;border-top:2pt solid #000}
+  .foot .snum,.foot .sechead h2,.foot .dek,.foot .chart-note,.method h3,.method p,.colophon,.fval,.fname{color:#000}
+  .foot code{background:#eee;color:#000}
+  .foot .src{color:#000;border-color:#666;background:#fff}
+  .ffill{background:#555}
+  .srcchart{border-color:#000;height:110pt}
+  .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+  .tfill,.bfill,.gfill,.ffill{transition:none !important;transform:none !important}
+  .claim[hidden]{display:block !important}
+  .claim,.ind,.gapitem,.tile,.missing>div,.trend,.trow{break-inside:avoid}
+  .claims{gap:8pt}
+  .claim{padding:9pt;border-width:1pt;border-top-width:3pt}
+  .cstmt{font-size:11pt}
+  .crec{font-size:9pt}
+  .gaps{gap:0 14pt}
+  .matrix{grid-template-columns:repeat(3,1fr);gap:6pt}
+  .ind{padding:7pt;background:#fff}
+  .ival{font-size:7pt}
+  .imeta{font-size:6.5pt}
+  .waffle{max-width:250pt}
+  .vb{color:#000}
+  .vb.wrong{background:#ddd}
+  .vb.partly{background:#eee}
+  .vb.unconfirmed{background:#f5f5f5}
+  .src{border-color:#777;background:#fff}
+  a{color:#000;text-decoration:none}
+  .foot a{color:#000}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <h1>Cruscotto dei numeri pubblici — Casapesenna</h1>
-  <div class="meta">Cruscotto cittadini v2 · Aggiornato il 27 dicembre 2026 · Solo dati pubblici · Nessun dato personale o nome di minori</div>
-  <div class="note">
-    Ogni numero riporta anno e fonte. Dove un dato non è pubblico scriviamo "Non pubblicato ancora" e la data della ricerca: anche il vuoto è un'informazione.
-    <b>Come è stato fatto:</b> usiamo solo fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola); ogni riga indica l'anno; i calcoli nostri sono indicati come tali; nessun dato personale o nome di minori.
+<a class="skip" href="#contenuto">Vai ai contenuti</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top">Atlante civico <span>Casapesenna</span></a>
+    <nav class="nav" aria-label="Sezioni">
+      <a href="#persone">01 Persone</a>
+      <a href="#lavoro">02 Lavoro</a>
+      <a href="#servizi">03 Rifiuti e salute</a>
+      <a href="#beni">04 Beni e conti</a>
+      <a href="#indicatori">05 Indicatori</a>
+      <a href="#verita">06 Verità</a>
+      <a href="#domande">07 Domande</a>
+      <a href="#fonti">08 Fonti</a>
+    </nav>
+    <button type="button" class="pbtn" id="btn-print">Stampa / PDF</button>
   </div>
-  <table>
-    <thead>
-      <tr><th class="num">#</th><th>Indicatore</th><th>Valore attuale</th><th>Etichetta</th><th>Fonte (anno)</th><th>Cadenza</th></tr>
-    </thead>
-    <tbody>
-      <tr><td class="num">1</td><td>Raccolta differenziata</td><td><b>58,77%</b> (obiettivo di legge 65%; San Cipriano 75,03%)</td><td class="label-found">TROVATO</td><td>Regione / ORGR (2025)</td><td>Mensile</td></tr>
-      <tr><td class="num">2</td><td>Rifiuti prodotti per abitante</td><td><b>571 kg/ab</b> (Campania 467 kg/ab)</td><td class="label-found">TROVATO</td><td>Regione / ORGR (2025)</td><td>Mensile</td></tr>
-      <tr><td class="num">3</td><td>Mancate raccolte</td><td>Non pubblicato ancora (cercato 26/12/2026)</td><td class="label-not">NON TROVATO</td><td>Gestore / ATO</td><td>Mensile</td></tr>
-      <tr><td class="num">4</td><td>Costo rifiuti per abitante</td><td><b>€176,84/ab lordi</b> (TARI 2026 €1.293.429 ÷ 7.314 ab.) — costo puro non separato</td><td class="label-part">DEDOTTO / PARZIALE</td><td>Delibera C.C. n. 22/2026 (MEF); ISTAT 2026</td><td>Annuale</td></tr>
-      <tr><td class="num">5</td><td>Adesione screening senologico / colon-retto</td><td><b>30,21% / 27,93%</b> (dato ASL Caserta; comunale non pubblicato)</td><td class="label-found">TROVATO (ASL)</td><td>ASL Caserta (2024)</td><td>Annuale</td></tr>
-      <tr><td class="num">6</td><td>Pozzi controllati e risultati pubblicati</td><td>Inserita nei controlli straordinari ASL maggio 2026 per solventi TCE/PCE; risultati non pubblicati (cercato 26/12/2026)</td><td class="label-not">NON TROVATO (risultati)</td><td>Regione / ASL Caserta (2026)</td><td>A ogni controllo</td></tr>
-      <tr><td class="num">7</td><td>Stato sito ex-FS Albanova</td><td>Tre siti in anagrafe ARPAC: ex-FS Albanova (1103A501, pubblico, 23.000 m², solventi e metalli, progetto definitivo di bonifica approvato, non bonificato); Diana Petroli e P.V.C. IP (privati, in attesa di indagine). Non rifiuti radioattivi.</td><td class="label-found">TROVATO</td><td>ARPAC anagrafe (2026)</td><td>Ogni 6 mesi</td></tr>
-      <tr><td class="num">8</td><td>Beni confiscati in uso</td><td><b>20 beni destinati</b> ANBSC (26/12/2026: 15 immobili + 5 aziende); 11 in elenco Agrorinasce; 2 inaugurati il 10/07/2026; stato dei 9 beni non in elenco Agrorinasce non pubblicato</td><td class="label-part">TROVATO / PARZIALE</td><td>ANBSC 2026; Agrorinasce 2025</td><td>Annuale</td></tr>
-      <tr><td class="num">9</td><td>Lavoratori nei beni confiscati di Casapesenna</td><td><b>3 lavoratori</b> su 5 beni (2022); dato 2026 non pubblicato (cercato 26/12/2026)</td><td class="label-not">NON TROVATO (oggi)</td><td>Valutazione 2022</td><td>Ogni 6 mesi</td></tr>
-      <tr><td class="num">10</td><td>Progetti PNRR completati</td><td><b>10 progetti per €1.110.256,77</b>; 5 risultano completati</td><td class="label-found">TROVATO</td><td>ReGiS / OpenPNRR</td><td>Ogni 6 mesi</td></tr>
-      <tr><td class="num">11</td><td>Alunni scolastici</td><td>sede media "Pascoli": 278 (17 classi) / 218 in tabella 2024/25 / 182 sul sito della scuola (12 classi) — disallineamento da chiarire; <b>riaperta il 17/12/2026</b> dopo i lavori sismici (costo finale e collaudo non pubblicati)</td><td class="label-found">TROVATO (con discrepanza)</td><td>Scuola in Chiaro (CEMM89601E) / MIM / sito della scuola / cronaca locale</td><td>Annuale</td></tr>
-      <tr><td class="num">12</td><td>Ex alunni medie iscritti alle superiori e ancora lì al 2° anno</td><td>Non pubblicato ancora (cercato 26/12/2026)</td><td class="label-not">NON TROVATO</td><td>Scuola / USR</td><td>Annuale</td></tr>
-      <tr><td class="num">13</td><td>Abbandono e non ammissione scolastica</td><td>MIM 2024/25: primaria <b>1 non ammesso su 354 (0,28%)</b>; secondaria di I grado <b>0 non ammessi per profitto</b>, <b>3 per anno non valido su 218 (1,38%)</b>; RAV 2025-28: scuola sopra la media regionale. Tasso di abbandono pluriennale non pubblicato.</td><td class="label-part">TROVATO / PARZIALE</td><td>MIM USR Campania 2024/25; RAV 2025-28</td><td>Annuale</td></tr>
-      <tr><td class="num">14</td><td>Reddito medio dichiarato</td><td><b>€16.182</b> per contribuente (provincia Caserta €20.525; Italia €25.818)</td><td class="label-found">TROVATO</td><td>Agenzia delle Entrate (2024)</td><td>Annuale</td></tr>
-      <tr><td class="num">15</td><td>Tasso di occupazione (15+ anni)</td><td><b>36,0%</b> (provincia Caserta 40,9%; Campania 40,0% sulla stessa serie ISTAT)</td><td class="label-found">TROVATO (corretto)</td><td>ISTAT (2023)</td><td>Annuale</td></tr>
-      <tr><td class="num">16</td><td>Bilancio comunale (2025)</td><td>Entrate correnti <b>€5,8 mln</b> (€775/ab.); spese correnti €4,7 mln; tributi propri €3,3 mln; debito €6,4 mln; anticipazione di tesoreria €6,314 mln; saldo 2026 <b>−€999.541</b></td><td class="label-found">TROVATO</td><td>OpenBDAP / Delibo; C.C. n. 10/2026</td><td>Annuale</td></tr>
-      <tr><td class="num">17</td><td>Tasso di riscossione TARI e IMU (per tributo)</td><td>Non pubblicato ancora (cercato 26/12/2026). Indicatore grezzo su tutte le entrate correnti 2025: ~€2,8 mln incassati su €5,8 mln (~48%). Riscossore: So.Ge.R.T. S.p.A. Indice di compliance IMU comunale non pubblicato (media Campania 66%).</td><td class="label-not">NON TROVATO (per tributo)</td><td>Delibo/OpenBDAP 2025; MEF 2026</td><td>Annuale</td></tr>
-      <tr><td class="num">18</td><td>Tempo medio di pagamento ai fornitori</td><td><b>126 giorni</b> (limite di legge 30 giorni)</td><td class="label-found">TROVATO</td><td>C.C. n. 10 del 10/06/2026</td><td>Annuale</td></tr>
-      <tr><td class="num">19</td><td>Fiducia dei cittadini nel Comune</td><td>Nessun sondaggio comunale; sondaggio anonimo pronto, non ancora lanciato. Proxy: fiducia nel Comune Campania 44,0% (2025); Nord 54,6%</td><td class="label-not">NON TROVATO (dato del paese)</td><td>Sondaggio civico; ISTAT Bes 2026</td><td>Ogni 2 anni</td></tr>
-      <tr><td class="num">20</td><td>Test lettere di sollecito (8 settimane: pagati vs controllo)</td><td>Non ancora svolto</td><td class="label-not">NON TROVATO</td><td>Ufficio Tributi</td><td>Una tantum (2027)</td></tr>
-      <tr><td class="num">21</td><td>Registro bug chiusi nei tempi (su 12)</td><td><b>0 su 12</b></td><td class="label-found">TROVATO</td><td>Registro civico</td><td>Mensile</td></tr>
-      <tr><td class="num">22</td><td>FCDE (fondo crediti di dubbia esigibilità) 2025</td><td><b>€4.460.137,35</b> esatti (14,47% dei crediti attivi totali €30.812.024,47; 43,71% dei crediti tributari)</td><td class="label-found">TROVATO</td><td>OpenBDAP (15/12/2026)</td><td>Annuale</td></tr>
-      <tr><td class="num">23</td><td>Residui attivi totali 2025</td><td><b>€26 mln</b> (di cui €7,78 mln da esercizi 2020 e precedenti)</td><td class="label-found">TROVATO</td><td>C.C. n. 10 del 10/06/2026</td><td>Annuale</td></tr>
-      <tr><td class="num">24</td><td>Debito GISEC (rifiuti)</td><td><b>€1.714.718,10</b> — il Sindaco lo definisce partita di giro (TARI non pagata dai cittadini); ~60% TARI versata spontaneamente, ~40% per via coattiva (2–4 anni)</td><td class="label-found">TROVATO</td><td>C.C. n. 10 del 10/06/2026</td><td>Annuale</td></tr>
-      <tr><td class="num">25</td><td>Utile di esercizio 2025</td><td><b>€51.093</b> (gestione ordinaria −€13.529; −€234.044 al netto della gestione straordinaria)</td><td class="label-found">TROVATO</td><td>C.C. n. 10 del 10/06/2026</td><td>Annuale</td></tr>
-      <tr><td class="num">26</td><td>INVALSI II primaria (traguardi)</td><td><b>78,8%</b> Italiano e Matematica (a.s. 2024/25) — 74,5% / 77,5% (2023/24)</td><td class="label-found">TROVATO</td><td>INVALSI open data (2024/25)</td><td>Annuale</td></tr>
-      <tr><td class="num">27</td><td>INVALSI V primaria (traguardi)</td><td><b>77,2%</b> Italiano, <b>74,3%</b> Matematica, <b>81,7%</b> Inglese L, <b>91,5%</b> Inglese R (a.s. 2024/25) — in calo rispetto al 2023/24 (84,0% / 84,7% / 91,0% / 94,6%)</td><td class="label-found">TROVATO</td><td>INVALSI open data (2024/25)</td><td>Annuale</td></tr>
-      <tr><td class="num">28</td><td>INVALSI III media (traguardi)</td><td><b>67,6%</b> Italiano, <b>58,8%</b> Matematica (a.s. 2018/19, ultimi dati disponibili) — in forte miglioramento rispetto al 2017/18 (32,5% / 25,3%). RAV 2025-28: risultati sopra la media regionale e sopra scuole con background simile (autovalutazione)</td><td class="label-found">TROVATO (dati 2018/19 + RAV)</td><td>INVALSI open data (2018/19); RAV 2025-28</td><td>Annuale</td></tr>
-    </tbody>
-  </table>
-  <div class="footer">
-    Cruscotto cittadini v2 · Ultimo aggiornamento: 27 dicembre 2026 · Solo dati pubblici · Nessun dato personale
+</header>
+<main id="contenuto">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <p class="kicker">Atlante civico <span class="dot">·</span> dati pubblici <span class="dot">·</span> 30 dicembre 2026</p>
+    <h1>Casapesenna<br><em>in numeri</em></h1>
+    <p class="lede">Un ritratto del paese costruito solo con dati pubblici e fonti citate: 336 fonti, 21 indicatori seguiti, 14 luoghi comuni verificati uno per uno, 16 domande ancora senza risposta.</p>
+    <div class="hero-stats">
+      <div class="hstat"><span class="hn">7.314</span><span class="hl">abitanti<br><span class="src">[S2]</span> 1º gennaio 2026</span></div>
+      <div class="hstat"><span class="hn">1.086</span><span class="hl">bambini e ragazzi 3–18 anni<br><span class="src">[S2] [E21]</span> −28% dal 2011</span></div>
+      <div class="hstat"><span class="hn">€16.182</span><span class="hl">reddito medio dichiarato<br><span class="src">[S7]</span> 2024</span></div>
+      <div class="hstat"><span class="hn">31</span><span class="hl">beni confiscati<br><span class="src">[S91]</span> 2023</span></div>
+    </div>
+    <p class="hero-note">Nessun numero è stato inventato: ogni cifra viene dai file dello studio o è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». Ogni cifra porta il suo codice fonte <span class="src">[S12]</span>; il codice rimanda alla fonte pubblica registrata per quel numero.</p>
   </div>
-</div>
+</section>
+
+<section class="sec" id="persone" aria-labelledby="h-persone">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">01</span><div><h2 id="h-persone">Le persone</h2><p class="dek">Il paese non si svuota: cambia. La popolazione cresce, i bambini diminuiscono.</p></div></div>
+    <div class="grid2">
+      <article class="card reveal">
+        <h3>Popolazione e bambini</h3>
+        <p class="chart-sub">Due movimenti opposti, 2011–2026</p>
+        <div class="trend">
+          <div class="trow">
+            <div class="thead"><span class="tlabel">Bambini e ragazzi 3–18 anni</span><span class="delta down">−28%</span></div>
+            <div class="tbar"><span class="tname">2011</span><span class="ttrack"><span class="tfill warm" style="width:100%"></span></span><span class="tval">1.513</span></div>
+            <div class="tbar"><span class="tname">2026</span><span class="ttrack"><span class="tfill warm" style="width:71.78%"></span></span><span class="tval">1.086</span></div>
+          </div>
+          <div class="trow">
+            <div class="thead"><span class="tlabel">Popolazione totale</span><span class="delta up">+6,5% <small>calcolato</small></span></div>
+            <div class="tbar"><span class="tname">2021</span><span class="ttrack"><span class="tfill cool" style="width:93.92%"></span></span><span class="tval">6.869</span></div>
+            <div class="tbar"><span class="tname">2026</span><span class="ttrack"><span class="tfill cool" style="width:100%"></span></span><span class="tval">7.314</span></div>
+          </div>
+        </div>
+        <p class="chart-note">Bambini e ragazzi: 1.513 nel 2011 → 1.086 nel 2026 (−28%). Popolazione: 6.869 (2021) → 7.314 (1º gennaio 2026). <span class="src">[F15] [E19] [S2] [E21]</span></p>
+      </article>
+      <div class="stack">
+        <article class="card statcard reveal">
+          <span class="big">606</span>
+          <h3>alunni nei due plessi principali</h3>
+          <p class="muted">Istituto comprensivo, due sedi principali. <span class="src">[S111]</span></p>
+          <p class="gapnote"><strong>Ma il percorso dopo la media non si vede:</strong> abbandono e ragazzi ancora iscritti in seconda superiore risultano «non pubblicati». (indicatori S12 e S13: nessun codice fonte).</p>
+        </article>
+        <article class="card quotecard reveal">
+          <p class="qbig">−28,2%</p>
+          <p class="muted">variazione calcolata dei ragazzi 3–18 anni tra il 2011 e il 2026 (da 1.513 a 1.086). Lo studio arrotonda al 28%.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="lavoro" aria-labelledby="h-lavoro">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">02</span><div><h2 id="h-lavoro">Lavoro e reddito</h2><p class="dek">Si lavora fuori, si guadagna meno. Il divario c’è, ma è di 4,9 punti, non di 15.</p></div></div>
+    <div class="grid2">
+      <article class="card reveal">
+        <h3>Dove lavorano i residenti</h3>
+        <p class="chart-sub">1.480 lavoratori residenti (matrice ISTAT 2021)</p>
+        <div class="stackbar" role="img" aria-label="Su 1.480 lavoratori residenti, 946 (63,9%) escono ogni giorno e 534 (36,1%) lavorano dentro il paese">
+          <span class="sseg in" style="width:36.08%"><b>534</b> lavorano nel paese</span>
+          <span class="sseg out" style="width:63.92%"><b>946</b> escono ogni giorno</span>
+        </div>
+        <div class="legend">
+          <span><i class="sw in"></i> 534 dentro (36,1%, calcolato)</span>
+          <span><i class="sw out"></i> 946 fuori (63,9%): Aversa, San Cipriano, Casal di Principe, Napoli, Caserta</span>
+          <span><i class="sw dot"></i> solo 46 su 1.480 lavorano fuori dalla Campania</span>
+        </div>
+        <p class="chart-note">La quota 36,1% è calcolata da 534 su 1.480; lo studio indica 63,9% in uscita (matrice ISTAT 2021). <span class="src">[S25] [S59]</span> <span class="src">Parte A3</span></p>
+      </article>
+      <article class="card reveal">
+        <h3>Occupazione, 15 anni e più</h3>
+        <p class="chart-sub">2023, stessa serie ISTAT</p>
+        <div class="bars">
+          <div class="brow"><span class="blabel">Casapesenna</span><span class="btrack"><span class="bfill warm" style="width:72.00%"></span></span><span class="bval">36,0%</span></div>
+          <div class="brow"><span class="blabel">Provincia di Caserta</span><span class="btrack"><span class="bfill cool" style="width:81.80%"></span></span><span class="bval">40,9%</span></div>
+          <div class="brow"><span class="blabel">Campania</span><span class="btrack"><span class="bfill cool" style="width:80.00%"></span></span><span class="bval">40,0%</span></div>
+        </div>
+        <p class="chart-note"><strong>Divario: 4,9 punti</strong> con la provincia (non 15). Il tasso copre i 15 anni e più, studenti e pensionati compresi. <span class="src">[S8] [K1]</span></p>
+        <h3 class="mt">Disoccupazione e inattività</h3>
+        <div class="bars tight">
+          <div class="brow"><span class="blabel">Disoccupazione · paese</span><span class="btrack"><span class="bfill warm" style="width:22.46%"></span></span><span class="bval">14,6%</span></div>
+          <div class="brow"><span class="blabel">Disoccupazione · provincia</span><span class="btrack"><span class="bfill cool" style="width:17.38%"></span></span><span class="bval">11,3%</span></div>
+          <div class="brow"><span class="blabel">Inattività · paese</span><span class="btrack"><span class="bfill warm" style="width:88.92%"></span></span><span class="bval">57,8%</span></div>
+          <div class="brow"><span class="blabel">Inattività · provincia</span><span class="btrack"><span class="bfill cool" style="width:82.92%"></span></span><span class="bval">53,9%</span></div>
+        </div>
+        <p class="chart-note"><span class="src">[K1] [S8] [S9]</span></p>
+      </article>
+      <article class="card wide reveal">
+        <h3>Reddito medio dichiarato, 2024</h3>
+        <div class="bars">
+          <div class="brow"><span class="blabel">Casapesenna</span><span class="btrack"><span class="bfill warm" style="width:64.73%"></span></span><span class="bval">€16.182</span></div>
+          <div class="brow"><span class="blabel">Provincia di Caserta</span><span class="btrack"><span class="bfill cool" style="width:82.10%"></span></span><span class="bval">€20.525</span></div>
+        </div>
+        <p class="chart-note"><strong>−€4.343 (−21,2%, calcolato):</strong> il reddito medio dichiarato in paese è circa un quinto sotto quello provinciale. <span class="src">[S7]</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="servizi" aria-labelledby="h-servizi">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">03</span><div><h2 id="h-servizi">Rifiuti e salute</h2><p class="dek">Due numeri misurati, due obiettivi ancora lontani.</p></div></div>
+    <div class="grid2">
+      <article class="card reveal">
+        <h3>Raccolta differenziata</h3>
+        <p class="chart-sub">2025, obiettivo 65% entro 24 mesi, 72–75% entro 48 mesi</p>
+        <div class="bignumrow"><span class="bignum">58,77%</span><span class="bignumside">571 kg per abitante <span class="src">[S12]</span></span></div>
+        <div class="gauge" role="img" aria-label="Raccolta differenziata 58,77% nel 2025. Soglia di stop 63% a 24 mesi; obiettivo 65% a 24 mesi; obiettivo 72-75% a 48 mesi."><div class="gtrack"><span class="gband" style="left:90.00%;width:3.75%"></span><span class="gfill " style="width:73.46%"></span><span class="gtick stop" style="left:78.75%"></span><span class="gtick goal" style="left:81.25%"></span></div><div class="gscale"><span>0%</span><span>80%</span></div></div>
+        <div class="legend">
+          <span><i class="sw warm"></i> 58,77% nel 2025 <span class="src">[S12]</span></span>
+          <span><i class="sw tick stop"></i> 63%: sotto questa soglia, stop o riprogettazione a 24 mesi</span>
+          <span><i class="sw tick goal"></i> 65%: obiettivo a 24 mesi (e soglia di fallimento a 60 mesi)</span>
+          <span><i class="sw band"></i> 72–75%: obiettivo a 48 mesi</span>
+        </div>
+        <p class="chart-note">Lo studio confronta con San Cipriano d’Aversa (75,03% nel 2025, porta a porta) <span class="src">[S12] [S14] [S107]</span> e ricorda che il servizio è la voce più pesante del bilancio: €4,3m nel 2025, 40% della spesa, inclusi gli investimenti. <span class="src">Parte A1.1</span></p>
+      </article>
+      <article class="card reveal">
+        <h3>Screening oncologici</h3>
+        <p class="chart-sub">ASL Caserta, 2024: mammella e colon-retto</p>
+        <div class="screenrow">
+          <div class="scol2"><span class="slabel">Mammella</span><span class="sval">30,21%</span></div>
+          <div class="gauge" role="img" aria-label="Screening mammella 30,21% nel 2024; obiettivo 45-50%; soglia di stop 35% a 24 mesi; gate 50% a 60 mesi."><div class="gtrack"><span class="gband" style="left:75.00%;width:8.33%"></span><span class="gfill " style="width:50.35%"></span><span class="gtick stop" style="left:58.33%"></span><span class="gtick goal" style="left:83.33%"></span></div><div class="gscale"><span>0%</span><span>60%</span></div></div>
+          <div class="scol2"><span class="slabel">Colon-retto</span><span class="sval">27,93%</span></div>
+          <div class="gauge" role="img" aria-label="Screening colon-retto 27,93% nel 2024; obiettivo 45-50%; soglia di stop 35% a 24 mesi; gate 50% a 60 mesi."><div class="gtrack"><span class="gband" style="left:75.00%;width:8.33%"></span><span class="gfill " style="width:46.55%"></span><span class="gtick stop" style="left:58.33%"></span><span class="gtick goal" style="left:83.33%"></span></div><div class="gscale"><span>0%</span><span>60%</span></div></div>
+        </div>
+        <div class="legend">
+          <span><i class="sw warm"></i> adesione 2024 <span class="src">[S49]</span></span>
+          <span><i class="sw tick stop"></i> 35%: sotto questa soglia, stop a 24 mesi</span>
+          <span><i class="sw band"></i> 45–50%: obiettivo in 12–24 mesi</span>
+          <span><i class="sw tick goal"></i> 50%: soglia di fallimento a 60 mesi</span>
+        </div>
+        <p class="chart-note">Meno di una persona su tre. I dati sono di area ASL Caserta; il Comune non pubblica una pagina di numeri propri. <span class="src">[S49]</span></p>
+      </article>
+      <article class="card wide reveal">
+        <h3>Il dato che non c’è</h3>
+        <div class="missing">
+          <div><span class="mname"><span class="icode">S06</span> Pozzi testati, risultati pubblicati</span><span class="mval">nessuno trovato</span><span class="chart-note">nessun codice fonte</span></div>
+          <div><span class="mname"><span class="icode">S07</span> Ex-FS Albanova</span><span class="mval">«documenti richiesti» (feb 2026)</span><span class="src">[S95]</span></div>
+          <div><span class="mname"><span class="icode">S03</span> Ritiri saltati dei rifiuti</span><span class="mval">non pubblicato</span><span class="chart-note">nessun codice fonte</span></div>
+        </div>
+        <p class="chart-note">Un dato mancante è un’informazione: qui non c’è zero, c’è «non pubblicato». I codici S03, S06 e S07 sono indicatori, non fonti.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="beni" aria-labelledby="h-beni">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">04</span><div><h2 id="h-beni">Beni e conti pubblici</h2><p class="dek">Trentuno immobili confiscati, dieci progetti PNRR, un Comune che paga tardi e non pubblica quanto incassa.</p></div></div>
+    <div class="grid2">
+      <article class="card reveal">
+        <h3>Beni confiscati</h3>
+        <p class="chart-sub">31 immobili (2023) · 11 nell’elenco Agrorinasce (2026)</p>
+        <div class="waffle warm" role="img" aria-label="31 beni confiscati: 11 elencati da Agrorinasce, 20 non nell’elenco"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div>
+        <div class="legend">
+          <span><i class="sw warm"></i> 11 elencati da Agrorinasce (2026) <span class="src">[S87]</span></span>
+          <span><i class="sw hollow"></i> 20 non nell’elenco, sui 31 totali del 2023 <span class="src">[S91]</span></span>
+        </div>
+        <p class="chart-note"><strong>Lavoro:</strong> 3 lavoratori in un campione di 5 beni (2022); oggi il numero totale è sconosciuto. <span class="src">[S88]</span></p>
+      </article>
+      <div class="stack">
+        <article class="card reveal">
+          <h3>Progetti PNRR</h3>
+          <div class="bignumrow"><span class="bignum small">€1.110.256,77</span><span class="bignumside">10 progetti <span class="src">[S83]</span></span></div>
+          <div class="waffle cool" role="img" aria-label="10 progetti PNRR: 5 segnati come completati"><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq on"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span><span class="sq"></span></div>
+          <div class="legend">
+            <span><i class="sw cool"></i> 5 segnati completati</span>
+            <span><i class="sw hollow"></i> 5 in corso o in progetto</span>
+          </div>
+          <p class="chart-note">Dati ReGiS letti via Delibo, al 26 dicembre 2026. <span class="src">[S83]</span></p>
+        </article>
+      </div>
+      <article class="card reveal">
+        <h3>Conti del Comune, 2025</h3>
+        <div class="tiles">
+          <div class="tile"><span class="tl">Entrate correnti</span><b>€5,8m</b></div>
+          <div class="tile"><span class="tl">Spese correnti</span><b>€4,7m</b></div>
+          <div class="tile"><span class="tl">Tributi propri</span><b>€3,3m</b><span class="tsub">28% di tutte le entrate</span></div>
+          <div class="tile"><span class="tl">Debito</span><b>€6,4m</b></div>
+        </div>
+        <p class="chart-note">Nota: il 28% di «tutte le entrate» comprende anche le entrate in conto capitale, non solo quelle correnti.</p>
+        <p class="chart-note">Fonte descrittiva: OpenBDAP via Delibo, verbale del Consiglio del 10 giugno 2026. <strong>Nessun codice fonte nello studio</strong> per l’indicatore <span class="icode">S16</span> (che non è la fonte [S16]).</p>
+      </article>
+      <article class="card reveal">
+        <h3>Quanto ci mette il Comune a pagare</h3>
+        <p class="chart-sub">Tempo medio ai fornitori, 2025</p>
+        <div class="bignumrow"><span class="bignum">126<small> giorni</small></span><span class="bignumside">la legge prevede 30 giorni<br>indicatore <span class="icode">S18</span> · nessun codice fonte</span></div>
+        <div class="gauge" role="img" aria-label="Tempo medio di pagamento ai fornitori 126 giorni nel 2025; legge 30 giorni; obiettivo 60 giorni."><div class="gtrack"><span class="gfill " style="width:90.00%"></span><span class="gtick stop" style="left:21.43%"></span><span class="gtick goal" style="left:42.86%"></span></div><div class="gscale"><span>0%</span><span>140%</span></div></div>
+        <div class="legend">
+          <span><i class="sw warm"></i> 126 giorni nel 2025</span>
+          <span><i class="sw tick stop"></i> 30 giorni: termine di legge</span>
+          <span><i class="sw tick goal"></i> 60 giorni: obiettivo dello studio</span>
+        </div>
+        <p class="chart-note">Se la riscossione TARI+IMU è almeno 85% e i pagamenti scendono sotto i 60 giorni, lo studio dice che il Comune non è più il collo di bottiglia. <span class="src">Parte A1.2</span></p>
+      </article>
+      <article class="card wide reveal">
+        <h3>Quanto incassa davvero</h3>
+        <div class="ghostbar" role="img" aria-label="Tasso di riscossione TARI e IMU non pubblicato; proxy di cassa 48% nel 2025, inferito">
+          <span class="ghostfill" style="width:48%"></span>
+          <span class="ghostlabel">non pubblicato · proxy di cassa 48% (2025, inferito)</span>
+        </div>
+        <p class="chart-note"><strong>Il tasso vero non c’è.</strong> Il 48% è un proxy di cassa calcolato (€2,8m su €5,8m di entrate correnti), non il tasso di riscossione: non va letto come tale. Indicatore <span class="icode">S17</span>, nessun codice fonte.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="indicatori" aria-labelledby="h-indicatori">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">05</span><div><h2 id="h-indicatori">I 21 indicatori</h2><p class="dek">Cosa il paese misura, e cosa no. Dieci indicatori hanno una fonte con codice; otto dicono «non pubblicato» o «nessun dato»; tre hanno un numero senza codice.</p></div></div>
+    <div class="matrixkey reveal">
+      <span><b>10</b> con codice fonte</span>
+      <span><b>3</b> numero senza codice</span>
+      <span><b>8</b> dato non pubblicato</span>
+    </div>
+    <div class="matrix"><article class="ind code" data-ind="S01"><header><span class="icode">S01</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Raccolta differenziata</h3><p class="ival">58.77% (2025) [S12]</p><p class="imeta">Monthly · Regione / ATO · S12</p></article><article class="ind code" data-ind="S02"><header><span class="icode">S02</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Rifiuti per abitante</h3><p class="ival">571 kg (2025) [S12]</p><p class="imeta">Monthly · Regione / ATO · S12</p></article><article class="ind gap" data-ind="S03"><header><span class="icode">S03</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Ritiri saltati</h3><p class="ival">not published</p><p class="imeta">Monthly · Contractor / ATO</p></article><article class="ind gap" data-ind="S04"><header><span class="icode">S04</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Costo rifiuti per abitante</h3><p class="ival">not published; the environment mission total is €4.3m in 2025 (incl. investments); the waste service cost is not separated</p><p class="imeta">Yearly · Town treasurer / EDA</p></article><article class="ind code" data-ind="S05"><header><span class="icode">S05</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Screening mammella / colon-retto</h3><p class="ival">30.21% / 27.93% (ASL Caserta, 2024) [S49]</p><p class="imeta">Yearly · ASL Caserta · S49</p></article><article class="ind gap" data-ind="S06"><header><span class="icode">S06</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Pozzi testati, risultati pubblicati</h3><p class="ival">none found</p><p class="imeta">When done · ASL / ARPAC</p></article><article class="ind code" data-ind="S07"><header><span class="icode">S07</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Stato ex-FS Albanova</h3><p class="ival">&quot;documents requested&quot; (Feb 2026) [S95]</p><p class="imeta">Every 6 months · Commissioner · S95</p></article><article class="ind code" data-ind="S08"><header><span class="icode">S08</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Beni confiscati in uso</h3><p class="ival">31 total (2023) [S91]; 11 listed by Agrorinasce (2026) [S87]</p><p class="imeta">Yearly · Agrorinasce / ANBSC · S91, S87</p></article><article class="ind code" data-ind="S09"><header><span class="icode">S09</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Lavoratori sui beni confiscati</h3><p class="ival">3 in a 5-asset sample (2022) [S88]; today unknown</p><p class="imeta">Every 6 months · Agrorinasce / co-ops · S88</p></article><article class="ind code" data-ind="S10"><header><span class="icode">S10</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Progetti PNRR finiti</h3><p class="ival">10 projects for €1,110,256.77; 5 marked completed [S83]</p><p class="imeta">Every 6 months · Town hall (ReGiS) · S83</p></article><article class="ind code" data-ind="S11"><header><span class="icode">S11</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Alunni</h3><p class="ival">about 606 in the two main sites [S111]</p><p class="imeta">Yearly · School · S111</p></article><article class="ind gap" data-ind="S12"><header><span class="icode">S12</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Alunni alle superiori e in 2ª</h3><p class="ival">not published</p><p class="imeta">Yearly · School</p></article><article class="ind gap" data-ind="S13"><header><span class="icode">S13</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Abbandono scolastico comunale</h3><p class="ival">not published</p><p class="imeta">Yearly · School / Region</p></article><article class="ind code" data-ind="S14"><header><span class="icode">S14</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Reddito medio</h3><p class="ival">€16,182 (2024) [S7]</p><p class="imeta">Yearly · Tax agency data · S7</p></article><article class="ind code" data-ind="S15"><header><span class="icode">S15</span><span class="istatus">con codice fonte</span></header><h3 class="iname">Occupazione 15+</h3><p class="ival">36.0% (2023); same-series province 40.9%, Campania 40.0% [S8, K1]</p><p class="imeta">Yearly · ISTAT · S8, K1</p></article><article class="ind nocode" data-ind="S16"><header><span class="icode">S16</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Bilancio comunale</h3><p class="ival">2025: current revenue €5.8m, current spending €4.7m, own taxes €3.3m (28% of revenue), debt €6.4m</p><p class="imeta">Yearly · OpenBDAP (readable via Delibo)</p></article><article class="ind gap" data-ind="S17"><header><span class="icode">S17</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Riscossione TARI e IMU</h3><p class="ival">not published; overall current-revenue cash proxy €2.8m of €5.8m (2025, inferred)</p><p class="imeta">Yearly · Town treasurer (Tributi)</p></article><article class="ind nocode" data-ind="S18"><header><span class="icode">S18</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Tempo di pagamento ai fornitori</h3><p class="ival">126 days (2025; law 30 days)</p><p class="imeta">Yearly · Town treasurer</p></article><article class="ind gap" data-ind="S19"><header><span class="icode">S19</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Fiducia nel Comune</h3><p class="ival">no town survey</p><p class="imeta">Every 2 years · Town team survey</p></article><article class="ind gap" data-ind="S20"><header><span class="icode">S20</span><span class="istatus">dato non pubblicato</span></header><h3 class="iname">Test lettere di sollecito</h3><p class="ival">not tested</p><p class="imeta">Once (2027) · Town treasurer</p></article><article class="ind nocode" data-ind="S21"><header><span class="icode">S21</span><span class="istatus">numero senza codice</span></header><h3 class="iname">Registro bug: chiusi nei tempi</h3><p class="ival">0 of 12</p><p class="imeta">Monthly · Council secretary</p></article></div>
+    <p class="chart-note">I valori e i metadati (frequenza, fonte descrittiva) sono riportati nella formulazione originale dello studio (in inglese). Frequenze: mensile, annuale, ogni 6 mesi, ogni 2 anni, quando fatto, una volta (2027).</p>
+  </div>
+</section>
+
+<section class="sec alt" id="verita" aria-labelledby="h-verita">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">06</span><div><h2 id="h-verita">Quattordici cose che si dicono</h2><p class="dek">Verificate una per una contro i documenti pubblici. 4 sbagliate, 7 in parte vere, 3 non confermate.</p></div></div>
+    <div class="verdictbar reveal" role="img" aria-label="14 affermazioni: 4 sbagliate, 7 in parte vere, 3 non confermate">
+      <span class="vb wrong" style="width:28.57%">4 sbagliate</span>
+      <span class="vb partly" style="width:50.00%">7 in parte</span>
+      <span class="vb unconfirmed" style="width:21.43%">3 non confermate</span>
+    </div>
+    <div class="filterbar noprint reveal" role="group" aria-label="Filtra le affermazioni per verdetto">
+      <button type="button" class="fbtn" data-filter="all" aria-pressed="true">Tutte <b>14</b></button>
+      <button type="button" class="fbtn" data-filter="wrong" aria-pressed="false">Sbagliate <b>4</b></button>
+      <button type="button" class="fbtn" data-filter="partly" aria-pressed="false">In parte <b>7</b></button>
+      <button type="button" class="fbtn" data-filter="unconfirmed" aria-pressed="false">Non confermate <b>3</b></button>
+      <span class="count" id="claim-count" aria-live="polite">14 affermazioni mostrate</span>
+    </div>
+    <div class="claims" id="claims"><article class="claim partly" data-verdict="partly" data-claim="1"><header class="claim-head"><span class="cnum">01</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«La nostra gente è pigra / 3 adulti su 5 non lavorano.» (modo di dire comune, alimentato anche da una nostra vecchia formulazione)</h3><p class="cverd"><strong>In parte</strong> — Il numero è giusto; età e divario sbagliati.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Il tasso di occupazione è 36,0% (2023), ma copre le persone di 15 anni e più, studenti e pensionati compresi. Sulla stessa serie: provincia 40,9%, Campania 40,0%. Disoccupazione: 14,6% contro 11,3% in provincia. Inattività: 57,8% contro 53,9%. Il divario è reale ma è di 4,9 punti, non di 15.</p><p class="csrc">Fonti: [K1]; [S8, S9]</p></article><article class="claim wrong" data-verdict="wrong" data-claim="5"><header class="claim-head"><span class="cnum">05</span><span class="chip wrong">Sbagliato</span></header><h3 class="cstmt">«La scuola media si chiama “Giovanni XXIII”.» (nome usato in paese)</h3><p class="cverd"><strong>Sbagliato</strong> — Nessun atto pubblico con quel nome.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>La scuola si chiama “Pascoli” (CEMM89601E): è il nome nel registro nazionale delle scuole (Scuola in Chiaro) e sul sito della scuola, e il Comune lo conferma in Consiglio. “Giovanni XXIII” non è stato trovato nei documenti pubblici.</p><p class="csrc">Fonti: [H2, H4, H5]</p></article><article class="claim unconfirmed" data-verdict="unconfirmed" data-claim="6"><header class="claim-head"><span class="cnum">06</span><span class="chip unconfirmed">Non confermato</span></header><h3 class="cstmt">«Costa brutta.» (modo di dire locale sul paese)</h3><p class="cverd"><strong>Non confermato</strong> — Un detto o un ricordo, non una prova.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Non trovato in nessuna fonte pubblicata. È un detto o un ricordo, non una prova.</p><p class="csrc">Fonti: Round 9 search; [H4, H5]</p></article><article class="claim partly" data-verdict="partly" data-claim="7"><header class="claim-head"><span class="cnum">07</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«Il paese si sta spopolando.»</h3><p class="cverd"><strong>In parte</strong> — Sbagliato per il totale; vero per i giovani.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>La popolazione totale è cresciuta: 6.869 (2021) → 7.314 (1º gennaio 2026). Ma bambini e ragazzi di 3–18 anni sono calati del 28%: 1.513 (2011) → 1.086 (2026).</p><p class="csrc">Fonti: [F15, E19, S2, E21]</p></article><article class="claim wrong" data-verdict="wrong" data-claim="8"><header class="claim-head"><span class="cnum">08</span><span class="chip wrong">Sbagliato</span></header><h3 class="cstmt">«Il paese è remoto e isolato.»</h3><p class="cverd"><strong>Sbagliato</strong> — Sbagliato come isolamento; restano limiti di mobilità per chi non guida.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>È a 1 km dalla stazione di Albanova, a 6-7 km da Aversa, dentro un’area di 19 comuni con circa 225.000 persone. 946 residenti si spostano ogni giorno per lavoro; solo 46 su 1.480 lavorano fuori dalla Campania.</p><p class="csrc">Fonti: [S25, S59]; Part A3</p></article><article class="claim wrong" data-verdict="wrong" data-claim="9"><header class="claim-head"><span class="cnum">09</span><span class="chip wrong">Sbagliato</span></header><h3 class="cstmt">«Il paese è in dissesto finanziario.»</h3><p class="cverd"><strong>Sbagliato</strong> — Sbagliato per il dissesto; la tensione finanziaria è reale.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Il dissesto del 2012 si è chiuso il 23 gennaio 2017; non esiste una procedura attiva. Il “deficit” citato da un sito terzo veniva da cifre di previsione e non è una prova di debito. Ma i ritardi di pagamento e l’anticipazione di tesoreria sono reali.</p><p class="csrc">Fonti: Part A1, A1.5</p></article><article class="claim partly" data-verdict="partly" data-claim="10"><header class="claim-head"><span class="cnum">10</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«Il paese ha 3 posti di lavoro sui beni confiscati.»</h3><p class="cverd"><strong>In parte</strong> — Un campione, non un totale.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Viene da un campione del 2022: 5 beni, 3 con attività, 3 lavoratori. Il paese ha 31 immobili confiscati; Agrorinasce ne elenca 11; il numero totale di lavoratori oggi non è stato trovato.</p><p class="csrc">Fonti: [S87, S88, S91]</p></article><article class="claim unconfirmed" data-verdict="unconfirmed" data-claim="11"><header class="claim-head"><span class="cnum">11</span><span class="chip unconfirmed">Non confermato</span></header><h3 class="cstmt">«I 2,5 milioni di euro del Ministero per la scuola sono confermati.»</h3><p class="cverd"><strong>Non confermato</strong> — Il decreto di finanziamento non è stato trovato.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Nel 2021 una testata locale citava il sindaco dell’epoca. Il decreto di finanziamento non è stato trovato. Una voce separata dei lavori comunali riporta €1.376.340 in fase di progettazione; non è confermato che sia lo stesso progetto. Costo finale: non trovato.</p><p class="csrc">Fonti: [H7]; [S83]</p></article><article class="claim wrong" data-verdict="wrong" data-claim="12"><header class="claim-head"><span class="cnum">12</span><span class="chip wrong">Sbagliato</span></header><h3 class="cstmt">«Non ci sono gruppi locali e la gente non partecipa.»</h3><p class="cverd"><strong>Sbagliato</strong> — Sbagliato come affermazione; quanto sia profonda la partecipazione non si sa.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Il paese ha 21 associazioni; alle elezioni di giugno 2024 l’affluenza è stata dell’84,25%. Non sono stati trovati un’indagine comunale, un bilancio partecipativo né un patto di collaborazione. L’affluenza non è fiducia.</p><p class="csrc">Fonti: [S92, D1]</p></article><article class="claim partly" data-verdict="partly" data-claim="13"><header class="claim-head"><span class="cnum">13</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«Lo Stato ha abbandonato il paese.»</h3><p class="cverd"><strong>In parte</strong> — Lento e distante, non assente.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Tribunali, DDA, Commissario per la bonifica, ASL, ARPAC, ministeri e Agrorinasce sono tutti presenti negli atti. Spesso sono lenti e silenziosi. I comuni vicini della stessa provincia fanno meglio su alcuni servizi.</p><p class="csrc">Fonti: [H10–H34]; [S27, S95]</p></article><article class="claim partly" data-verdict="partly" data-claim="14"><header class="claim-head"><span class="cnum">14</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«Il paese ha 7.427 abitanti» contro «7.314 abitanti».</h3><p class="cverd"><strong>In parte</strong> — Possono essere giusti entrambi.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>7.427 è la cifra usata nei dati rifiuti del 2025; 7.314 è il dato ISTAT al 1º gennaio 2026. Date e fonti diverse. Non vanno sommati insieme.</p><p class="csrc">Fonti: [S12, F15]</p></article><article class="claim unconfirmed" data-verdict="unconfirmed" data-claim="15"><header class="claim-head"><span class="cnum">15</span><span class="chip unconfirmed">Non confermato</span></header><h3 class="cstmt">«La scuola è stata costruita negli anni 1960» contro «negli anni 1970».</h3><p class="cverd"><strong>Non confermato</strong> — Nessun documento primario.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Nella stessa risposta del Consiglio, il sindaco ha detto 1960 e l’assessore alla scuola 1970. Non è stato trovato un documento primario.</p><p class="csrc">Fonti: [H2]</p></article><article class="claim partly" data-verdict="partly" data-claim="16"><header class="claim-head"><span class="cnum">16</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«Il dissesto del 2012 è stato solo colpa del clan.»</h3><p class="cverd"><strong>In parte</strong> — Clan e finanze locali insieme.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Il Consiglio è stato sciolto per infiltrazioni mafiose nel 2012. Lo stesso atto mostra un disavanzo 2011 di 4,190 milioni di euro, debiti fuori bilancio per 3,792 milioni di euro e l’incapacità di riscuotere entrate.</p><p class="csrc">Fonti: Part A1.5</p></article><article class="claim partly" data-verdict="partly" data-claim="17"><header class="claim-head"><span class="cnum">17</span><span class="chip partly">In parte</span></header><h3 class="cstmt">«La scuola ha 278 alunni in 17 classi» contro «12 classi e 182 alunni».</h3><p class="cverd"><strong>In parte</strong> — Non usare nessuno dei due come serie storica.</p><p class="crec"><span class="clabel">Cosa dicono i documenti</span>Le cifre vengono da pagine e anni diversi. Il Ministero contava 218 alunni nel 2024/25. La pagina attuale della scuola parla di 12 classi e 182 alunni. Non si può costruire una serie unica.</p><p class="csrc">Fonti: [H4, H5, H8]</p></article></div>
+    <p class="chart-note">Le 14 affermazioni sono le affermazioni pubbliche verificate una per una contro i documenti. I numeri sono gli stessi del testo originale; la traduzione italiana è fedele e ogni cifra è controllata. Tre spunti personali iniziali (nati come piste di verifica e non come affermazioni pubbliche) sono esclusi da questa pagina.</p>
+  </div>
+</section>
+
+<section class="sec" id="domande" aria-labelledby="h-domande">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">07</span><div><h2 id="h-domande">Sedici domande senza risposta pubblica</h2><p class="dek">Quello che il Comune o gli enti non pubblicano (ancora). Ogni riga è un dato che manca, non un’opinione.</p></div></div>
+    <ol class="gaps reveal"><li class="gapitem"><span class="gnum">01</span><p>Bilancio comunale ufficiale (preventivo, consuntivo), debito, «debiti fuori bilancio»</p></li><li class="gapitem"><span class="gnum">02</span><p>Tasso di riscossione dei tributi (riscossione), TARI</p></li><li class="gapitem"><span class="gnum">03</span><p>Pianta organica (dotazione organica), posti coperti e vacanti, ruoli apicali</p></li><li class="gapitem"><span class="gnum">04</span><p>Commissari, dissesto o crisi del Consiglio</p></li><li class="gapitem"><span class="gnum">05</span><p>Fondi regionali, FSC, POR, POC e risorse non spese</p></li><li class="gapitem"><span class="gnum">06</span><p>Richieste di condono edilizio, ordinanze di costruire, ordinanze di demolizione</p></li><li class="gapitem"><span class="gnum">07</span><p>I 20 beni confiscati fuori dall’elenco di Agrorinasce (31 nel 2023, 11 elencati)</p></li><li class="gapitem"><span class="gnum">08</span><p>Se i posti di lavoro dei beni confiscati sono andati ai residenti</p></li><li class="gapitem"><span class="gnum">09</span><p>Decessi e tumori a livello comunale dopo il 2011</p></li><li class="gapitem"><span class="gnum">10</span><p>Qualità dell’aria comunale e incendi locali</p></li><li class="gapitem"><span class="gnum">11</span><p>Contaminazione delle falde e ex-FS Albanova: cause, proprietario, stato della bonifica</p></li><li class="gapitem"><span class="gnum">12</span><p>Imprese per comune, andamento 5–10 anni, maggiori datori di lavoro</p></li><li class="gapitem"><span class="gnum">13</span><p>Pendolari verso Aversa e Napoli; passeggeri della stazione di Albanova</p></li><li class="gapitem"><span class="gnum">14</span><p>Abbandono scolastico; progetti giovani (Servizio civile, «Giovani in Comune»); vita online dei giovani</p></li><li class="gapitem"><span class="gnum">15</span><p>I 30.000 euro del 2013 per il controllo incendi (fondo per comune)</p></li><li class="gapitem"><span class="gnum">16</span><p>«Fabbrica delle idee», area «Aversa–Acerra», promesse di trasporto «Casapesenna–Aversa»</p></li></ol>
+    <p class="chart-note">Elenco delle domande ancora senza risposta pubblica (16 lacune): dati che il Comune o gli enti non pubblicano (ancora).</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="fonti">
+  <div class="wrap">
+    <div class="sechead reveal"><span class="snum">08</span><div><h2 id="h-fonti">Le fonti</h2><p class="dek">336 fonti registrate, una per codice. 10 sono senza URL con il motivo dichiarato; 33 hanno una data di lettura.</p></div></div>
+    <div class="srcchart reveal" role="img" aria-label="Fonti per famiglia: S 111, D 77, H 62, E 32, G 25, F 20, K 9">
+      <div class="fcol"><span class="fval">111</span><span class="ftrack"><span class="ffill" style="height:100.00%"></span></span><span class="fname">S</span></div><div class="fcol"><span class="fval">77</span><span class="ftrack"><span class="ffill" style="height:69.37%"></span></span><span class="fname">D</span></div><div class="fcol"><span class="fval">62</span><span class="ftrack"><span class="ffill" style="height:55.86%"></span></span><span class="fname">H</span></div><div class="fcol"><span class="fval">32</span><span class="ftrack"><span class="ffill" style="height:28.83%"></span></span><span class="fname">E</span></div><div class="fcol"><span class="fval">25</span><span class="ftrack"><span class="ffill" style="height:22.52%"></span></span><span class="fname">G</span></div><div class="fcol"><span class="fval">20</span><span class="ftrack"><span class="ffill" style="height:18.02%"></span></span><span class="fname">F</span></div><div class="fcol"><span class="fval">9</span><span class="ftrack"><span class="ffill" style="height:8.11%"></span></span><span class="fname">K</span></div>
+    </div>
+    <div class="method reveal">
+      <div>
+        <h3>Come è fatto questo atlante</h3>
+        <p>Un solo file HTML, senza connessione, senza cookie, senza tracciamenti e senza moduli da riempire.</p>
+        <p>Ogni numero viene da fonti pubbliche (ISTAT, Ministeri, Regione, ASL, Comune, scuola) oppure è una somma, differenza o divisione calcolata da quei numeri, marcata «calcolato». I codici <span class="src">[S12]</span> rimandano alla fonte pubblica registrata per quel numero; i link non sono incorporati in questa pagina.</p>
+      </div>
+      <div>
+        <h3>Limiti</h3>
+        <p>I dati sono quelli dello studio al 26 dicembre 2026. Dove una fonte manca, la pagina lo dice: «non pubblicato» non è zero. Le percentuali marcate «calcolato» sono semplici divisioni o differenze tra i due numeri citati. Questo atlante è un ritratto civico, non un documento ufficiale del Comune. Ultimo aggiornamento: 30 dicembre 2026.</p>
+      </div>
+    </div>
+    <p class="colophon">Atlante civico di Casapesenna · dati al 26 dicembre 2026 · aggiornato il 30 dicembre 2026 · nessun dato personale.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+  if (!('IntersectionObserver' in window) || reduce) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.05 });
+    reveals.forEach(function(el){ io.observe(el); });
+  }
+  var btns = Array.prototype.slice.call(document.querySelectorAll('.fbtn'));
+  var claims = document.getElementById('claims');
+  var live = document.getElementById('claim-count');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      btns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      if (!claims) { return; }
+      var cards = claims.querySelectorAll('.claim');
+      var shown = 0;
+      Array.prototype.forEach.call(cards, function(c){
+        var ok = f === 'all' || c.getAttribute('data-verdict') === f;
+        c.hidden = !ok;
+        if (ok) { shown++; }
+      });
+      if (live) { live.textContent = shown + (shown === 1 ? ' affermazione mostrata' : ' affermazioni mostrate'); }
+    });
+  });
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) { return; }
+        links.forEach(function(a){
+          if (a.getAttribute('href') === '#' + en.target.id) { a.setAttribute('aria-current', 'true'); }
+          else { a.removeAttribute('aria-current'); }
+        });
+      });
+    }, { rootMargin: '-35% 0px -55% 0px' });
+    links.forEach(function(a){
+      var id = a.getAttribute('href').slice(1);
+      var el = document.getElementById(id);
+      if (el) { spy.observe(el); }
+    });
+  }
+  var pbtn = document.getElementById('btn-print');
+  if (pbtn) { pbtn.addEventListener('click', function(){ window.print(); }); }
+})();
+</script>
 </body>
 </html>
